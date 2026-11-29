@@ -1,139 +1,52 @@
-Knowledge Updater · Fri 27 Nov 2026
+Knowledge Updater · Sun 29 Nov 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
-BUSINESS IDEAS
-1. Customer-level acceptance tests stored as data for AI-written Spring Boot code (score 4.8; effort 2, cost 1, fit 5)
-   A CLI and GitHub Action where a team keeps its customer-level acceptance scenarios as YAML fixtures outside the code, so an AI agent cannot edit them. The tool runs them on every agent-authored pull request and posts a pass/fail summary with the failing scenario. Sold as a low-cost team plan to Indian product startups.
-   Why now: Fowler's piece on tests as data argues that customer-level tests must sit outside what the agent can edit, and a study of coding-agent patches finds they run larger than developers' and add extra test edits.
-   First step: Write ten customer-level scenarios as YAML for one of your own services and run them against a real agent-generated pull request.
-
-2. Pending-follow-up tracker with WhatsApp reminders for Indian clinics (score 3.8; effort 3, cost 2, fit 4)
-   A small SaaS where clinic staff log doctor-ordered follow-ups (repeat tests, review visits, pending reports) and the system sends scheduled WhatsApp reminders to patients and shows open loops on a dashboard for the doctor. It contains no clinical logic; the doctor decides what gets ordered. Sold per clinic per month.
-   Why now: Beacon Health's push to stop patient care slipping through gaps shows that closing follow-up loops is a live problem, and Indian clinics mostly track it on paper or in memory.
-   First step: Interview five front-desk staff at clinics in your internship network about how they track pending follow-ups today, and write down the exact steps.
-
-3. Audit trail and sign-off tracker for AI-drafted radiology reports (score 3.8; effort 3, cost 2, fit 4)
-   A layer for diagnostic centres that sits between an AI draft and radiologist sign-off. It stores each draft, every edit, and the sign-off timestamp and user, and checks that required report sections are present before release. The radiologist remains the signer. Sold as a per-centre subscription.
-   Why now: STAT's coverage of RSNA debates AI-drafted radiology reports ahead of the conference, so centres will need a provable record of who wrote and approved each report.
-   First step: Ask one radiologist you know to walk you through their current report sign-off flow, and note where edits and approvals get lost.
-
-4. Approval-gated employee reimbursement payouts for Indian SMBs (score 3.5; effort 3, cost 3, fit 4)
-   A thin app where an employee submits a claim, a manager approves it, and the payout goes out by UPI or IMPS through a licensed Indian payout provider. The product handles the workflow, approval audit trail, and reconciliation, not the banking licence. It targets SMBs that currently pay claims through manual bank transfers.
-   Why now: Versine's MCP launch lets agents send money from a wallet with passkey-based user approval and cash-out to bank in about 2 minutes, which sets the expectation for fast, approved payouts.
-   First step: Sign up for a sandbox with a licensed Indian payout API and map one claim-to-payout flow end to end in a script.
-
-5. Cost-matrix fraud scoring for small Indian lenders and marketplaces (score 3.2; effort 4, cost 3, fit 4)
-   A hosted or self-hostable service that scores transactions and picks decision thresholds by minimising expected cost, using amount-weighted losses rather than fixed cutoffs. It gives small lenders and marketplaces an open alternative to expensive enterprise fraud engines. Priced per transaction volume.
-   Why now: A new arXiv paper shows decision-focused fine-tuning beating post-hoc Bayes thresholds on amount-scaled fraud costs, and a report of WebRTC card skimmers on shopping sites makes payment fraud feel current.
-   First step: Reproduce the paper's threshold-versus-decision-focused comparison on a public fraud dataset and record the cost difference.
-
 TECH
 -- AI & ML
-[5] Presentation: Finetuning Your Embedding Model for Better Search: Learning from Agentic Search at Dell
-    Rachel Shalom presents how Dell fine-tuned open-source embedding models to fix enterprise RAG retrieval failures on internal terminology. The talk covers hard-negative data prep, distributed InfoNCE training on H100 GPUs, hyperparameter tuning, and LLM-as-a-judge evaluation. This directly applies to embedding and RAG pipelines.
-    https://www.infoq.com/presentations/fine-tune-enterprise-rag-embeddings/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Meta Brings Code Review Auto-Approval More Mainstream with PyTorch GreenLight
-    Meta's PyTorch project now lets an AI reviewer auto-approve pull requests from maintainers, via the open-source GreenLight system based on Meta's RADAR. It uses a risk score and an LLM review, with humans kept on risky changes. This is directly relevant to LLM-driven engineering workflows and automated code review.
-    https://www.infoq.com/news/2026/11/uber-agent-spend-steady/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches
-    An empirical study introduces Delta Residue Attribution to trace which edits in coding-agent patches are actually needed. Applied to 7,660 GitHub Copilot CLI trajectories on SWE-bench Verified and DeepSWE, it finds agent patches are larger than developers' and that most extra edits add tests. This directly informs how to evaluate and tune coding agents.
-    https://arxiv.org/abs/2611.34875v1
+[5] Google Enhances its Open-Source MaxText Training Framework for Long-Context Training
+    Google has enhanced its open-source MaxText training framework, integrating four context-parallelism strategies for long-context LLM training. This enables training with up to 14 million tokens on Cloud TPUs, addressing memory and computational bottlenecks.
+    https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)
+    WebBrain is an open-source browser agent that leverages local LLMs, specifically Ollama and llama.cpp. This project allows users to run AI agents directly within their browser, interacting with locally hosted large language models.
+    https://github.com/webbrain-one/webbrain
+[4] Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy
+    Anthropic has launched Claude Ship, a suite of agents designed to review, fix, and approve GitHub pull requests based on defined team policies. Available on Claude Team and Enterprise plans, it automates code review workflows.
+    https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
 -- System Design
-[5] Presentation: From Fan-Out to Fast: Sub-100ms API Design in Distributed Systems
-    A presentation by Saranya Vedagiri, drawing on eBay's scale, on designing distributed APIs under 100ms. It covers latency budgets, async fan-out tradeoffs, thread pool sizing, caching and circuit breakers. Directly relevant to the reader's distributed systems and scaling work.
-    https://www.infoq.com/presentations/sub-100ms-latency-distributed-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Netflix Builds Quasar to Measure the Blast Radius of Library API Changes
-    Netflix built Quasar, an internal tool that uses semantic code indexing (SCIP, Amazon S3, Athena) and API comparisons to find downstream consumers affected by library changes. It is also exploring agent-assisted migrations. Useful for thinking about blast radius and safe API evolution in large backend systems.
-    https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] DoorDash Scales Dispatch 10x While Maintaining 99.99% Peak Availability
-    DoorDash redesigned its real-time dispatch platform, replacing a monolithic optimisation engine with a distributed design that separates coordination from computation. The new system reports 10x higher throughput and over 99.99% peak availability, with hybrid ML inference and multi-agent reinforcement learning. This is a strong real-world case study in scaling.
-    https://www.infoq.com/news/2026/11/doordash-dispatch-redesign/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
--- Crypto & Blockchain
-[4] Binance says customer withdrawals are fully restored, four weeks after the $6.3 billion hack
-    Binance says customer withdrawals are fully restored four weeks after a $6.3 billion hack. The recovery timeline is a major case study in exchange incident response, custody security, and restoring service after a breach.
-    https://www.coindesk.com/markets/2026/11/27/binance-says-its-withdrawal-suspension-is-over-four-weeks-after-a-usd6-3-billion-hack
-[3] Spain Lets Anti-Money Laundering Unit Freeze Crypto Accounts Without a Judge
-    A royal decree lets Spain's financial intelligence unit, Sepblac, freeze crypto, bank and payment accounts for up to five business days without a court order. The rule applies to anti-money-laundering enforcement. It matters for fintech and crypto compliance design in Europe.
-    https://bitcoinmagazine.com/news/spain-sepblac-freeze-crypto-accounts
-[3] Binance to launch tokenized IPO program after regulatory approval: Yi He
-    Binance plans to launch a tokenized IPO programme after regulatory approval, according to Yi He. It is hiring equity capital markets staff, including an analyst to develop tokenized equity products.
-    https://cointelegraph.com/news/binance-ipo-program-regulatory-approval-yi-he?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[5] Spotify September Outage: What we learnt
+    Spotify experienced a significant outage in September, and this article details the lessons learned from the incident. It likely covers post-mortem analysis, system improvements, and strategies for enhancing reliability in large-scale distributed services.
+    https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt
+[4] Optimistic Update vs. Immediate Intent
+    This discussion explores the concepts of 'Optimistic Update' versus 'Immediate Intent' in system design. It delves into different strategies for handling user interface feedback and data synchronization in distributed applications, impacting user experience and consistency.
+    https://romshark.github.io/ux-immediate-intent/
+[4] AWS Introduces Centralized Workforce Access to IAM Roles Across Accounts
+    AWS introduced Account Access Manager to centralize workforce user and group assignments to existing IAM roles across accounts. This enhances identity attribution and auditability while preserving custom trust policies and ABAC configurations in AWS organizations.
+    https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
 -- Everything else
-[4] Credit card skimming scripts using WebRTC found on popular shopping sites
-    Credit card skimming scripts that use WebRTC were found on popular shopping sites. The title gives no names or scale. Payment-page script integrity is a direct concern for fintech payment flows.
-    https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer
-[4] A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem [pdf]
-    A PDF titled as a deterministic subexponential-time algorithm for the discrete logarithm problem is shared on Hacker News. The title alone does not establish whether the claim is valid. If correct, it would affect cryptosystems that rely on discrete log hardness.
-    https://eprint.iacr.org/2026/3020.pdf
-[4] AI on brink of making online security useless, mathematicians fear
-    An article reports that mathematicians fear AI could make online security useless. The snippet contains only a link, and the title gives no specifics or evidence. The concern bears on the cryptographic assumptions behind payments and KYC systems.
-    https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8
-
-FINANCE
-[5] RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’
-    The RBI issued final amendment directions with a standard procedure letting banks temporarily hold debits on accounts suspected of money mule activity. Holds are removed in coordination with law enforcement while protecting genuine customers. This directly affects payout flows, account validation and fraud controls.
-    https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062
-[4] SEBI tenure curbs set to trigger leadership change at NSE, BSE in 2027
-    Proposed SEBI tenure limits could force leadership changes at NSE and BSE in 2027. BSE chief Sundararaman Ramamurthy must retire at 65 next June, and NSE chief Ashishkumar Chauhan may not be able to continue beyond his current term. Relevant to market infrastructure governance.
-    https://www.thehindubusinessline.com/markets/sebi-tenure-curbs-set-to-trigger-leadership-change-at-nse-bse-in-2027/article71751565.ece
-[4] EPF withdrawal rules: How retirees can generate monthly income from PF interest without dipping into their savings
-    EPFO's proposed systematic withdrawal plan would let retiring members take periodic payouts from PF savings, or withdraw only the interest while keeping the principal intact. The article estimates the monthly income a ₹10-50 lakh corpus could generate, directly relevant to retirement planning.
-    https://www.livemint.com/money/personal-finance/epf-withdrawal-rules-how-retirees-can-generate-monthly-income-from-pf-interest-without-dipping-into-their-savings-11795790426321.html
-[4] Nifty snaps four-week winning streak as crude nears $97, rupee weakens
-    The Nifty ended a four-week winning streak as Brent crude rose about 5% this week to roughly $97 a barrel. The rupee weakened about 0.5% to near 92.98 per dollar, adding pressure on import costs and inflation.
-    https://www.thehindubusinessline.com/markets/sensex-sheds-989-points-as-crude-rupee-end-four-week-nifty-rally/article71750532.ece
-[4] RBI consolidates 25 card payment circulars into one framework; what debit and credit card users should know
-    RBI has consolidated 25 existing circulars on debit, credit and prepaid card transactions into a single framework. The directions cover card security, authentication, tokenisation, card data storage and merchant discount rates, a significant change for payments and fintech.
-    https://www.livemint.com/money/personal-finance/rbi-consolidates-25-card-payment-circulars-into-one-framework-what-debit-and-credit-card-users-should-know-11795785543520.html
-
-GENERAL KNOWLEDGE
-[4] Elon Musk gets the greenlight from the US to launch one million satellites
-    Elon Musk has received US approval to launch one million satellites, with plans to move AI data centres into space where near-constant sunlight could power them. A significant infrastructure and regulatory development that touches on AI compute scaling.
-    https://www.aljazeera.com/video/newsfeed/2026/11/27/elon-musk-gets-the-greenlight-from-the-us-to-launch-one-million-satellites?traffic_source=rss
-[3] Ukraine rejects ‘unfavourable compromises’ as it frees more territory
-    Ukraine rejected 'unfavourable compromises' as it freed more territory, while Western powers discuss ceasefire proposals amid Russian assaults met with stout defence. Important for understanding the state of the war.
-    https://www.aljazeera.com/news/2026/11/27/ukraine-rejects-unfavourable-compromises-as-it-frees-more-territory?traffic_source=rss
-[3] Canada's top court largely upholds Quebec ban on religious symbols for public servants
-    Canada's top court largely upheld Quebec's ban on religious symbols for public servants despite challenges from female Muslim, Sikh and Catholic teachers arguing it violated fundamental rights. The ruling sets a significant precedent on secularism and religious freedom in Canada.
-    https://www.bbc.co.uk/news/articles/cq3dgpy9lem3o?at_medium=RSS&at_campaign=rss
-[3] Canada’s top court largely upholds Quebec’s religious symbols ban
-    Canada's top court largely upheld Quebec's ban on religious symbols for teachers and police, which remains in place. This is the same ruling as another item, covering the enforcement of the law.
-    https://www.aljazeera.com/news/2026/11/27/canadas-top-court-largely-upholds-quebecs-religious-symbols-ban?traffic_source=rss
-[3] ‘Playing with fire’: Trump faces GOP backlash over Nvidia CEO’s return
-    Former Trump officials warn that his push to reinstate Nvidia's CEO could be the final straw for Republicans, facing GOP backlash. Relevant to US politics and chip-industry dynamics, though primarily political.
-    https://www.aljazeera.com/news/2026/11/27/playing-with-fire-republicans-incensed-after-trump-gets-huang-reinstated?traffic_source=rss
+[3] So You Want to Build a Mainstream Formally Verifiable Language
+    This piece explores the challenges and considerations involved in creating a mainstream formally verifiable language. It delves into the complexities of designing languages that allow for mathematical proof of correctness, aiming for highly reliable software.
+    https://danilafe.com/blog/verifiable_language/
+[3] Verified Garbage: An experimental formally verified cryptography library
+    Verified Garbage is an experimental, formally verified cryptography library. This project focuses on building cryptographic primitives with rigorous mathematical proofs of correctness, aiming for higher security assurance in sensitive applications.
+    https://verified-garbage.dev/posts/announcing-verified-garbage/
+[3] Knuth: Moratorium on Bug Reports
+    Donald Knuth has declared a moratorium on bug reports for his software for a period. This decision by the influential computer scientist temporarily halts the submission of new bug reports for his ongoing work.
+    https://www-cs-faculty.stanford.edu/~knuth/moratorium.html
 
 ENTREPRENEURSHIP
-[4] Swiggy's Instamart to lay off 340 employees amid AI-led restructuring
-    Swiggy's quick commerce arm Instamart is cutting 340 employees, mostly in corporate and support roles, as it expands AI use across its processes. It signals how Indian consumer-tech firms are restructuring around AI.
-    https://yourstory.com/2026/11/swiggy-instamart-let-go-over-300-employees-ai-led-restructuring-move
-[4] Swiggy Instamart Lays Off 340 Employees Amid Organisational Restructuring
-    Swiggy's Instamart is laying off about 340 employees across corporate and support teams as part of an organisational restructuring. This duplicates the layoff story in item 4.
-    https://inc42.com/buzz/swiggy-instamart-lays-off-340-employees-amid-organisational-restructuring/
-[4] Should You Run Your Own AI or Pay a Provider? Here’s How to Decide.
-    The article weighs whether businesses should run open-weight AI models on their own servers or rent them from cloud providers. Open-weight models now make self-hosting a real option. This is a useful build-versus-buy decision frame for an engineer building AI tools for hospitals.
-    https://www.entrepreneur.com/business-news/should-you-run-your-own-ai-or-pay-a-provider-heres-how-to-decide
-[4] How Daniel Zeltser cold-emailed his way to employee #2 at Beacon Health
-    Daniel Zeltser left Duke to become Beacon Health's second engineering hire after cold-emailing the company. He is building AI agents to stop patient care from slipping through gaps, a problem close to clinic workflow tools.
-    https://www.ycombinator.com/blog/how-daniel-zeltser-cold-emailed-his-way-to-employee-2-at-beacon-health/
-[4] Launch HN: Versine (YC F26) – MCP to send and receive money
-    Versine (YC F26) launched an MCP server that lets AI agents send and request money from a wallet, with user approval via passkey. It supports sending to up to 100 people at once and to non-users, who cash out to a bank in about 2 minutes. Founders are ex-Stripe, Databricks, and Amazon engineers. Relevant to…
-    https://news.ycombinator.com/item?id=50634426
-
-HEALTH-TECH
-[5] STAT+: AI can analyze X-rays and CT scans to draft radiology reports. Will it make care better, safer?
-    Ahead of RSNA in Chicago, industry insiders are expected to debate whether AI systems that analyze X-rays and CT scans to draft radiology reports will improve care and safety. Directly relevant to clinical report generation and OCR-adjacent workflows.
-    https://www.statnews.com/2026/11/24/does-radiology-ai-draft-reports-make-care-better-safer-rsna/?utm_campaign=rss
-[4] AI-driven nutrition must combine cultural relevance with scientific validation: Experts
-    Panellists at the NutriWell Conclave said AI, computational food science and digital health tools could reshape India's nutrition, but need scientific validation and culturally relevant, clinically guided solutions. It is directly relevant to AI deployment in health settings.
-    https://health.economictimes.indiatimes.com/news/industry/ai-driven-nutrition-must-combine-cultural-relevance-with-scientific-validation-experts/136224023
-[4] Khaitan & Co, NATHEALTH release whitepaper on India’s healthcare regulatory framework
-    Khaitan & Co and NATHEALTH released a whitepaper on the legal and regulatory landscape of India's healthcare sector, covering patient-data governance, clinical AI deployment and compliance. It is a useful reference for building health AI products.
-    https://www.expresshealthcare.in/news/khaitan-co-nathealth-release-whitepaper-on-indias-healthcare-regulatory-framework/456048/
-[4] Govt approves 19,983 health infrastructure units under PM-ABHIM
-    The government approved 19,983 health infrastructure units under PM-ABHIM, according to the Union Health Secretary at a Bengaluru workshop. It signals large public health investment in facilities and surveillance across states.
-    https://health.economictimes.indiatimes.com/news/policy/govt-approves-19983-health-infrastructure-units-under-pm-abhim/136207228
-[4] 4baseCare ties with MSK Cancer Center to tap new clinical database
-    4baseCare will integrate clinical data from a select cohort of cancer patients into its AI oncology platform OncoTwin, in collaboration with MSK Cancer Center. The integration lets oncologists compare treatments and outcomes among clinically similar patients. It is directly relevant to clinical AI and structured oncology data work.
-    https://health.economictimes.indiatimes.com/news/health-it/4basecare-ties-with-msk-cancer-center-to-tap-new-clinical-database/136188870
+[4] Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)
+    WebBrain is an open-source browser agent that leverages local LLMs, specifically Ollama and llama.cpp. This project allows users to run AI agents directly within their browser, interacting with locally hosted large language models.
+    https://github.com/webbrain-one/webbrain
+[4] Show HN: Fleetlayer – Framework for running many AI agents on multiple machines
+    Fleetlayer is a framework designed to manage and run numerous AI agents across multiple machines. It addresses issues like exceeding API usage limits and managing multiple accounts, particularly for services like Claude. This tool helps streamline the orchestration of distributed AI agent workflows.
+    https://fleetlayer.ai/
+[3] Show HN: Understanding FAT16 – an interactive filesystem explainer
+    This 'Show HN' project presents an interactive explainer for the FAT16 filesystem. It includes interactive elements for making changes, reading files, and viewing bytes, along with a defragmentation mini-game, to demystify filesystem operations.
+    https://fat16.asciitweezers.com/
+[3] Show HN: unLAB.run – homelab in a tab using unkernel
+    unLAB.run is a new 'Show HN' project that enables running a homelab, including a network of Linux machines and a virtualized switch, directly within a browser tab. It utilizes the unkernel technology and is open source, inviting contributions.
+    https://unlab.run
+[3] Show HN: WikiVectors – makes any LLM smarter
+    WikiVectors is a project claiming to enhance any LLM's intelligence while streamlining operational costs. The creator stated cost reduction was a primary motivation, suggesting efficiency improvements for AI applications.
+    https://wikivectors.com/
