@@ -1,130 +1,139 @@
-Knowledge Updater · Sun 29 Nov 2026
+Knowledge Updater · Mon 30 Nov 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Test-as-data harness for agent-written Spring Boot services (score 4.8; effort 2, cost 1, fit 5)
-   A CLI and CI plugin that stores customer-level test scenarios as YAML files the coding agent is not allowed to edit, then runs them against Spring Boot services. It reports which scenarios an agent's patch broke and flags unnecessary edits. It is sold as a per-seat tool to backend teams using coding agents.
-   Why now: Fowler's piece on tests as data argues that customer-level tests must sit outside agent edits, and a study of coding-agent patches found they are larger than developers' and that most extra edits add tests, so teams need this guard now.
-   First step: Take one Spring Boot service you know and write ten scenario files in YAML, then have a coding agent modify the code and check whether the scenarios catch the regressions.
+1. Per-tenant token budget and kill switch for LLM agents (score 4.2; effort 2, cost 1, fit 4)
+   A drop-in Python or Java middleware that enforces spend caps per customer and per agent workflow, routes cheaper models when a budget is close, and stops runs that loop. It exports a cost dashboard. Aimed at Indian startups that run agents on usage-based pricing.
+   Why now: New serving papers show that LLM throughput and latency can be predicted from microbenchmarks, and Meta is allocating extra compute across requests, so teams need budget controls at the request level now.
+   First step: Build a weekend prototype that wraps an OpenAI-compatible client and logs per-request token cost, then run it on your own internship tool for one week.
 
-2. Pending-report follow-up tracker for Indian clinics and diagnostic labs (score 4.2; effort 3, cost 2, fit 5)
-   A WhatsApp-first SaaS that tracks every diagnostic report a clinic or lab has issued and flags those the doctor has not acknowledged or whose patient has not been contacted within a set window. The doctor sets the rules and decides every follow-up; the tool only drafts reminder messages for staff to send after doctor approval. It is priced per clinic per month.
-   Why now: Beacon Health's founders are building agents specifically to stop patient care slipping through gaps, which confirms that follow-up loss is a live, funded problem and not a theoretical one.
-   First step: Shadow the front desk at one clinic you have access to for a half day and log every manual step taken to chase a pending report.
+2. WhatsApp follow-up tracker for small clinics and diagnostic labs (score 4.0; effort 3, cost 1, fit 4)
+   A hosted tool that tracks which patients still owe a follow-up visit, repeat test, or report pickup, and sends consent-based WhatsApp reminders on the clinic's own number. Staff see a daily worklist, and the doctor decides what each reminder says. Sold per clinic for a flat monthly fee.
+   Why now: Y Combinator's Beacon Health profile shows that patient care still slips through gaps in follow-up, and AI agents are being built specifically to catch those gaps.
+   First step: Interview five clinic front-desk staff this week about how they currently track pending follow-ups, and write down the exact steps they take each day.
 
-3. Per-team LLM budget gateway with multi-account failover (score 4.0; effort 3, cost 1, fit 4)
-   A self-hosted-first proxy that sits in front of several LLM API keys or accounts, enforces a shared monthly budget per team, routes requests to the cheapest adequate model, and fails over when a limit is hit. It is sold as a hosted plan to small AI-building teams in India. It has no hardware and a small infrastructure footprint.
-   Why now: Fleetlayer shows developers are already hitting usage limits across multiple accounts, and CoordRoute formalises allocating one compute budget across requests, so a simple shared-budget gateway now has clear demand.
-   First step: Build a proxy in Spring Boot or Python that counts tokens per API key and returns a 429 when a daily cap is reached, then run it against your own agent traffic for a week.
+3. Behaviour-lock test packs for AI-written Spring Boot code (score 4.0; effort 3, cost 1, fit 4)
+   A service that turns a team's key customer flows into a versioned set of test cases stored as data, not code, which AI coding agents are not allowed to edit. It runs these tests in CI on every agent pull request and reports which behaviours changed. Sold as a monthly plan for Indian product teams that use AI coding tools.
+   Why now: Shopify rebuilt its app in 12 weeks with agents writing much of the code, and Fowler's note on tests stored as data explains why teams need a contract that agents cannot quietly rewrite.
+   First step: Pick one Spring Boot service you know well, write 15 customer-level test cases as YAML, and wire a runner that fails the build when any case breaks.
 
-4. Audit log for AI-drafted clinical text, sold to hospitals and radiology centres (score 3.8; effort 3, cost 2, fit 4)
-   A middleware library and dashboard that records every AI-generated draft in a clinical workflow, the clinician's edits, the final signed version, and the model and prompt version used. Hospitals and diagnostic chains get a defensible record of who changed what, which matters as liability for AI-drafted reports moves onto providers. It is sold per site as a compliance add-on.
-   Why now: STAT's coverage of AI drafting radiology reports ahead of RSNA shows the debate is shifting from whether to use these tools to who is accountable for their output.
-   First step: Write a one-page spec of the audit fields a radiology report needs and ask two radiologists you know whether they would want it.
+4. Radiology draft-review QA layer for Indian diagnostic centres (score 3.5; effort 4, cost 2, fit 4)
+   A SaaS layer that sits between an AI report-drafting tool and the radiologist's sign-off. It highlights where the draft differs from the findings, logs every edit, and produces a monthly accuracy and turnaround report for the centre. The radiologist makes every final call; the tool only checks and measures.
+   Why now: STAT is previewing RSNA debates on whether AI drafts of X-ray and CT reports will make care safer, which makes a review and audit layer a clear need for centres adopting these drafts.
+   First step: Find two diagnostic centres in Pune or Bengaluru through LinkedIn and ask whether they would share anonymised draft-versus-final report pairs for a pilot.
 
-5. Approval-gated payout MCP for small Indian companies' expense claims (score 3.8; effort 3, cost 2, fit 4)
-   An MCP server that lets an AI agent submit reimbursement or vendor payouts, but only after a named approver confirms each one. It sits on top of a licensed payout partner's API (Razorpay or Cashfree payouts, for example) so you never hold funds. Small companies pay a monthly fee to automate claims in their existing chat tool.
-   Why now: Versine has launched an MCP for agents to send and request money with a human approval step, showing the pattern is moving into production. Using a licensed partner's rails keeps the regulatory exposure small, which is the main lesson from failed fintech ventures.
-   First step: Read the payouts documentation of one licensed Indian partner and build a single approval-gated payout call in a test account.
+5. Passkey-approved spend guard for AI agents that move money (score 3.5; effort 3, cost 3, fit 4)
+   A thin approval layer for Indian SMBs that lets an AI agent request payouts, such as vendor or staff reimbursements, only within set limits. Any amount over the limit needs a passkey approval, and every action is logged. It sits on top of a licensed payout provider rather than building banking rails.
+   Why now: Versine launched an MCP server where agents send and request money, with each action approved by the user through a passkey, which shows the approval pattern is becoming the expected design.
+   First step: Write a one-page spec of the approval flow and check with a licensed payout provider's sandbox whether it supports webhooks for per-transaction approval callbacks.
 
 TECH
 -- AI & ML
-[5] Google Enhances its Open-Source MaxText Training Framework for Long-Context Training
-    Google has enhanced its open-source MaxText training framework, integrating four context-parallelism strategies for long-context LLM training. This enables training with up to 14 million tokens on Cloud TPUs, addressing memory and computational bottlenecks.
-    https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] What Is Qwen? A Guide to Alibaba’s AI Model Family
-    Decrypt published a guide to Alibaba's Qwen model family, which it says overtook Meta's Llama and spans small chatbots to trillion-parameter agents. It is a practical overview of model choices for GenAI pipelines.
-    https://decrypt.co/resources/what-is-qwen-guide-alibaba-ai-model-family
-[4] AI agents can already move money — who is accountable when they get it wrong?
-    As AI agents take on more financial decisions, the piece asks who is accountable when they make costly mistakes. It argues firms need safeguards that keep humans answerable for the risks agents create, which matters for anyone building agentic payment flows.
-    https://cointelegraph.com/opinion/ai-agents-can-already-move-money-who-is-accountable-when-they-get-it-wrong?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[4] Anthropic delays AI model training to address safety, "self improvement" concerns
+    Anthropic has delayed AI model training to address safety and self-improvement concerns. A new 14-day waiting period is meant to act as a speed limit on AI self-improvement, a notable precedent for frontier model governance.
+    https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/
+[4] Airbnb’s Same-Day Bug Fix Pipeline for Prod LLMs
+    Airbnb's engineering team built a pipeline that ships fixes for bugs in production LLM systems on the same day they are found. The title implies a practical model for running LLM applications in production, but the snippet gives no specifics.
+    https://blog.bytebytego.com/p/airbnbs-same-day-bug-fix-pipeline
+[4] Anthropic delays its next AI model as Amodei calls for laws to slow the frontier
+    Anthropic delayed pretraining its next model by six weeks, according to the report. Critics say the company's lobbying and a leaked draft bill suggest a different motive than stated, as Dario Amodei calls for laws to slow the frontier.
+    https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/
 -- System Design
-[4] The Database Pin: Zero-Downtime Database Migrations with Strong Read-After-Write Consistency
-    A Lobsters post on the 'Database Pin' technique for zero-downtime database migrations with strong read-after-write consistency. It targets a common production problem in distributed systems. The snippet has no further details.
-    https://www.linkedin.com/blog/engineering/infrastructure/the-database-pin-zero-downtime-database-migrations-with-strong-read-after-write-consistency
-[4] Pinecone Introduces Open Source Vector Search Extension for PostgreSQL
-    Pinecone released pg_pinecone, an open-source PostgreSQL extension that adds vector search to existing pgvector columns without a Pinecone account. It uses an IVF index with RaBitQ quantization and applies filters during search, not after, which helps selective queries that pgvector's HNSW handles poorly. This is directly relevant to RAG and embedding storage.
-    https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Optimistic Update vs. Immediate Intent
-    This discussion explores the concepts of 'Optimistic Update' versus 'Immediate Intent' in system design. It delves into different strategies for handling user interface feedback and data synchronization in distributed applications, impacting user experience and consistency.
-    https://romshark.github.io/ux-immediate-intent/
+[4] Uncovering Hidden TCP Throttling in the Linux Kernel
+    Research uncovering hidden TCP throttling in the Linux kernel. Kernel-level network behavior affects throughput and latency in distributed systems, so the finding is useful for debugging performance.
+    https://www.cdn77.com/blog/debugging-nginx-linux-contribution
+[4] ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks
+    Presents ServeCast, a performance model that predicts LLM serving throughput and latency under variable prompt and output lengths and continuous batching. It calibrates timing coefficients with microbenchmarks and transfers them across models on the same GPU. Useful for capacity planning in LLM deployments.
+    https://arxiv.org/abs/2611.37708v1
+[4] Anatomy of a Data Pipeline in Deep Learning Training
+    Profiles end-to-end deep learning data pipelines across NLP, vision, medical imaging and speech, using 11 open models on H100 GPUs and NVMe SSDs. It finds storage is not the main bottleneck and attributes time to other stages. Useful for diagnosing training pipeline performance.
+    https://arxiv.org/abs/2611.37532v1
 -- Crypto & Blockchain
-[3] Bitcoin ETFs Shatter Monthly Outflow Record With $5.5 Billion Exit in November
-    US spot Bitcoin ETFs shed about $5.5B in November, a monthly outflow record that surpassed June's $4.51B. The sustained redemptions point to sharp institutional selling, which is market-level news rather than actionable for this reader.
-    https://decrypt.co/384229/bitcoin-etfs-worst-month-ever-outflows-top-5-billion
-[3] Crypto ATM kiosks face potential January deadline in Massachusetts: Report
-    Massachusetts may impose a January deadline on crypto ATM operators as states and municipalities crack down on kiosks used in scams. Consumer-protection rules for crypto cash-out points are a relevant fintech compliance signal.
-    https://cointelegraph.com/news/crypto-atm-kiosks-face-potential-january-deadline-in-massachusetts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[3] Pots Money IBS exploit drains $5.71M in USDT on BNB Chain
-    An exploit on the Pots Money IBS protocol on BNB Chain drained about $5.71M in USDT, per PeckShieldAlert. The stolen funds stayed in one identified wallet while IBS's token fell 100%, a useful case study in DeFi security failures.
-    https://cointelegraph.com/news/pots-money-ibs-exploit-drains-571m-in-usdt-on-bnb-chain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] Quantum-resistant signatures for bitcoin wallets proposed by Localhost
+    Localhost has proposed quantum-resistant signatures for bitcoin wallets. The proposal addresses the long-term risk that quantum computers could break current signature schemes.
+    https://www.coindesk.com/markets/2026/11/30/do-not-publish-quantum-resistant-signatures-for-bitcoin-wallets-proposed-by-localhost
+[3] Galaxy Digital leads $103 million deal to help unfreeze Sky's stUSDS lending pool
+    Galaxy Digital leads a $103M deal to help unfreeze Sky's stUSDS lending pool. The transaction aims to restore liquidity in a DeFi lending market.
+    https://www.coindesk.com/business/2026/11/30/galaxy-digital-leads-usd103-million-deal-to-help-unfreeze-sky-s-stusds-lending-pool
+[3] Crypto powers daily payments across Latin America, frequently without users knowing
+    CoinDesk reports that crypto now supports daily payments across Latin America, often without users realising it. The story points to crypto's growing role as a background payment rail.
+    https://www.coindesk.com/business/2026/11/30/crypto-powers-daily-payments-across-latin-america-frequently-without-users-knowing
 -- Everything else
-[4] Rocket, an Indian rival to Lovable and Replit, is shutting down
-    Rocket, an Indian AI app-builder positioned against Lovable and Replit and backed by Accel and Salesforce Ventures, is shutting down. It says investors canceled a planned funding round, leaving only months of runway. It is a useful startup lesson on funding risk for Indian AI companies.
-    https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/
-[3] Post-quantum cryptography is breaking government censors
-    A Lobsters post titled 'Post-quantum cryptography is breaking government censors', with no details in the snippet. The title suggests PQC is being used to defeat state internet censorship. Relevance to this reader is indirect.
-    https://xetera.dev/article/post-quantum-crypto-is-breaking-gov-censors
-[3] Iran reportedly used Starlink in war with US
-    The Washington Post reports that Iran used Starlink satellites to help strike American military bases in the Middle East early in the war with the US. SpaceX reportedly imposed stricter identity verification to curb abuse. It is significant for satellite-internet security and misuse controls.
-    https://www.theverge.com/science/1045688/iran-starlink-war
+[4] Java News Roundup: Quarkus 4.0, Hibernate Reactive 5, Apache Juneau 10, Vector API, Lottie4J
+    InfoQ's Java roundup reports GA releases of Quarkus 4.0, Hibernate Reactive 5.0, and Apache Juneau 10.0. It also notes that the Vector API has been proposed to target JDK 28.
+    https://www.infoq.com/news/2026/11/java-news-roundup-nov23-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Nearly 2B credentials exposed in a publicly accessible database
+    Nearly 2 billion credentials were found in a publicly accessible database. Exposed credentials at this scale call for review of credential hygiene, and for breach-response and secrets-management practices in fintech and healthcare systems.
+    https://www.expressvpn.com/research/2billion-credentials-exposed
+[3] UK says cyberattack on welfare department was ‘AI-enabled’
+    UK Prime Minister Andy Burnham told lawmakers that a cyberattack on the welfare department was a "serious incident" and described it as AI-enabled. The snippet gives no further technical detail.
+    https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/
 
 FINANCE
-[4] TCS, Tata Steel, Tata Motors shares in top focus on Mon, Nov 30 amid important Tata Sons board meeting - Agenda details
-    Tata Sons' board meets on November 30 to consider a roadmap for a market listing and the reappointment of N Chandrasekaran. Tata Group stocks including TCS, Tata Steel and Tata Motors are expected to be in focus. A listing decision would be a major event for Indian markets.
-    https://www.livemint.com/market/stock-market-news/tcs-tata-steel-tata-motors-shares-in-top-focus-on-mon-nov-30-amid-important-tata-sons-board-meeting-agenda-details-11795963156999.html
-[4] Bank of India raises two MCLR rates from December 1: Will your loan EMI increase? What borrowers should know
-    Bank of India raised its overnight and one-month MCLR rates effective December 1, 2026, while other MCLR tenors are unchanged. Borrowers with loans linked to these rates may see higher EMIs when their loans reset.
-    https://www.livemint.com/money/bank-of-india-raises-two-mclr-rates-from-december-1-will-your-loan-emi-increase-what-borrowers-should-know-11795962398737.html
-[4] Trading gold and silver? SEBI’s December 1 rule could change how much money you need
-    SEBI's revised commodity derivatives margin rules take effect December 1, setting minimum initial margins of 6%, 8% and 10% based on volatility. This raises the capital needed to trade gold and silver futures.
-    https://www.livemint.com/money/trading-gold-and-silver-sebi-s-december-1-rule-could-change-how-much-money-you-need-11795953986469.html
-[4] RBI likely to raise rates by 50 bps in December policy: SBI Research
-    SBI Research expects the RBI to hike rates by 50 bps at its December policy, calling a 25 bps move an outlier. The call is driven by inflation near 6% despite strong Q2 GDP growth. A hike would raise borrowing costs, including home and personal loan EMIs.
-    https://economictimes.indiatimes.com/markets/stocks/news/rbi-likely-to-raise-rates-by-50-bps-in-december-policy-sbi-research/articleshow/136263746.cms
-[4] Foreign investors, crude oil, RBI policy likely to drive market this week
-    Analysts expect foreign investor flows, crude prices and macro data to drive markets this week, after Indian equities snapped a four-week winning streak. The RBI Monetary Policy Committee meets December 2-4, with the decision due Friday, December 4, alongside GDP and October industrial production data.
-    https://www.business-standard.com/markets/news/foreign-investors-crude-oil-rbi-policy-likely-to-drive-market-this-week-126112900317_1.html
+[4] Groww shares in focus on Tues: Up 42% in 2026| Broker firm overtakes Zerodha in NSE F&O trader count | Should you buy?
+    Groww shares opened at Rs 224.20 and closed at Rs 224.44 on Monday, touching an intraday high of Rs 226.17 on November 30. Reports say the broker has overtaken Zerodha in NSE F&O trader count, a notable shift for the fintech brokerage space.
+    https://www.livemint.com/market/stock-market-news/groww-shares-in-focus-up-42-in-2026-broker-firm-overtakes-zerodha-in-nse-f-o-trader-count-target-stop-loss-11796052134093.html
+[4] Tata Chemicals, Tata Motors, Tata Power shares in focus after Tata Sons board approves listing plans | Details here
+    Tata Chemicals, Tata Motors, Tata Power and Tata Investment Corporation are expected to be in focus after the Tata Sons board approved listing plans. The move is a significant corporate development for Indian equity markets.
+    https://www.livemint.com/market/stock-market-news/tata-chemicals-tata-motors-tata-power-shares-in-focus-after-tata-sons-board-approves-listing-plans-details-here-11796046078572.html
+[4] Major financial changes from tomorrow, Dec 1: What changes for bank customers, taxpayers and investors? Full list
+    Seven financial changes take effect December 1, including new SBI Card fees, revised ICICI cash charges, RBI's CRR norms, SEBI's commodity margins, GST procedures and NPS rules. LPG consumers also face Aadhaar e-KYC requirements. Directly affects regulatory compliance and personal finance.
+    https://www.livemint.com/money/major-financial-changes-from-tomorrow-dec-1-what-changes-for-bank-customers-taxpayers-and-investors-full-list-11796045012228.html
+[4] Gold loan NBFC shares fall as early signs of stress emerge in portfolios
+    Gold loan NBFC shares fell after reports of heightened RBI scrutiny and rising early-stage delinquencies in small-ticket loans. Overall asset quality is still described as healthy, but early stress signals in this segment matter for lenders.
+    https://www.business-standard.com/markets/news/gold-loan-nbfc-shares-fall-as-early-signs-of-stress-emerge-in-portfolios-126113001076_1.html
+[4] Tamil Nadu to launch health insurance scheme for all residents aged 70 and above from December 1: Check benefits
+    Tamil Nadu will launch a health insurance scheme for residents aged 70 and above on December 1, covering around 38 lakh senior citizens. Cashless treatment is available at 2,168 empanelled government and private hospitals. Relevant to state health-insurance design and hospital empanelment.
+    https://www.livemint.com/money/tamil-nadu-to-launch-health-insurance-scheme-for-all-residents-aged-70-and-above-from-december-1-check-benefits-11796040445706.html
 
 GENERAL KNOWLEDGE
-[4] College Board says hackers likely used AI to access student accounts
-    The College Board said hackers likely used AI tools to access systems students use to open accounts and apply for financial aid, exposing some users' names and emails. This is a direct example of AI-assisted attacks on identity and account systems.
-    https://www.npr.org/2026/11/29/nx-s1-6057155/college-board-hackers-ai-access-student-accounts
-[4] OpenAI counter-sues Apple over alleged theft of trade secrets
-    OpenAI has counter-sued Apple, alleging Apple stole trade secrets through a former employee. The case is a direct legal clash between two major tech companies.
-    https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss
-[3] Jerusalem Daily: Netanyahu offers to rotate Israeli premiership
-    Caretaker PM Benjamin Netanyahu has proposed a rotating premiership with rival Gadi Eisenkot. The offer is a notable attempt to end Israel's political deadlock.
-    https://www.aljazeera.com/video/newsfeed/2026/11/29/jerusalem-daily-netanyahu-offers-to-rotate-israeli-premiership?traffic_source=rss
-[3] What voters in Madrid say they want from Spain’s election
-    Voters in Madrid are queuing to cast ballots in Spain's general election. The coverage focuses on what voters there want from the vote.
-    https://www.aljazeera.com/video/newsfeed/2026/11/29/what-voters-in-madrid-say-they-want-from-spains-election?traffic_source=rss
-[3] Canadian FM: We’re entering this new world in a position of strength
-    Canada's finance minister says the country is building bridges abroad and entering a new global order from a position of strength. He framed this against the ongoing US trade war.
-    https://www.aljazeera.com/video/talk-to-al-jazeera/2026/11/29/canadian-fm-were-entering-this-new-world-in-a-position-of-strength?traffic_source=rss
+[4] Cryptographers are preparing to reveal potential AI threat to security
+    Cryptographers are preparing an announcement about a potential AI threat to cryptographic algorithms, reportedly from AI companies. New Scientist says the algorithms concerned are not yet widely deployed, which limits immediate risk but matters for long-term crypto planning.
+    https://www.newscientist.com/article/2601339-cryptographers-are-preparing-to-reveal-potential-ai-threat-to-security/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
+[4] Ghana limits bank withdrawals over cyber-attack targeting financial system
+    Ghana has limited bank withdrawals after a cyber-attack targeting its financial system disrupted digital payments through banks and payment platforms for days. The incident is a useful case study for payments and banking resilience.
+    https://www.bbc.co.uk/news/articles/ckj05e7gzq6go?at_medium=RSS&at_campaign=rss
+[3] Lebanon detains Syrian general wanted over 2013 Ghouta chemical attacks
+    Lebanon arrested former Syrian military commander Bassam al-Hassan on a French judicial request, over the 2013 Ghouta chemical attacks. It is a significant accountability story, though outside this reader's focus.
+    https://www.aljazeera.com/video/newsfeed/2026/11/30/lebanon-detains-syrian-general-wanted-over-2013-ghouta-chemical-attacks-2?traffic_source=rss
+[3] Modi government advances bid to expand parliament, set quota for women
+    Modi's government is pushing to increase parliament's size by 50 percent and reserve seats for women. The move would reshape India's legislature. It is major Indian policy but outside this reader's technical and domain focus.
+    https://www.aljazeera.com/news/2026/11/30/modi-government-advances-bid-to-expand-parliament-set-quota-for-women?traffic_source=rss
+[3] Does Behavior Emerge From Beyond the Physical World?
+    Quanta Magazine explores the 'Platonic space hypothesis,' a theory from a biologist that aims to explain emergent behaviour in novel life forms and agentic systems. The idea may interest readers working on complex adaptive systems and AI agents.
+    https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/
 
 ENTREPRENEURSHIP
-[4] Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)
-    WebBrain is an open-source browser agent that leverages local LLMs, specifically Ollama and llama.cpp. This project allows users to run AI agents directly within their browser, interacting with locally hosted large language models.
-    https://github.com/webbrain-one/webbrain
-[4] Show HN: Fleetlayer – Framework for running many AI agents on multiple machines
-    Fleetlayer is a framework designed to manage and run numerous AI agents across multiple machines. It addresses issues like exceeding API usage limits and managing multiple accounts, particularly for services like Claude. This tool helps streamline the orchestration of distributed AI agent workflows.
-    https://fleetlayer.ai/
-[4] Personal AI Agents Are Coming: Who Owns The Customer Now?
-    Inc42 examines personal AI agents that could handle tasks like grocery orders, restaurant bookings and bank balance checks, raising the question of who owns the customer relationship. This is relevant to agent-based product design and fintech.
-    https://inc42.com/features/personal-ai-agents-are-coming-who-owns-the-customer-now/
-[4] RBI Clubs 25 Card Payment Circulars Into A Single Framework
-    The RBI has merged 25 existing circulars on debit, credit and prepaid card transactions into a single framework. This simplifies compliance for payment operators and is directly relevant to fintech work.
-    https://inc42.com/buzz/rbi-clubs-25-card-payment-circulars-into-a-single-framework/
-[3] Coding is solved—now what do we do? | Simon Willison
-    Simon Willison discusses what it means to be a working software engineer at the end of 2026 in a 74-minute episode. The topic is directly relevant to the reader's career as a backend and AI engineer.
-    https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do
+[4] ED raids Aspora and Dodo Payments over alleged crypto-linked FEMA violations
+    The Enforcement Directorate searched fintech platforms Aspora and Dodo Payments and a Bengaluru-based individual on November 26 and 27 over alleged FEMA violations linked to crypto. The case matters for payments compliance and cross-border fintech regulation in India.
+    https://yourstory.com/2026/11/ed-raids-aspora-and-dodo-payments-over-alleged-crypto-linked-fema-violations
+[4] How To Build The Future: Supabase
+    Supabase co-founders Paul Copplestone and Ant Wilson discuss the company's origin and its three waves of AI-driven growth. The company oversees over 50 million databases, with 70% of new ones created by AI agents, which is directly relevant to backend and platform work.
+    https://www.youtube.com/watch?v=B73FE9Pypt0
+[4] ED Searches Aspora, Dodo Payments Over Alleged FEMA Violations
+    The Enforcement Directorate searched fintech platforms Aspora and Dodo Payments, plus an individual based in Bengaluru, over alleged FEMA violations. This duplicates item 8, and it matters for payments compliance and cross-border fintech oversight in India.
+    https://inc42.com/buzz/ed-searches-aspora-dodo-payments-over-alleged-fema-violations/
+[4] Scoring 2026's Predictions
+    Tom Tunguz scores 9.3 out of 12 on his 2026 predictions, noting agent task horizons reached 27 hours and vector databases grew 40%. Stablecoins missed 30% of international payments by two orders of magnitude, a relevant data point for fintech and AI infrastructure.
+    https://tomtunguz.com/scoring-2026-predictions/
+[4] Show HN: Kokoro-82M distilled to 3.27M params (13 MB, no espeak-ng, 31× faster)
+    Kokoro-82M is distilled to 3.27M parameters, a 13 MB model with no espeak-ng dependency and reportedly 31 times faster. Compact, fast text-to-speech is useful for speech pipelines and on-device deployment.
+    https://huggingface.co/drmhse/nano-edge-tts-standalone
 
 HEALTH-TECH
-[4] Probe into Oasis Fertility widens, two senior executives held in Hyderabad; Rs 487 cr deals under lens
-    Authorities detained two senior executives of Oasis Fertility in Hyderabad as the probe into Sadguru Healthcare widened to Rs 487 crore in deals. Allegations include unauthorized procedures and illicit cash collections related to oocyte donation. Significant for clinic compliance and governance.
-    https://health.economictimes.indiatimes.com/news/industry/probe-into-oasis-fertility-widens-two-senior-executives-held-in-hyderabad-rs-487-cr-deals-under-lens/136263277
-[3] 4 Notable Health Tech Funding Announcements in November
-    MedCity News lists several major health tech funding rounds announced in November. The snippet gives no company names or amounts, so the value depends on opening the full article.
-    https://medcitynews.com/2026/11/4-notable-health-tech-funding-announcements-in-november-2/
+[4] Health Systems Are Facing Legal Challenges In Training AI Models
+    Multiple lawsuits raise patient consent and privacy concerns over health systems sharing recorded conversations with outside entities for AI model training. This is directly relevant to building clinical AI tools, since data consent and privacy shape how training pipelines can be designed.
+    https://medcitynews.com/2026/11/health-systems-are-facing-legal-challenges-in-training-ai-models/
+[4] AIIMS Delhi performs India's first robotic-guided DBS surgery for Parkinson's
+    AIIMS Delhi performed India's first robotic-guided deep brain stimulation (DBS) surgery for Parkinson's, led by neurosurgery head Dr P Sarat Chandra with Tel Aviv University's Dr Ido Straus and neurology teams. Relevant as a clinical-AI/robotics milestone in Indian public hospitals.
+    https://health.economictimes.indiatimes.com/news/hospitals/aiims-delhi-performs-indias-first-robotic-guided-dbs-surgery-for-parkinsons/136279027
+[4] Innovaccer Integrates Grok Voice Into AI Agents to Automate Patient Engagement Workflows
+    Innovaccer is integrating its Gravity Voice AI with SpaceXSI's Grok Voice to move beyond call handling and scheduling toward broader patient-engagement workflow automation. Relevant to voice-agent design in clinical settings, and to the speech-to-text and agent stack.
+    https://medcitynews.com/2026/11/innovaccer-integrates-grok-voice-into-ai-agents-to-automate-patient-engagement-workflows/
+[3] Opinion: California is banning AI doctors. Instead, it should follow Utah’s lead
+    An opinion piece by Alon Bergman argues California's move to ban AI doctors is misguided and that the state should follow Utah's regulatory sandbox approach. It is a useful policy signal for anyone deploying clinical AI, though it is an opinion rather than news.
+    https://www.statnews.com/2026/11/30/california-ai-doctor-ban-research-doctronic-utah/?utm_campaign=rss
+[3] Deep Hospital and Ujala Cygnus announce strategic partnership
+    Deep Hospital, Ludhiana, announced a strategic partnership with General Atlantic and Ujala Cygnus Hospitals, which acquired an equity stake. Capacity will rise from 240+ to 350 beds in the near term. Signals continued private hospital consolidation and capital flowing into Tier-2 city healthcare.
+    https://www.expresshealthcare.in/news/deep-hospital-and-ujala-cygnus-announce-strategic-partnership/456061/
