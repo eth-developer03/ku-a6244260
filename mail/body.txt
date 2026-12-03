@@ -1,139 +1,139 @@
-Knowledge Updater · Wed 02 Dec 2026
+Knowledge Updater · Thu 03 Dec 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Clinic report-to-action tracker for pending lab and imaging follow-ups (score 4.2; effort 3, cost 2, fit 5)
-   A B2B SaaS for small clinics and diagnostic labs that ingests OCR'd reports, flags results the doctor has marked as needing follow-up, and tracks whether the patient was contacted and the action closed. The doctor decides all clinical actions; the tool only tracks the loop and sends reminders to front-desk staff.
-   Why now: Beacon Health's push to stop patient care slipping through gaps shows the demand for closed-loop follow-up, and Aidoc's study confirms radiology reporting is a high-volume workflow clinics are already handling.
-   First step: Interview three clinic front-desk staff in your network about how they currently track pending reports and callbacks, and write down the exact steps.
+1. Unacknowledged-report tracker for labs and clinics (score 4.2; effort 3, cost 2, fit 5)
+   A SaaS dashboard for diagnostic labs that tracks every report dispatched to a referring doctor, flags reports never acknowledged, and escalates through reminders to the clinician and the front desk. Priced monthly per lab, with SMS and email alerts.
+   Why now: Beacon Health's second engineer is building AI agents to stop patient care slipping through gaps, which confirms that follow-up loops are a funded problem in healthcare software.
+   First step: Ask one lab or clinic for 30 days of report dispatch logs and count how many reports have no recorded acknowledgement.
 
-2. LLM gateway cost guard for small GenAI teams in India (score 4.2; effort 2, cost 1, fit 4)
-   A thin, self-hostable proxy that sits in front of Vertex AI and other model APIs, enforcing per-feature token budgets, caching repeated prompts, and sending monthly cost reports. Sell hosted plans to small product teams who lack the time to run an open-source gateway themselves.
-   Why now: GoModel's 145K Docker pulls show strong demand for open-source LLM gateways, and Meta's compute-allocation work shows serving cost is now a first-order design concern.
-   First step: Put a simple token-counting middleware in one of your existing GenAI pipelines and log cost per request for a week to see where the spend actually goes.
+2. Payment-key leak scanner for Indian merchant codebases (score 4.2; effort 2, cost 1, fit 4)
+   A pre-commit hook and CI scanner that detects live payment gateway keys, webhook secrets and bank credentials in a merchant's own repositories, env files and logs, then guides rotation. Sold as a small monthly plan to Indian SaaS and D2C startups.
+   Why now: Razorpay disclosed a security incident in its own systems ahead of its IPO, which shows that merchants' integration secrets are a live risk they must manage themselves.
+   First step: Write a pre-commit regex scanner for Razorpay and Cashfree key formats and run it across your own repositories to see what turns up.
 
-3. Employee reimbursement and benefit payout API on UPI and IMPS rails (score 4.0; effort 3, cost 3, fit 5)
-   A B2B payouts API for Indian HR and expense platforms that disburses employee claims and benefits over bank rails with validation of beneficiary accounts before transfer. It is a thin orchestration layer over existing banking partners, with a fixed per-payout fee.
-   Why now: Stripe's managed stablecoin card program lowers the effort of global payouts, and Tunguz's scoring of 2026 predictions notes stablecoins missed international payments, showing that the cheaper, faster rail gap in payouts is still open for domestic Indian use.
-   First step: List three Indian HR or expense SaaS tools that disburse reimbursements today and note which payout provider each uses and the fees they pay.
+3. Attack-surface test harness for agent and RAG pipelines (score 4.0; effort 3, cost 1, fit 4)
+   A CI tool that injects test attacks through user messages, retrieved documents, tool outputs and system prompts, then reports which surfaces let the agent leak data or take unauthorised actions. Sold as a per-repo subscription to Indian teams shipping RAG or agent features.
+   Why now: A study across nine surfaces and five models found attack success rates change with the delivery surface, and Sandprobe shows teams want to know what a hijacked agent can reach.
+   First step: Write 20 attack cases spread across four surfaces against one RAG pipeline you have built, and log which ones pass through.
 
-4. SIM-swap and identity-change guard API for Indian fintech and payouts (score 3.5; effort 3, cost 3, fit 4)
-   A small API that fintechs and payout platforms call before a bank account or contact change to check whether the customer's SIM or device binding has changed recently. It returns a risk signal and step-up recommendation, leaving the final decision with the fintech.
-   Why now: Inc42's analysis of SIM binding asks whether India can block fraudsters without locking out users, and NSA's post-quantum advisory signals that KYC data needs stronger protection, creating urgency for identity checks.
-   First step: Map the three fields your payout flows currently accept without verification (phone, bank account, email) and draft a one-page rule set for when a change should trigger step-up.
+4. Cryptography inventory CLI for post-quantum planning (score 4.0; effort 3, cost 1, fit 4)
+   A command-line scanner that walks Java and Python repositories and TLS configs, lists every RSA, ECDSA and key-exchange usage, and ranks migration priority by data sensitivity. Sold as a one-time report plus a subscription for Indian fintech teams preparing for PQC deadlines.
+   Why now: The NSA advised immediate migration to post-quantum cryptography, and Cloudflare moved its full PQC deadline from 2029 to 2027, which gives teams a concrete timeline to plan against.
+   First step: Run a grep and config scan across one Java service you work on for RSA, ECDSA and TLS cipher settings, and list every hit in a spreadsheet.
 
-5. Self-hosted, on-prem AI document assistant for Indian clinics and small hospitals (score 3.2; effort 4, cost 3, fit 4)
-   Package an open-weights LLM with a RAG layer for discharge summaries and referral letters that runs on a single on-prem server or a private VPC in India. Sell it as a flat yearly license to clinics that will not send patient data to a public cloud.
-   Why now: AWS making Claude available on-premises for regulated sectors like healthcare shows enterprise buyers now expect data to stay inside their own facility, and Tunguz predicts enterprises will own their models in 2027.
-   First step: Benchmark two open-weights models on ten anonymised discharge summaries you already have from your internship and record quality and latency on a single GPU box.
+5. Draft-report discrepancy checker for diagnostic centres (score 3.2; effort 4, cost 3, fit 4)
+   A tool that sits between a radiologist's draft report and final sign-off, flagging mismatches between the draft wording, measurements and structured findings. The radiologist resolves every flag and remains the sole decision-maker. Sold per-seat to Indian diagnostic chains and standalone imaging centres.
+   Why now: A blinded study of over 20,000 CT and chest X-ray images found 45% fewer significant discrepancies when radiologists used AI assistance, and hospital generative AI use is growing fast.
+   First step: Interview three radiologists or report-writers at Indian imaging centres you know and ask them to list the last five discrepancies that reached a final report.
 
 TECH
 -- AI & ML
-[4] Gemini 4 Live and Gemini 4 Live Translate
-    Google has announced Gemini 4 Live and Gemini 4 Live Translate, real-time conversational and translation models. They are relevant to speech and translation capabilities for GenAI products on Vertex AI.
-    https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/
-[4] AWS is making Anthropic Claude available on-premises for the first time
-    Anthropic's Claude will be available on-premises through AWS's fully managed AI Factories infrastructure, placing it in customers' data centres for the first time. This matters for regulated deployments such as healthcare and fintech, where data residency is a constraint.
-    https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/
-[4] Morning Minute: Amazon and Google Release Open-Sourced Frontier AI on the Same Day
-    Amazon and Google both released open-source frontier AI models on the same day. Amazon's focuses on agentic coding, while Google's targets curing cancer.
-    https://decrypt.co/384414/morning-minute-amazon-and-google-release-open-sourced-frontier-ai-on-the-same-day
+[4] OpenAI’s GPT-6.2 Astra Cracked the UK’s Toughest Hacking Test in Five Hours for $50
+    OpenAI's GPT-6.2 Astra beat the UK government's toughest simulated hacking challenge in just over five hours, for about $50. The challenge reportedly took five months to build. This shows frontier models can rapidly solve advanced offensive security tasks, which matters for AI safety and security planning.
+    https://decrypt.co/384448/openai-gpt-6-2-astra-cracked-uk-toughest-hacking-test
+[4] Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost
+    Google announced Gemini 4 Live and Gemini 4 Live Translate, voice models with a major speed improvement. The update targets real-time speech interaction. Relevant to your speech-to-text and GenAI pipeline work.
+    https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/
+[4] Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface
+    Shows that delivering the same attack through different agent surfaces, such as user messages, system prompts, tool outputs and environment state, changes success rates across nine surfaces and five large models. It also studies simultaneous multi-surface attacks. Directly relevant if you ship tool-using RAG or agent pipelines.
+    https://arxiv.org/abs/2612.04309v1
 -- System Design
-[4] Show HN: Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC
-    Warpspec runs TLA+ model checking on a GPU and is reported as 4,600 times faster than TLC. It is directly relevant to verifying distributed protocols and concurrent system designs.
-    https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/
-[3] TreeWalker: Avoiding redundant work across rows and trees
-    Shopify's open-source Rust inference engine, TreeWalker, scored its delivery model nearly 4x faster than the previous evaluator by avoiding redundant work across rows and trees. It offers a concrete performance technique for batch evaluation. Relevant to backend performance engineering.
-    https://shopify.engineering/treewalker
-[3] Robust Binary-Compressed Communication in Distributed Learning and the Optimality of SignSGD
-    The paper analyzes binary-compressed distributed learning and shows that majority-vote SignSGD has Byzantine-robustness properties under its assumptions. It targets the trade-off between bandwidth limits and fault tolerance in gradient aggregation. This is relevant to distributed training design where communication cost and faults both matter.
-    https://arxiv.org/abs/2612.02170v1
+[4] Workflows and Durable Execution: Beyond Request-Response
+    An explainer on workflows and durable execution as an alternative to request-response processing for long-running processes. The snippet is brief, so details are limited. It is relevant to designing reliable multi-step backend jobs.
+    https://blog.bytebytego.com/p/workflows-and-durable-execution-beyond
+[4] DigitalOcean MicroVMs Simplify Agentic Workflows with Isolated, Resumable Virtual Machines
+    DigitalOcean made MicroVMs generally available, offering isolated virtual machines that can be paused and resumed without idle compute charges. They target AI agents and coding platforms needing secure execution. Relevant for sandboxing agent workloads.
+    https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Cloudflare will be fully post-quantum in 2027
+    Cloudflare moved its deadline to be fully post-quantum from 2029 to 2027, citing AI-accelerated research that makes migration more urgent. For backend engineers, it signals a near-term timeline for PQC in production infrastructure.
+    https://blog.cloudflare.com/project-quantum-leap/
 -- Crypto & Blockchain
-[4] Launch global cards faster with Stripe’s managed stablecoin card program
-    Stripe launches a managed stablecoin card program that lets businesses issue branded virtual cards linked to customers' stablecoin balances. It lowers the integration effort for global card issuance. Relevant to fintech payouts and stablecoin rails.
-    https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program
-[3] EXCLUSIVE: How THORChain reopened Ether trading after the $1.5B Bybit hack
-    Nodes tied to two wallets cast 11 of 19 votes to reopen ether swaps on THORChain after the $1.5 billion Bybit hack. One wallet was linked to co-founder Chad Barraford. The governance decision shows how a DeFi protocol handled a major exploit.
-    https://cointelegraph.com/features/exclusive-how-thorchain-reopened-ether-trading-after-bybit-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[3] Alpaca's FINRA approval could bring tokenized stocks to hundreds of brokers and fintechs
-    Alpaca received FINRA approval, which could let it bring tokenized stocks to hundreds of brokers and fintechs. Tokenized equities distribution through brokerage APIs is a relevant development for fintech infrastructure.
-    https://www.coindesk.com/business/2026/12/02/alpaca-s-finra-approval-could-bring-tokenized-stocks-to-hundreds-of-brokers-and-fintechs
+[3] Who gets paid when stablecoins reach Jamaica?
+    Stablecoins could lower the cost of sending money home to Jamaica, but the final savings depend on exchange rates and cash-out fees. For someone building payouts, the off-ramp cost structure is the key takeaway.
+    https://cointelegraph.com/news/who-gets-paid-when-stablecoins-reach-jamaica?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] Bitcoin slid on a cryptography warning that never said which systems were at risk
+    Bitcoin fell after a cryptography warning that did not identify which systems were at risk. The vagueness makes it hard to act on, though it signals market sensitivity to post-quantum security concerns.
+    https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk
+[3] Cloudflare Speeds Up Quantum Deadline as Saylor Says Bitcoin Can Upgrade
+    Cloudflare pulled its post-quantum deadline forward by two years, while Michael Saylor said no practical attack on bitcoin's cryptography has been shown. Bitcoin's own post-quantum fix is still in draft. Useful for tracking how infrastructure providers set migration timelines.
+    https://bitcoinmagazine.com/news/cloudflare-quantum-deadline-bitcoin
 -- Everything else
-[4] NSA Advises Immediate Transition to Post-Quantum Cryptography
-    The NSA has advised organizations to move immediately to post-quantum cryptography. For a backend engineer working on payments and KYC data, this signals a near-term need to plan crypto migration.
-    https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
-[3] Subminute CI
-    'Subminute CI' describes a continuous integration setup that runs builds in under a minute. It is useful for developer productivity and pipeline performance, though the snippet gives no details.
-    https://engineering.moab.com/posts/subminute-ci/
-[3] White House and NSA Say AI Isn’t an Immediate Threat to Cryptography
-    The White House cyber office, NSA and CISA said recent AI findings affecting some cryptography do not pose an immediate, widespread threat. The statement followed Anthropic's theoretical lattice-cryptography papers.
-    https://bitcoinmagazine.com/news/white-house-nsa-ai-cryptography-not-threat
+[4] U.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000
+    The US government urged a faster move to quantum-resistant encryption, and bitcoin fell to around $52,000 in the same news cycle. The policy push affects any team planning a post-quantum cryptography migration.
+    https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000
+[4] Anthropic, Google, Microsoft join US push for post-quantum cryptography
+    Eight tech companies, including Anthropic, Google, and Microsoft, backed a faster US rollout of post-quantum cryptography standards after federal agencies said AI discoveries affect some systems in use. Engineers responsible for long-lived encryption should track the migration timelines.
+    https://cointelegraph.com/news/anthropic-google-microsoft-back-quantum-resistant-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[4] Tiger Global in talks to back India’s BharatPe at a steep valuation cut
+    Tiger Global is in talks to back India's BharatPe, which is seeking around $100 million in fresh funding at different valuations for existing and new investors. The deal reflects a steep valuation cut for the fintech. It matters for your fintech and payments domain knowledge.
+    https://techcrunch.com/2026/12/02/tiger-global-in-talks-to-back-indias-bharatpe-at-a-steep-valuation-cut/
 
 FINANCE
-[4] RBI invites public comments on the Draft “Reserve Bank of India (Treatment of Wilful Defaulters and Large Defaulters) Directions, 2026”
-    The RBI issued a draft of the Treatment of Wilful Defaulters and Large Defaulters Directions, 2026, for public comment. It reviews the 1999 framework after banks flagged operational difficulties and the existing ₹25 lakh threshold.
-    https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64107
-[4] 5% DA hike likely in January 2027: How much extra salary could central govt employees get ahead of 8th Pay Commission?
-    Central government employees may see a 5-percentage-point DA hike from January 2027, lifting DA from 63% to 68%. The revision would raise monthly salaries and dearness relief for pensioners, ahead of the 8th Pay Commission.
-    https://www.livemint.com/money/personal-finance/5-da-hike-likely-in-january-2027-how-much-extra-salary-could-central-govt-employees-get-ahead-of-8th-pay-commission-11796234228128.html
-[4] Benchmarks slide nearly 1% amid rising oil prices; Sensex declines 850 pts
-    The Sensex fell 1.01% and the Nifty 50 dropped 0.86%, led by IT, banking and heavyweight stocks, as oil prices rose ahead of the RBI policy decision. The move matters for an Indian salaried investor watching the RBI decision and market direction.
-    https://www.business-standard.com/markets/news/benchmarks-slide-nearly-1-amid-rising-oil-prices-sensex-declines-850-pts-126120201326_1.html
-[4] SEBI cautions investors against unregulated products, including foreign securities
-    SEBI cautioned investors that unregulated products, including foreign securities, carry no access to investor protection under its jurisdiction or that of recognised exchanges. This repeats the regulator's warning about offshore investments. It is useful for personal finance decisions.
-    https://www.thehindubusinessline.com/markets/sebi-cautions-investors-against-unregulated-products-including-foreign-securities/article71770178.ece
-[4] BSE gets Sebi's approval to launch derivatives on MSCI India index
-    SEBI approved BSE's plan to launch cash-settled monthly futures and options on the MSCI India index, which has 165 stocks and covers about 85% of India's equity universe. The product broadens derivatives access to a benchmark index. It is a relevant market-structure development for derivatives participants.
-    https://www.business-standard.com/markets/news/bse-gets-sebi-s-approval-to-launch-derivatives-on-msci-india-index-126120201363_1.html
+[5] Razorpay files updated IPO papers with SEBI; proposes ₹2,700 crore fresh issue
+    Razorpay has filed updated IPO papers with SEBI, proposing a ₹2,700 crore fresh issue, while existing investors plan a major share sale. The listing would be a benchmark for Indian payments and fintech valuations. It is directly relevant to payouts and fintech work.
+    https://www.thehindubusinessline.com/markets/razorpay-files-updated-ipo-papers-with-sebi-proposes-2700-crore-fresh-issue/article71773822.ece
+[4] RBI drops $2 million threshold for forex risk reserve, exempts small firms
+    The RBI removed the $2 million threshold under its forex risk reserve (FERR) rules and exempted small firms. The change follows its decision to let state-run oil refiners source half their dollar needs from the open market. Compliance teams at exporters and importers will need to update processes.
+    https://www.thehindubusinessline.com/markets/forex/rbi-drops-2-million-threshold-for-forex-risk-reserve-exempts-small-firms/article71774124.ece
+[4] Gold loan borrowers: Why are banks auctioning pledged jewellery after gold prices fall, and what can you do to avoid it?
+    Banks are auctioning pledged jewellery as falling gold prices, high borrowing and RBI loan-to-value limits squeeze gold loan borrowers. The stress points to risk in secured lending and a possible product or data opportunity for fintech lenders.
+    https://www.livemint.com/money/personal-finance/gold-loan-borrowers-why-are-banks-auctioning-pledged-jewellery-after-gold-prices-fall-and-what-can-you-do-to-avoid-it-11796309802793.html
+[4] RBI policy meeting tomorrow: What lies ahead for interest rates, bond yields and debt mutual fund investors?
+    Dezerv's Vaibhav Porwal expects the RBI to raise the repo rate by 25 bps to 5.75% at its December 4 policy meeting, with bond markets already pricing it in. He sees 10-year G-Sec yields testing 7.50% and favours short-duration debt funds.
+    https://www.livemint.com/money/personal-finance/rbi-policy-meeting-tomorrow-what-lies-ahead-for-interest-rates-bond-yields-and-debt-mutual-fund-investors-11796308982543.html
+[4] Morgan Stanley raises NSE target price by 20% to Rs 2,785; raises FY27-FY29 EPS estimates
+    Morgan Stanley raised its NSE price target 20% to ₹2,785 and lifted FY27-FY29 EPS estimates by 7-10%. The change follows faster-than-expected trading recovery after the Q2 slowdown and gains in NSE's index options share. It is a useful signal on Indian exchange sentiment.
+    https://economictimes.indiatimes.com/markets/stocks/news/morgan-stanley-raises-nse-target-price-by-20-to-rs-2785-raises-fy27-fy29-eps-estimates/articleshow/136421834.cms
 
 GENERAL KNOWLEDGE
-[3] German embassy in Kyiv damaged as eight killed in Russian drone attacks, Ukraine says
-    Russian drone attacks killed eight people and damaged the German embassy in Kyiv, according to Ukrainian officials. Six more people were killed in a Russian air strike on the main bus terminal in Kharkiv.
-    https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss
-[3] We’ve long sought a way to control genes. We may have finally found it
-    A new CRISPR method can switch genes on and off rather than deleting them, which could affect disease treatment and biology research. A notable scientific development with limited direct relevance to this reader.
-    https://www.newscientist.com/article/2601671-weve-long-sought-a-way-to-control-genes-we-may-have-finally-found-it/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
-[3] Rubio warns Ukraine war risks spreading into other countries
-    US Secretary of State Marco Rubio, speaking at a NATO summit in Brussels, warned that the Ukraine war risks spreading into other countries. Allies are concerned that hostile actions are increasingly occurring on NATO territory.
-    https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss
-[3] Paraguay's ex-first lady charged with money laundering after Ueno bank collapse
-    Paraguay's former first lady, Leticia Ocampos, has been charged with money laundering in connection with the collapse of Ueno bank. She denies being a co-perpetrator, and the collapse triggered a financial crisis.
-    https://www.bbc.co.uk/news/articles/c62058qv7nx9o?at_medium=RSS&at_campaign=rss
-[3] EU force boards suspected Russian 'shadow fleet' ship in Arabian Sea
-    An EU force boarded a suspected Russian 'shadow fleet' tanker in the Arabian Sea. BBC Verify's analysis of shipping data shows the vessel has longstanding links with Iran.
-    https://www.bbc.co.uk/news/articles/ckvg2j1ze5xzo?at_medium=RSS&at_campaign=rss
+[4] Anthropic Says Its A.I. Found a Theoretical Way to Crack Certain Advanced Encryption Systems. Here's What to Know
+    Anthropic says its AI found a theoretical algorithm that could break certain advanced encryption systems. These systems are rarely deployed and were designed for a future with quantum computers. Relevant to crypto migration planning and AI security risk.
+    https://www.smithsonianmag.com/smart-news/anthropic-says-its-ai-found-a-theoretical-way-to-crack-certain-advanced-encryption-systems-heres-what-to-know-180989971/
+[4] Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv
+    Russia struck a shopping centre in Kyiv during a wave of drone and missile attacks that overwhelmed air defences and caused deaths. It is a major world event with serious humanitarian consequences.
+    https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss
+[4] What are the different ways that AI could break encryption?
+    AI's rapid progress in mathematics and computer science may enable attacks that break common encryption methods. The article outlines plausible ways this could happen.
+    https://www.newscientist.com/article/2602143-what-are-the-different-ways-that-ai-could-break-encryption/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
+[4] UK security agency confirms there is a real threat to encryption
+    The UK National Cyber Security Centre confirmed a genuine new threat to encryption, following warnings from the US NSA. Details remain classified, leaving practitioners with limited guidance.
+    https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
+[4] Tech companies issue urgent call for advanced security over AI threat
+    Major tech firms are urging encryption upgrades after a US NSA warning about the threat AI poses to current security. The call matters for anyone building systems that depend on encrypted communications.
+    https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss
 
 ENTREPRENEURSHIP
-[4] He Helped Build Grok. Now He’s Betting Against the Labs.
-    Igor Babuschkin, xAI co-founder and Grok builder, is launching River AI, which helps founders fine-tune models on their own customer data. River reportedly raised over $1B and passed $100M ARR. A YC Lightcone test used Claude and $46 of credits to fine-tune a model that invents YC startups. Relevant to fine-tuning economics and build-vs-buy decisions…
-    https://www.youtube.com/watch?v=78uR65ljtUU
-[4] SIM Binding: Can India Lock Out Fraudsters Without Locking Out Users?
-    The article examines SIM binding as an anti-fraud measure in India, asking whether it can block fraudsters without locking out legitimate users. Messaging accounts can outlive the SIM used to register them. This is relevant to fintech authentication and KYC design.
-    https://inc42.com/buzz/sim-binding-can-india-lock-out-fraudsters-without-locking-out-users/
-[4] Show HN: Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC
-    Warpspec runs TLA+ model checking on a GPU and is reported as 4,600 times faster than TLC. It is directly relevant to verifying distributed protocols and concurrent system designs.
-    https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/
-[4] Show HN: Sandprobe – what can a hijacked AI agent reach from its sandbox?
-    Sandprobe is a tool for testing what a hijacked AI agent can reach from its sandbox. It is directly relevant to security for agentic GenAI pipelines.
-    https://github.com/summationai/sandprobe
-[3] Spinny Lays Off 50 Employees Amid Automation Push
-    Spinny, an IPO-bound used car marketplace, laid off 50 employees as part of a broader retrenchment tied to an automation push. It is relevant as a signal of AI-driven operational change in Indian startups.
-    https://inc42.com/buzz/spinny-lays-off-50-employees-amid-automation-push/
+[5] Razorpay Discloses Security Breach, Technical Incident Involving ₹76.9 Cr Ahead Of IPO
+    Fintech major Razorpay reported a security incident at its Malaysian subsidiary and a separate technical incident in India, involving ₹76.9 Cr, ahead of its IPO. Highly relevant to fintech security, incident handling and payment-system risk.
+    https://inc42.com/buzz/razorpay-hit-by-cybersecurity-incidents-involving-%e2%82%b976-9-cr-ahead-of-ipo/
+[4] Anthropic, OpenAI, Google, Microsoft and others make joint statement on higher digital security standards
+    Anthropic, OpenAI, Google, Microsoft and others issued a joint statement backing higher digital security standards in response to quantum computing threats, following a US government call. Significant for security planning and post-quantum migration in backend systems.
+    https://yourstory.com/2026/12/anthropic-amazon-openai-google-microsoft-make-joint-statement-on-higher-digital-security-standards
+[4] Razorpay files updated DRHP, plans to raise Rs 2,700 Cr through fresh issue
+    Razorpay filed an updated DRHP to raise Rs 2,700 Cr via a fresh issue, with existing investors including Tiger Global and Lightspeed tendering shares. Directly relevant to fintech payouts and an IPO-stage payments company.
+    https://yourstory.com/2026/12/razorpay-updated-drhp-to-raise-rs-2700-cr-fresh-issue
+[4] Exclusive: Pristyn Care’s Auditor Quits Over Proposed Fee Cut
+    Healthtech unicorn Pristyn Care's statutory auditor B S R & Co. LLP resigned after the startup proposed a significant fee cut. A governance red flag for a major Indian healthtech company, relevant to the healthtech section.
+    https://inc42.com/buzz/exclusive-pristyn-cares-auditor-quits-over-proposed-fee-cut/
+[4] InCred Holdings’ IPO To Open On December 9, KKR To Offload 4 Cr Shares
+    InCred Holdings, parent of lending unicorn InCred Finance, opens its IPO on December 9, with KKR offloading 4 Cr shares. A significant fintech lending IPO relevant to the reader's fintech domain.
+    https://inc42.com/buzz/incred-holdings-ipo-to-open-on-december-9-kkr-to-offload-4-cr-shares/
 
 HEALTH-TECH
-[5] New Study Finds Radiologists Using AI Are More Accurate Than Those Not Using AI Tools
-    Aidoc's blinded peer-review evaluation of more than 20,000 CT and chest X-ray images found 45% fewer clinically significant discrepancies for CT and 31% fewer for chest X-rays when radiologists used its First Read AI tool. This is direct evidence for AI-assisted clinical report drafting, which matches the reader's work.
-    https://medcitynews.com/2026/12/new-study-finds-human-radiologists-using-ai-are-more-accurate-than-those-not-using-ai-tools/
-[4] STAT+: Health care has an AI codemaxxing problem. Will penalizing doctors fix it?
-    STAT's AI Prognosis newsletter covers AI-driven coding inflation, debate over penalizing doctors for it, and ChatGPT health privacy issues. The coding-inflation and health-privacy topics bear on clinical documentation and AI tools.
-    https://www.statnews.com/2026/12/02/will-penalizing-doctors-fix-healthcare-codemaxxing-problem-ai-prognosis/?utm_campaign=rss
-[4] Opinion: Medical AI benchmarks are a mess. Here’s what should change
-    Stanford's Simar Bajaj and Nigam Shah argue that medical AI benchmarks are an incoherent patchwork of scores and propose changes. Reliable evaluation matters for anyone building clinical AI tools.
-    https://www.statnews.com/2026/12/02/medical-ai-benchmarks-taxonomy-stanford-medhelm-consortium/?utm_campaign=rss
-[4] 'To streamline working', NMC's draft rules seek to give chief immense power
-    NMC draft regulations would let the chairperson issue policies, guidelines or circulars during "special circumstances or emergency", terms the draft does not define. Clinicians and hospitals would face less predictable regulatory decisions if this is adopted.
-    https://health.economictimes.indiatimes.com/news/policy/to-streamline-working-nmcs-draft-rules-seek-to-give-chief-immense-power/136361377
-[4] Carrot Launches AI Agent to Support Pregnancy and Postpartum
-    Carrot launched Good Answers, an AI agent that gives evidence-based support for pregnancy and postpartum care. It is a direct example of a consumer-facing clinical AI agent, a pattern relevant to the reader's AI support tooling work.
-    https://medcitynews.com/2026/12/carrot-launches-ai-agent-to-support-pregnancy-and-postpartum/
+[5] STAT+: Hospital use of generative AI explodes, data show
+    STAT's newsletter reports rapid growth in hospital use of generative AI, citing new data. It also covers FDA regulation of AI in radiology and a ChatGPT health privacy update. Strong signal on real-world adoption of generative AI in hospitals, which bears directly on your internship work.
+    https://www.statnews.com/2026/12/03/hospital-use-of-generative-ai-explosive-growth-health-tech/?utm_campaign=rss
+[4] AHPI seeks differential trade margin caps across oncology, specialty and routine drugs
+    AHPI urged the NPPA to set differential trade margin caps for oncology, specialty and routine drugs rather than a blanket 30% cap, which it says could hurt drug availability. Directly relevant to hospital pharmacy economics and healthcare operations.
+    https://health.economictimes.indiatimes.com/news/industry/ahpi-seeks-differential-trade-margin-caps-across-oncology-specialty-and-routine-drugs/136413210
+[4] Can Care Orchestration Do For Ambience Healthcare What Ambient Scribing Couldn’t?
+    An interview with Ambience CEO Nikhil Buduma explains how the company's deep Epic integration and AI capabilities differentiate it from ambient scribing competitors. It focuses on its care orchestration push. Directly relevant to AI tools for clinicians and EHR integration patterns.
+    https://medcitynews.com/2026/12/can-care-orchestration-do-for-ambience-healthcare-what-ambient-scribing-couldnt/
+[4] STAT+: RSNA 2026: FDA on generative AI in radiology, legal risks, and whole-body MRI anxiety
+    STAT's RSNA newsletter covers the FDA's approach to generative AI in radiology, legal liability questions, and recent findings on whole-body MRI. The snippet is brief. Useful for understanding regulatory and liability constraints on clinical GenAI tools.
+    https://www.statnews.com/2026/12/02/rsna-fda-generative-ai-radiology-liability-whole-body-mri-anxiety/?utm_campaign=rss
+[3] Digital Health Is Growing Up — It’s Time To Prove It Can Be Trusted
+    A MedCity News opinion argues digital health should move beyond being just another vendor category and become a core part of care delivery. The central demand is that the sector prove it can be trusted. General perspective with little concrete data in the snippet.
+    https://medcitynews.com/2026/12/digital-health-is-growing-up-its-time-to-prove-it-can-be-trusted/
