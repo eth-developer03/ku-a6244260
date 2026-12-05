@@ -1,139 +1,139 @@
-Knowledge Updater · Fri 04 Dec 2026
+Knowledge Updater · Sat 05 Dec 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Discharge summary drafter for small Indian private hospitals (score 4.2; effort 3, cost 2, fit 5)
-   A tool that drafts discharge summaries from admission notes, lab results and medication lists, and the attending doctor edits and signs off every one. Sold per bed per month to hospital medical-records teams in tier-2 Indian cities, hosted on an Indian cloud region.
-   Why now: Google's MedGemma 2 now ships open medical tool-calling and record retrieval, and STAT reports hospital generative AI use growing fast, so small hospitals can build this without a large vendor.
-   First step: Collect 10 anonymised discharge summaries from a partner clinic and list every field a doctor retypes from earlier notes.
+1. Self-hosted report extraction for clinics that cannot send data to the cloud (score 4.2; effort 3, cost 2, fit 5)
+   A Docker-packaged OCR and structured-extraction service that runs inside a clinic or hospital network, turning scanned lab and discharge documents into JSON for the clinic's existing EHR. Priced per clinic per year, with no patient data leaving the premises.
+   Why now: A reported attack on OpenEMR shows how exposed small-clinic EHR installs are, so buyers who are wary of cloud egress will pay for an air-gapped option.
+   First step: Package your existing report-OCR pipeline into a single docker-compose file and measure its extraction accuracy on 50 anonymised scanned reports.
 
-2. Pending-report follow-up tracker for clinics and diagnostic labs (score 4.2; effort 2, cost 1, fit 4)
-   A WhatsApp-first tracker that logs reports awaiting review or repeat tests, then reminds the clinic's front desk to contact the patient. The doctor sets every rule and the tool never interprets results. Clinics pay monthly per doctor seat.
-   Why now: Beacon Health's founders are building agents to stop patient care slipping through gaps, which confirms that closing follow-up loops is a live product problem, and Indian clinics mostly run it on paper or memory.
-   First step: Interview five front-desk staff at local clinics about how they currently track reports that still need action.
+2. Java dependency and patch impact checker for Spring backends (score 4.2; effort 2, cost 1, fit 4)
+   A CLI and GitHub Action that reads a Maven or Gradle project, maps which services and endpoints a library or security patch would touch, and writes a risk report before merge. Sold as a low-cost subscription to small Java product teams.
+   Why now: The Datadog State of Java report and Cloudflare's accelerated security timeline both point to teams needing to know what a patch breaks before it ships.
+   First step: Write a script that lists every transitive dependency in one of your Spring Boot services and flags any with a published CVE.
 
-3. PII leak scanner for lender and fintech onboarding pages (score 4.2; effort 2, cost 1, fit 4)
-   A scanner that crawls a lender's signup and KYC pages, lists every third-party tracker and whether form fields like PAN or Aadhaar reach it, and produces a DPDP-oriented report. NBFC and fintech compliance teams pay per domain per month.
-   Why now: Two reports this week say US banks passed applicants' Social Security numbers to Reddit and X through tracking code, and DoorDash's breach shows AI-assisted attackers now exploit data exposure, so compliance teams will want to check their own pages.
-   First step: Crawl 20 Indian lender signup pages with a headless browser and list every third-party script that loads on the form step.
+3. Clinic report-to-action follow-up tracker for Indian diagnostic labs (score 4.0; effort 3, cost 1, fit 4)
+   A SaaS for diagnostic labs and small hospitals that ingests lab and imaging report PDFs, extracts abnormal or pending-follow-up flags, and routes reminders to the referring doctor's staff. The doctor makes every decision; the tool only tracks that the loop got closed.
+   Why now: Gaps in patient follow-up are the same kind of care-slipping problem Beacon Health's agents target, and hospitals are now adopting generative AI fast, so clinics need a simple way to close the loop.
+   First step: Interview three clinic front-desk staff from your internship network about how they currently track pending follow-ups on lab reports, and write down the exact steps.
 
-4. Tests-as-data harness for AI-written Spring Boot services (score 4.0; effort 3, cost 1, fit 4)
-   A GitHub app that stores customer-level scenarios as YAML data, runs them on every pull request, and blocks merges when an AI agent changes behaviour the scenarios cover. It targets small Indian SaaS teams that have started using coding agents.
-   Why now: Fowler's 'Tests as data' argues that customer-level tests stored outside the code are the contract that protects against agent edits, and his fragments post reports 22 to 35% review cost savings from healthier code.
-   First step: Write 20 customer-level scenarios for one Spring Boot service as YAML and run them against an agent-generated change.
+4. Post-quantum readiness scanner for Indian fintech and SMB backends (score 3.8; effort 3, cost 2, fit 4)
+   A tool that inventories TLS endpoints, certificate chains and crypto libraries across a company's services, scores what must migrate first, and outputs a checklist tied to the NSA's six steps. Aimed at Indian fintechs and payment-adjacent SaaS.
+   Why now: Cloudflare pulled its full post-quantum deadline forward to 2027, and the NSA published concrete preparation steps, so buyers now have a dated target to plan against.
+   First step: Run an open-source TLS scanner against three of your own staging domains and list which cipher suites and key types come back.
 
-5. Post-quantum crypto inventory for JVM backend services (score 4.0; effort 3, cost 1, fit 4)
-   A CLI that scans a Java service's code and dependencies for RSA, ECDSA and TLS configuration, then ranks each finding by migration urgency. The output is a report for CISOs at payments firms and digital-signature providers.
-   Why now: Cloudflare moved its full post-quantum deadline to 2027 and the NSA now advises immediate migration, while an eMudhra key-recovery write-up shows Indian signing infrastructure is in scope, so teams need an inventory before deadlines arrive.
-   First step: Run a dependency and bytecode scan for JCA crypto API usage across one production service and count the findings.
+5. Durable-workflow job runner for solo SaaS founders (score 3.8; effort 3, cost 2, fit 4)
+   A hosted or self-hostable durable-execution layer with a simple HTTP API for retries, timeouts and resumable multi-step jobs, priced low for indie developers who cannot afford Temporal-scale ops. It targets background jobs such as payout and report pipelines.
+   Why now: Dex and Pushq both launched as lightweight alternatives to heavy queue and workflow stacks, showing developers want small self-hostable options.
+   First step: Build one payout-retry workflow on top of an open-source durable-execution library and time how long it takes to add a new step.
 
 TECH
 -- AI & ML
-[4] OpenAI revenue said to fall short of target, sparking global AI selloff
-    Reports say OpenAI revenue fell short of its target, triggering a global AI stock selloff. The title frames this as reported, not confirmed. For someone building on AI APIs, it signals possible shifts in provider economics and market sentiment.
-    https://www.coindesk.com/markets/2026/12/04/openai-revenue-said-to-fall-short-of-target-sparking-global-ai-selloff
-[4] I quit big tech to build with AI
-    A former hardware engineer left Big Tech to build a physics engine solo using coding agents that write symbolic residual equations, with a deterministic solver handling the math. Over 1,000+ sessions and ~300k LOC, newer models let him cut an 89-step pipeline to 15 steps.
-    https://drawsolve.com/blog/building-with-ai
-[4] Inference startup Baseten raises $3B at $30B valuation
-    Inference startup Baseten raised $3B at a $30B valuation, roughly doubling its valuation six months after its last mega round. The raise shows strong investor demand for AI inference infrastructure. Relevant to anyone building or scaling GenAI serving.
-    https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/
+[4] EP235: Classic RAG, GraphRAG & Agentic RAG
+    ByteByteGo's episode EP235 compares classic RAG, GraphRAG and agentic RAG. It asks whether the added complexity of GraphRAG or agentic RAG is worth it. This directly informs architecture decisions for your RAG pipelines.
+    https://blog.bytebytego.com/p/ep235-classic-rag-graphrag-and-agentic
+[4] OpenAI’s annualized revenue reportedly hovers at $50B
+    OpenAI's annualized revenue reportedly sits around $50B, with quarterly revenue stagnant. A billing issue affected its two new frontier models, and ad revenue may be improving. Relevant for tracking frontier-lab economics and pricing pressure.
+    https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/
+[4] Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling
+    Meta's Long Memory Search Modeling adapts RAG techniques from LLMs to ads recommendation by treating a user's engagement history as an indexed set. The approach aims to use longer histories for better recommendations. It is a useful reference for retrieval over long user-context data.
+    https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/
 -- System Design
-[4] Inside Shopify's BFCM war room
-    Shopify describes the infrastructure and team behind its Black Friday and Cyber Monday 2026 war room, which handled 13.1 million requests per second and $18.1 billion in merchant sales. It is a concrete large-scale reliability and scaling case study. It is directly relevant to backend scaling work.
-    https://shopify.engineering/bfcm-war-room
-[4] Interview with Dov Alperin from Materialize on (streaming) databases
-    A Lobsters interview features Dov Alperin of Materialize discussing streaming databases. It is relevant to streaming data architecture, which overlaps with Kafka-based systems. The item provides no detail beyond the title.
-    https://theconsensus.dev/p/2026/12/02/interview-with-dov-alperin-of-materialize.html?focus=1
-[4] Pegasus: Probabilistic Performance Guarantees for On-Demand Provisioning of Service Compositions
-    Pegasus gives probabilistic end-to-end performance bounds, such as tail latency thresholds, for service compositions by using only isolated service benchmarks. It learns execution times with Gaussian Processes and composes them with arrival processes in closed form, at cost linear in service count. Tested on 15 configurations, per the snippet. Strongly relevant to distributed systems and…
-    https://arxiv.org/abs/2612.06197v1
+[4] Cloudflare Adopts QuePaxa, a Leaderless Consensus Algorithm
+    Cloudflare has adopted QuePaxa, a leaderless consensus algorithm that lets nodes make progress without a stable leader. The approach aims to avoid delays from leader election and recovery. It is directly relevant to distributed-systems reliability and consensus design.
+    https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Show HN: Dex by SuperDurable – Lightweight Durable Execution Zero Dependencies
+    Dex is a zero-dependency durable execution engine with a Rust server about 22MB in size, using S3 or local disk storage. A benchmark cites 67K reads and 10K writes per second on a 16-core EC2 instance, which is directly relevant to distributed backend design.
+    https://superdurable.io/
+[4] Show HN: Pushq – MIT-licensed, self-hostable alternative to BullMQ, GCP Task
+    Pushq is a new MIT-licensed, self-hostable job queue positioned as an alternative to BullMQ and GCP Cloud Tasks. The feed gives no further detail on architecture or benchmarks. It may be useful if you run queue infrastructure and want to avoid managed-service lock-in.
+    https://pushqueue.dev/
 -- Crypto & Blockchain
-[3] Espresso Systems Says Bitcoin Can Go Quantum-Safe Today, No Upgrade Needed
-    Espresso Systems unveiled PQSB, a hash-based method it says lets bitcoin holders guard against quantum attacks without a protocol change. The firm also confirmed it sent an unusual transaction spotted this week.
-    https://bitcoinmagazine.com/news/espresso-systems-quantum-safe-bitcoin-pqsb
-[3] Espresso clocks 17-second average in quantum-resistant Bitcoin test
-    Espresso reported a 17-second average for spending quantum-resistant bitcoin across five MacBook Pro tests. The timing covers only the puzzle-solving step, excluding final signing and confirmation. Useful as a rough cost benchmark for post-quantum signatures.
-    https://cointelegraph.com/news/espresso-clocks-average-quantum-resistant-bitcoin-test?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[3] Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade
-    Ethereum developers are prioritizing quantum security and have shelved the centerpiece of the planned 2027 upgrade. The title gives no specifics on the replacement. Post-quantum readiness is a long-horizon protocol risk for any blockchain system.
-    https://www.coindesk.com/tech/2026/12/04/ethereum-puts-quantum-security-first-shelves-centerpiece-of-its-2027-upgrade
+[3] Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar
+    Iran has restricted bank withdrawals at eight crypto exchanges as the rial weakens against the dollar. Significant for crypto markets and capital-control dynamics, though it is outside the reader's core skills.
+    https://www.coindesk.com/business/2026/12/05/iran-restricts-bank-withdrawals-at-8-crypto-exchanges-as-rial-weakens-against-dollar
+[3] FinCEN delays U.S. transfer ban on crypto exchange MEXC over money laundering concerns
+    FinCEN has delayed a US transfer ban on crypto exchange MEXC over money-laundering concerns. A notable enforcement and regulatory development in crypto AML.
+    https://www.coindesk.com/business/2026/12/05/fincen-delays-u-s-transfer-ban-on-crypto-exchange-mexc-over-money-laundering-concerns
+[3] Binance announces post-quantum upgrade for blockchain security
+    Binance announced a post-quantum upgrade plan that includes migrating its cold wallets and committing at least $10 million to blockchain security work. For this reader, it signals how exchanges are preparing for quantum threats to wallet keys.
+    https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
 -- Everything else
-[5] US banks are sharing Social Security numbers with advertising giants Reddit and X
-    Researchers found US banks sharing applicants' Social Security numbers and personal data with Reddit and X via tracking code. One bank removed the code after the findings. Directly relevant to fintech KYC and bank account onboarding data handling.
-    https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/
-[4] DoorDash systems were hacked using ‘automated AI tools’
-    DoorDash disclosed a data breach exposing user addresses and contact details after a November cyberattack in which hackers used automated AI tools. Affected users are being notified directly. Relevant to security practices and the growing use of AI tools in attacks.
-    https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach
-[4] US banks are sharing Social Security numbers with advertising giants Reddit, X
-    The title reports that US banks are sharing Social Security numbers with advertising platforms Reddit and X. No further details are given in the feed. Relevant to KYC and customer data-handling practices.
-    https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/
+[4] AI Cyberattack on the Government of Canada has left defence vulnerable
+    A report says an AI-driven cyberattack hit the Government of Canada and left defence systems vulnerable. It is a significant security incident involving government and AI-enabled attacks.
+    https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/
+[4] OpenEMR Electronic Health Record Platform Under Siege
+    The OpenEMR electronic health record platform is reportedly under attack. Because clinics and hospitals use OpenEMR, this is directly relevant to the security of healthcare IT the reader works with.
+    https://www.vulncheck.com/blog/openemr-under-siege
+[4] California to chatbot-weary customers: Starting in 2027, you can demand a human agent
+    California will require large companies to offer a human agent within 15 minutes or schedule a callback, starting in 2027. Relevant to customer-support automation design, since bot-first support flows will need human escalation paths.
+    https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/
 
 FINANCE
-[4] RBI invites public comments on the draft Framework for Issuance of Bonds by banks
-    RBI released a draft framework for banks to issue general-purpose bonds, consolidating LTB rules under one omnibus framework for commercial and small finance banks. Public comments are invited on the draft.
-    https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132
-[4] Sending money abroad from India? New RBI rules require banks to disclose forex charges, documents and timelines
-    New RBI rules require banks to disclose forex charges, documentation requirements, and timelines for outward remittances, including for education, family support, and investments. Banks will also have to state grievance channels before transactions start.
-    https://www.livemint.com/money/personal-finance/sending-money-abroad-from-india-new-rbi-rules-require-banks-to-disclose-forex-charges-documents-and-timelines-11796403246825.html
-[4] SEBI plans AI sandbox, shared AI model to prepare securities market for emerging risks
-    SEBI plans an AI sandbox and a shared AI model to prepare the securities market for emerging risks. It will assess exchanges, clearing corporations and depositories through an IT Resilience Index from next year, with a phased shift to quantum-safe technology. This is directly relevant to fintech infrastructure and AI in regulated markets.
-    https://www.thehindubusinessline.com/markets/sebi-plans-ai-sandbox-shared-ai-model-to-prepare-securities-market-for-emerging-risks/article71777166.ece
-[4] Geojit launches fully digital NRI account opening facility
-    Geojit launched a fully digital account-opening facility for NRIs in FATF-compliant countries, allowing remote opening of trading and demat accounts. It removes geographic barriers to onboarding. This is directly relevant to digital KYC and onboarding design.
-    https://www.thehindubusinessline.com/markets/geojit-launches-fully-digital-nri-account-opening-facility/article71777012.ece
-[4] Geojit Financial Services launches digital account opening facility for NRIs
-    Geojit Financial Services launched a digital account-opening facility that lets NRIs in compliant countries open trading and demat accounts remotely. Previously, physical presence in India was required. This is a practical onboarding and KYC-flow change for fintech.
-    https://economictimes.indiatimes.com/markets/stocks/news/geojit-financial-services-launches-digital-account-opening-facility-for-nris/articleshow/136455016.cms
+[4] Gold price fall: Banks seek sudden margin payments from gold loan borrowers as LTV limits breached
+    Banks are demanding sudden margin payments from gold loan borrowers whose loan-to-value limits were breached after gold prices fell. The RBI has told lenders to handle borrowers sensitively and to auction pledged gold only as a last resort. This matters for RBI lending norms and gold-backed credit risk.
+    https://www.livemint.com/market/commodities/gold-price-fall-banks-seek-sudden-margin-payments-from-gold-loan-borrowers-as-ltv-limits-breached-11796479006638.html
+[4] SEBI shares details of revised market framework: CAS, F&O trading hours, expiry-day settlement; check start date
+    SEBI's revised framework from December 7 shortens the Closing Auction Session to 10 minutes and extends regular trading for eligible stocks to 3:30 pm. Expiring derivatives will settle on the 3-3:30 pm VWAP, and expiring index derivatives stop trading at 3:30 pm. Directly changes Indian market mechanics and F&O settlement.
+    https://www.livemint.com/market/stock-market-news/sebi-shares-detail-of-revised-market-framework-cas-f-o-trading-hours-expiry-day-settlement-check-implementation-11796450997777.html
+[4] Nvidia slides after OpenAI fears, slow 10-Q add to anxiety
+    Nvidia fell as much as 9.3% to $136.51 on Friday, its biggest intraday drop since Nov. 20, after OpenAI fears and a slow 10-Q filing. Jensen Huang's return as CEO followed. Relevant to AI infrastructure market sentiment.
+    https://www.thehindubusinessline.com/markets/nvidia-slides-after-openai-fears-slow-10-q-add-to-anxiety/article71779988.ece
+[4] Sebi's new CAS rules kick in December 7: Here's what F&O traders should know
+    From December 7, expiring stock and index F&O contracts settle on the 3-3:30 pm VWAP instead of closing auction prices. The change directly affects F&O traders' expiry-day outcomes. Covers the same SEBI reform as the framework notice, from a trader perspective.
+    https://economictimes.indiatimes.com/markets/stocks/news/sebis-new-cas-rules-kick-in-december-7-heres-what-fampo-traders-should-know/slideshow/136471127.cms
+[3] Gold, silver extend recovery from 15-month lows: Why the Fed’s next rate decision is crucial
+    Gold near $3,793 an ounce and silver at $46.24 extended recovery from 15-month lows on safe-haven demand and weak US jobs data. Investors are now awaiting the Fed's December 8-9 decision and US inflation data for direction.
+    https://www.livemint.com/market/commodities/gold-silver-extend-recovery-from-15-month-lows-why-the-fed-s-next-rate-decision-is-crucial-11796477488744.html
 
 GENERAL KNOWLEDGE
-[4] NSA releases unprecedented alert about cyber security
-    The US NSA issued a rare warning urging national security-linked companies to upgrade their encryption systems immediately. The alert signals urgency for security-sensitive infrastructure to modernise cryptographic systems.
-    https://www.aljazeera.com/video/newsfeed/2026/12/4/nsa-releases-unprecedented-alert-about-cyber-security?traffic_source=rss
-[4] OpenAI solved a huge problem in computer science and didn’t even notice
-    An AI-generated math paper published by OpenAI reportedly contains a solution to a much harder open problem in computer science. The discovery suggests that OpenAI staff did not notice what the model had achieved, raising questions about how labs verify AI research output.
-    https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
-[3] European Space Agency Unveils Unprecedented Catalog of Stars, Black Holes and Potential Exoplanets Spotted by Its Gaia Spacecraft
-    The European Space Agency has released half of the data captured by its retired Gaia spacecraft, cataloguing stars, black holes and potential exoplanets. The data will help researchers study the Milky Way's origin and structure.
-    https://www.smithsonianmag.com/smart-news/european-space-agency-unveils-unprecedented-catalog-of-stars-black-holes-and-potential-exoplanets-spotted-by-its-gaia-spacecraft-180989978/
-[3] Beirut protests intensify as Hezbollah weapons case referred to court
-    Protests in Beirut are intensifying after the Hezbollah weapons case was referred to court. The snippet offers no further detail on the case or demonstrations.
-    https://www.aljazeera.com/video/newsfeed/2026/12/4/beirut-protests-intensify-as-hezbollah-weapons-case-referred-to-court?traffic_source=rss
-[3] Benjamin Netanyahu, the man who finally may be leaving power in Israel
-    Netanyahu, Israel's longest-serving leader, may be leaving power amid criticism over October 7, the Gaza war, and domestic division. The piece frames this as his toughest reckoning.
-    https://www.aljazeera.com/news/2026/12/4/benjamin-netanyahu-the-man-who-finally-may-be-leaving-power-in-israel?traffic_source=rss
+[4] OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI
+    OpenAI claims an AI model has overturned a longstanding topology conjecture linked to the Poincaré conjecture, pending verification. If confirmed, the result would close a century-old mathematical saga.
+    https://www.nature.com/articles/d41586-026-03994-0
+[3] UK spy chief urges leaders to ‘act now’ to contain risks posed by AI
+    MI6 chief Blaise Metreweli urged world leaders to act now to contain the risks posed by AI. She argued that only a coordinated global effort can address the dangers.
+    https://www.aljazeera.com/news/2026/12/5/uk-spy-chief-urges-leaders-to-act-now-to-contain-risks-posed-by-ai?traffic_source=rss
+[3] Vagueposting Is Fueling AI-Related Encryption Panic
+    A week of vague statements and speculation from major tech figures sparked fears that encryption has been broken by AI, and the article says it has not. The episode shows how unclear AI-security messaging can fuel panic.
+    https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/
+[3] A Zimbabwean writer won a prestigious literary award, then came the AI allegations
+    A Zimbabwean writer who won a major literary award was cleared of allegations that the book was AI-written. The case raises questions about racial bias and the reliability of AI detectors.
+    https://www.npr.org/2026/12/05/nx-s1-6059422/zimbabwe-writer-literary-awards-ai-allegations-caine-atlantic
+[3] Scientists Found the Universe’s Oldest ‘Little Red Dot’ Yet. They Still Don’t Know What It Is
+    The James Webb Space Telescope has spotted the oldest "little red dot" yet, a compact red object from the early universe. Researchers still do not know what these structures are, and studying older examples may clarify their origin.
+    https://www.wired.com/story/scientists-found-the-universes-oldest-little-red-dot-yet-they-still-dont-know-what-it-is/
 
 ENTREPRENEURSHIP
-[4] Flipkart Seeks RBI Nod To Transfer Lending Business To PhonePe: Report
-    Flipkart has reportedly asked the RBI to transfer its NBFC lending licence to PhonePe. The move would reshape how lending sits within India's payments ecosystem and is a relevant fintech regulatory development.
-    https://inc42.com/buzz/flipkart-seeks-rbi-nod-to-transfer-lending-business-to-phonepe-report/
-[4] Govt Puts Aadhaar, NPCI On Cybersecurity Alert, Pushes For PQC Adoption
-    The central government has reportedly placed Aadhaar, NPCI and other digital public infrastructure platforms on cybersecurity alert and is pushing post-quantum cryptography adoption. This bears directly on backend security planning for payment and identity systems.
-    https://inc42.com/buzz/govt-puts-aadhaar-npci-on-cybersecurity-alert-pushes-for-pqc-adoption/
-[4] RBI To Expand Account Aggregator Framework To Joint Accounts
-    The RBI plans to extend the account aggregator framework to joint accounts, allowing financial data from jointly held deposit accounts to be shared. This affects consent-based data-sharing infrastructure that fintech backends may need to support.
-    https://inc42.com/buzz/rbi-to-expand-account-aggregator-framework-to-joint-legal-entity-accounts/
-[4] Show HN: Mallard 1.0 – Qwen 3.8 with 5.2x smaller KV cache, similar performance
-    Mallard 1.0 is a Qwen 3.8 model variant that reports a 5.2x smaller KV cache with similar performance. The title gives no benchmark details. It is relevant to LLM inference efficiency and GenAI serving costs.
-    https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B
-[3] Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX
-    Weavon is a drop-in Pandoc 3.13 replacement in safe Rust, shipping as a 9.3 MB binary. It matches 99.93% of 65,937 baseline tests and runs 15.3x to 49.7x faster on 1 MB benchmarks. It is relevant to document-conversion tooling.
-    https://github.com/weavon/weavon
+[4] InCred’s H1 FY27 Profit Jumps 65% YoY To ₹320 Cr, Eyes Secured Lending Expansion
+    IPO-bound InCred Holdings, parent of lending tech unicorn InCred Finance, reported a 65.4% rise in consolidated net profit to about ₹320 crore for H1 FY27. The company plans to expand its secured lending business.
+    https://inc42.com/buzz/increds-h1-fy27-profit-jumps-65-yoy-to-%e2%82%b9320-cr-eyes-secured-lending-expansion/
+[4] Show HN: Dex by SuperDurable – Lightweight Durable Execution Zero Dependencies
+    Dex is a zero-dependency durable execution engine with a Rust server about 22MB in size, using S3 or local disk storage. A benchmark cites 67K reads and 10K writes per second on a 16-core EC2 instance, which is directly relevant to distributed backend design.
+    https://superdurable.io/
+[4] Show HN: Pushq – MIT-licensed, self-hostable alternative to BullMQ, GCP Task
+    Pushq is a new MIT-licensed, self-hostable job queue positioned as an alternative to BullMQ and GCP Cloud Tasks. The feed gives no further detail on architecture or benchmarks. It may be useful if you run queue infrastructure and want to avoid managed-service lock-in.
+    https://pushqueue.dev/
+[3] After Tiger Global Ruling, Can Revised Tax Treaty Rules Ease Investor Concerns?
+    The CBDT has revised rules for foreign investors seeking tax treaty benefits, following the Tiger Global ruling. The change aims to address investor concerns about tax treatment in India.
+    https://inc42.com/buzz/after-tiger-global-ruling-can-new-tax-treaty-rules-ease-investor-concerns/
+[3] Show HN: Post-quantum secure boot for the ESP32 and Pico 2
+    A Show HN project adds post-quantum secure boot to the ESP32 and Raspberry Pi Pico 2. It is a niche embedded security project with some relevance to firmware and PQC work.
+    https://github.com/microtun/microtun-boot
 
 HEALTH-TECH
-[5] Google unveils MedGemma 2 to advance AI-powered healthcare applications
-    Google released MedGemma 2, an open health AI model with medical tool-calling, patient record retrieval and clinical evidence grounding for building healthcare applications. It is directly relevant to clinical GenAI tooling for hospitals and clinics.
-    https://health.economictimes.indiatimes.com/news/health-it/google-unveils-medgemma-2-to-advance-ai-powered-healthcare-applications/136449903
-[5] OpenEvidence makes enterprise AI free to integrate for health systems, practices
-    OpenEvidence is offering its enterprise AI platform to health systems and practices nationwide with no license or integration fees. It is compatible with any certified EHR system. This lowers adoption barriers and puts pressure on paid clinical AI tools that hospitals might otherwise buy.
-    https://www.fiercehealthcare.com/ai-and-machine-learning/openevidence-expands-ehr-integrated-ai-platform-health-systems-practices
-[4] Unlocking Patient Insights With Predictive AI
-    Dyania Health CEO Eirini Schlosser, speaking at HLTH, cited predictive examples such as forecasting when patients need aortic valve replacement. She also described collaborations with Nvidia and Cleveland Clinic. This is sponsored content, so the claims are vendor-presented, but it is a useful reference for predictive clinical AI.
-    https://medcitynews.com/2026/12/unlocking-patient-insights-with-predictive-ai/
-[3] Blackbird Health Raises $32M to Advance Pediatric Mental Health Support
-    Blackbird Health raised $32 million in a Series B round led by Questa Capital, with participation from several venture firms, to support pediatric mental health care. It is a meaningful funding signal for digital mental health startups.
-    https://medcitynews.com/2026/12/blackbird-health-raises-32m-to-advance-pediatric-mental-health-support/
-[3] Brainlab launches markerless technology for lung cancer radiotherapy in India
-    Brainlab launched its markerless Advanced Motion Management technology for lung cancer radiotherapy in India. It tracks tumour movement during lung SBRT without implanted markers, using surface monitoring and X-ray imaging. Its relevance to this reader's clinical workflow work is limited.
-    https://health.economictimes.indiatimes.com/news/industry/brainlab-launches-markerless-technology-for-lung-cancer-radiotherapy-in-india/136446609
+[4] Maha to conduct independent audit of patient referrals from govt hospitals
+    Maharashtra will conduct an independent audit of patient referrals from government hospitals, according to Minister Abitkar at a press conference in Pune. The stated aim is to cut unnecessary external referrals and reduce patients' out-of-pocket costs.
+    https://health.economictimes.indiatimes.com/news/policy/maha-to-conduct-independent-audit-of-patient-referrals-from-govt-hospitals/136468854
+[4] ED trains guns on kidney racket, asks hospitals for info
+    The Enforcement Directorate is probing a kidney trafficking racket and has asked hospitals for information. Delhi Police filed a 7,112-page charge sheet in 2024 naming agents, transplant coordinators and surgeons, which signals tighter scrutiny of transplant practices.
+    https://health.economictimes.indiatimes.com/news/policy/ed-trains-guns-on-kidney-racket-asks-hospitals-for-info/136468765
+[3] Promoter entity to infuse up to ₹526 crore in Shukra Medtech
+    Shukra Medtech's board approved a revised framework to issue up to 4.5 crore convertible warrants at ₹117 each, with the promoter entity infusing up to ₹526 crore. The move provides fresh capital to the medtech company.
+    https://health.economictimes.indiatimes.com/news/medical-devices/promoter-entity-to-infuse-up-to-526-crore-in-shukra-medtech/136468883
+[3] How genomics and alternative donor strategies are expanding treatment possibilities
+    The article argues that bone marrow transplantation is becoming more personalised and genomics-driven, with alternative donor strategies widening options. It highlights Indian research and rapid genomic diagnostics as contributors. The snippet is limited.
+    https://www.expresshealthcare.in/news/how-genomics-and-alternative-donor-strategies-are-expanding-treatment-possibilities/456119/
+[3] Blackbird Health secures $32M series B to expand precision pediatric mental health services
+    Blackbird Health raised $32 million in Series B funding to expand precision pediatric mental health services. The provider has supported more than 25,000 patients across Pennsylvania, Virginia, Maryland and New Jersey.
+    https://www.fiercehealthcare.com/finance/blackbird-health-secures-32m-series-b-expand-precision-pediatric-mental-health-services
