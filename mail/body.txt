@@ -3,42 +3,42 @@ Knowledge Updater · Thu 10 Dec 2026
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Extraction-yield QA dashboard for hospital record digitisation (score 4.8; effort 2, cost 1, fit 5)
-   A reviewer dashboard that sits on top of an OCR or LLM extraction pipeline for old paper lab reports. It reports field-level yield, flags low-confidence fields into a human review queue, and blocks a batch release when yield drops below a threshold set by the hospital's records team. It sells to hospitals digitising archives and to vendors who run that work for them.
-   Why now: The QCon capstone series on dependable AI systems stresses release gates and human review for clinical report extraction, and the Gemini Decisions API's own caveat about misrouted off-topic inputs means extraction pipelines need scope checks before anything ships.
-   First step: Take 50 scanned lab reports you already have, hand-label five fields on each, and compute per-field accuracy from a simple script to show what the dashboard would display.
+1. Extraction-yield QA layer for lab report digitisation (score 4.2; effort 3, cost 2, fit 5)
+   A SaaS layer that sits on top of an existing OCR or LLM extraction pipeline for lab reports and reports per-field yield, confidence and drift over time. It flags reports that need human review before values reach a patient record, with an audit trail. It sells to digitisation vendors and hospital record teams.
+   Why now: A QCon capstone on dependable AI systems calls for evidence grounding, release gates and human review in clinical extraction, and an Amazon-scale note on Gemini Decisions API shows that misrouting off-topic inputs needs a scope check.
+   First step: Take 30 anonymised or synthetic lab reports from at least three labs, run them through an extraction prompt, and build a spreadsheet that measures field-level accuracy and flags the cases that a human would need to review.
 
-2. Report-to-action follow-up tracker for diagnostic labs (score 4.5; effort 3, cost 1, fit 5)
-   Ingests the structured results or PDFs a lab already produces and flags values that the clinic's own rules mark for follow-up. Staff get a worklist, and reminders go out over WhatsApp to the patient and the ordering doctor's team. The doctor writes the rules and makes every clinical call. The product only tracks that the follow-up happened.
-   Why now: Beacon Health's second engineer is building agents specifically to stop patient care slipping through gaps, which confirms that buyers see follow-up leakage as a live problem, and MedGemma 2's record-retrieval tooling makes the extraction step cheaper to build.
-   First step: Ask two diagnostic labs or clinic front-desk staff for five real examples of results that were missed or delayed, and write down how each one was caught.
+2. Pending-result follow-up tracker for Indian diagnostic labs and clinics (score 4.0; effort 3, cost 1, fit 4)
+   A B2B tracker that watches for lab reports that were issued but never acknowledged, or follow-ups that were recommended but not booked, and nudges front-desk staff over WhatsApp or SMS. The treating doctor decides all clinical actions; the tool only tracks task completion and escalates overdue items to the clinic's admin.
+   Why now: Beacon Health's second-engineer story describes AI agents built to stop patient care slipping through gaps, which shows that the care-gap problem is funded and active in healthtech.
+   First step: Shadow the front desk at two clinics or labs for half a day and list every case where a report or referral went untracked, then count how many the staff could recover with a reminder.
 
-3. Per-task model router with a cost dashboard for Java LLM apps (score 4.2; effort 2, cost 1, fit 4)
-   A library for Spring Boot services that routes each LLM call to a cheap or strong model based on task type and a configured quality threshold. It includes a dashboard showing cost per feature. Routing decisions for classification-style calls are checked against a scope test before they go out, so off-topic inputs are not misrouted. It is sold as a small annual licence to Indian product teams.
-   Why now: GitHub's Copilot Fusion reports a top-ranked coding agent at about a third of the cost by choosing models per turn, and Gemini's $0.10 per million input tokens for bulk decisions makes cheap routing for classification calls worth doing.
-   First step: Log every LLM call in one existing service for three days with model, token count and feature name, then identify the top two features by spend that could move to a smaller model.
+3. Scoped, killable tool-call gateway for internal AI agents (score 4.0; effort 3, cost 1, fit 4)
+   A B2B gateway that sits between an LLM agent and a company's internal APIs. It enforces per-agent scopes, requires approval for risky actions, logs every tool call for audit, and can revoke an agent instantly. It targets Indian fintech and SaaS teams that have started giving agents write access.
+   Why now: PayPal's MCP gateway already handles 3.6M tool calls across nearly 200 servers with centralised identity and authorisation, and Cloudflare's Cloud Workload Security blocks risky cloud API calls before they run, so the pattern is moving from enterprises down to smaller teams.
+   First step: Write a proxy in Spring Boot or Python that wraps three internal endpoints, and add per-agent API keys, a deny list and a JSON audit log, then test it against an agent you already run.
 
-4. Policy gateway for AI agent tool calls for small Indian SaaS teams (score 4.0; effort 3, cost 1, fit 4)
-   A Spring Boot or Python gateway that sits between agents and internal APIs. It enforces per-agent tool allow-lists, spend caps, and a kill switch, and writes an audit log of every call. Small fintech and healthtech SaaS teams pay a flat monthly fee. It is priced for teams that cannot afford an enterprise platform.
-   Why now: PayPal's MCP gateway handling 3.6M tool calls shows that centralised identity and authorisation for agents is now production practice, and Cloudflare's pre-change policy check shows vendors are moving enforcement ahead of detection.
-   First step: Wrap one MCP server or internal REST endpoint with a logging proxy that enforces an allow-list, and run a sample agent through it to see which tool calls you would have blocked.
+4. Dictation-to-draft notes for Indian OPDs with Hindi-English code-mixing (score 3.8; effort 3, cost 2, fit 4)
+   A tool that records a consultation with consent, transcribes it in code-mixed Hindi and English, and drafts a structured visit note for the doctor to edit and sign. The doctor makes every clinical decision and approves the final note; the product only saves documentation time. It sells per doctor per month to small clinics.
+   Why now: Google's Gemini Transcribe 1 and MedGemma 2, which supports clinical evidence grounding and record retrieval, make it practical to build dictation-to-draft workflows on Vertex AI for the first time.
+   First step: Record 10 consented, anonymised mock consultations in code-mixed Hindi and English, run them through Gemini Transcribe, and measure word error rate and the share of drafted notes a doctor would accept with light edits.
 
-5. PII-stripping LLM gateway for Indian clinics and labs (score 3.8; effort 3, cost 2, fit 4)
-   A small proxy that sits between a clinic's software and any LLM API. It detects and tokenises patient identifiers (name, phone, ABHA number, UHID), sends only sanitised text to the model, then re-inserts identifiers in the response locally. Clinic-software vendors and lab chains pay per clinic per month for an audit log that shows what left the premises.
-   Why now: AWS's Istanbul Local Zone pattern shows the PII-firewall-before-LLM design is becoming the standard answer for regulated data, and Google's MedGemma 2 release means clinics will soon call health LLMs from their own software.
-   First step: Build a regex plus NER redaction test on 20 synthetic discharge summaries and measure how many identifiers survive, so you have a baseline number before writing the proxy.
+5. In-country PII redaction gateway for clinic LLM calls (score 3.2; effort 4, cost 3, fit 4)
+   A small service that detects and tokenises patient identifiers such as names, phone numbers, Aadhaar-format numbers and ABHA IDs before any text reaches a hosted LLM, then restores them in the output. It runs inside the clinic's network or in an Indian region, and clinics or small health-AI startups buy it as a Docker image.
+   Why now: AWS's Istanbul Bridge Pattern shows that regulated industries want PII detected and tokenised in-country before any generative AI call, and it is a clear model for Indian health data rules.
+   First step: Build a prototype that redacts and restores synthetic patient records with Indian ID formats, then measure recall on a labelled set of 200 sentences.
 
 TECH
 -- AI & ML
+[4] Gemini Transcribe 1
+    Google has released a model called Gemini Transcribe 1, a speech-to-text offering. The title gives no benchmarks or pricing. It matters for your speech-to-text work, especially clinical dictation and transcription pipelines on Vertex AI.
+    https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/
+[4] Anthropic CEO Admitted to Approving Book Piracy, Publishers Claim in $3 Billion Lawsuit
+    Music publishers allege in a $3 billion lawsuit that Anthropic CEO Dario Amodei personally approved downloading pirated copyrighted material. They claim damages exceeding $107 million for the torrenting claims alone. These are allegations, not findings, but the case bears on AI training-data legal risk.
+    https://decrypt.co/384949/anthropic-ceo-book-piracy-3-billion-lawsuit
 [4] Cloudflare Lets Websites Expose a Search Endpoint for AI Agents
     Cloudflare's Search for Agents lets a site index its content with AI Search and serve a /.well-known/search endpoint on its own domain. AI agents can query it for Markdown passages via the new HTTP QUERY method, instead of crawling pages.
     https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed
-    Cloudflare open-sourced a new version of its security-audit skill, built from bugs it found and missed at scale. It runs on any modern frontier model and claims to catch bugs that other open-source tools miss.
-    https://blog.cloudflare.com/new-security-audit-skill/
-[4] AI Agents Now Drive Nearly 80% of Token Usage on OpenRouter
-    AI agents now account for nearly 80% of token usage on OpenRouter, but their share of spending is much smaller. Developers are finding cheaper ways to run increasingly complex agentic tasks. This directly informs your GenAI pipelines, since token volume and cost per task are key levers in production agent design.
-    https://decrypt.co/384910/ai-agents-now-drive-nearly-80-token-usage-openrouter
 -- System Design
 [4] The Full Spectrum Of Data Consistency Models
     This ByteByteGo piece surveys the spectrum of data consistency models, asking what should happen after an application saves a change. The snippet is a single question, so the depth of coverage is unknown. Consistency choices are a core backend and distributed systems design decision.
@@ -50,25 +50,25 @@ TECH
     Cloudflare introduced Cloud Workload Security, which checks and blocks risky API calls to AWS, Google Cloud, and Cloudflare before they take effect. This moves misconfiguration prevention ahead of the post-deployment detection most tools offer.
     https://blog.cloudflare.com/introducing-cloud-workload-security/
 -- Crypto & Blockchain
+[3] Bitcoin’s 2026 treasury bust leaves Strategy below NAV and rivals heading for the exit
+    Strategy, the bitcoin treasury company, is trading below its net asset value as rival bitcoin treasury firms head for the exit. The title does not give figures for the decline. It signals stress in corporate bitcoin-holding strategies.
+    https://www.coindesk.com/markets/2026/11/25/bitcoin-s-2026-treasury-bust-leaves-strategy-below-nav-and-rivals-heading-for-the-exit
 [3] U.S. FDIC's approval of GENIUS Act rule means most regulators are set for stablecoins
     The FDIC approved a rule under the GENIUS Act, so most U.S. financial regulators now have stablecoin frameworks in place. This completes a regulatory step that shapes how stablecoin issuers can operate.
     https://www.coindesk.com/policy/2026/12/10/u-s-fdic-s-approval-of-genius-act-rule-means-most-regulators-are-set-for-stablecoins
 [3] Nasdaq (NDAQ) Plans Latitude ATS, a Trading Venue for Tokenized Equities Set for Q2 2027
     Nasdaq unveiled Latitude ATS, a venue for issuer-sponsored tokenized stocks with same-day settlement, planned for Q2 2027 alongside BNY and Payward, Kraken's parent. Tokenized equities entering regulated market infrastructure is a meaningful fintech shift, though the launch is still far off.
     https://bitcoinmagazine.com/news/nasdaq-ndaq-plans-latitude-ats-a-trading
-[3] NYSE picks Clear Street to handle tokenized stock trades in race with Nasdaq
-    NYSE selected Clear Street to handle tokenized stock trades as it competes with Nasdaq in the tokenized equities race. Tokenized securities infrastructure is a developing market-structure story.
-    https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq
 -- Everything else
 [4] Fortinet confirms FortiManager auth bypass exploited in the wild (CVSS 9.6)
     Fortinet confirmed that an authentication bypass in FortiManager, rated CVSS 9.6, is being exploited in the wild. Organisations running FortiManager need to patch promptly. Security teams and anyone running this infrastructure should act on it.
     https://www.fortiguard.com/psirt/FG-IR-26-290
-[4] Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation
-    Cisco Secure Email Gateway has an unauthenticated root remote code execution vulnerability that is under active exploitation. Organisations using the gateway face serious compromise risk. Worth immediate attention from security and ops teams.
-    https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW
 [3] FCC Chair Brendan Carr indicates more China tech bans are coming
     FCC Chair Brendan Carr says more Chinese and other foreign tech products will be added to the Covered List and blocked from import. Relevant to hardware supply chains and regulatory risk for tech companies.
     https://www.theverge.com/policy/1053752/fcc-brendan-carr-china-bans
+[3] Post-quantum MLS
+    A discussion of post-quantum cryptography applied to MLS, the messaging layer security protocol for group encryption. The feed gives no further detail.
+    https://blog.phoenixrd.com/post-quantum-mls/
 
 FINANCE
 [4] Tata Sons submits IPO roadmap to RBI
@@ -94,32 +94,32 @@ GENERAL KNOWLEDGE
 [4] Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal
     Nvidia cut CEO Jensen Huang's pay to $1 and warned of potential fines after an alleged China spy scandal, which has triggered several investigations into its operations. Significant for the AI chip sector and regulatory risk.
     https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss
+[3] Trump says Eisenkot will ‘be excellent’ shortly before Israeli govt vote
+    Trump said Eisenkot will 'be excellent' just before the Knesset holds a confidence vote on an Eisenkot-led coalition. The vote could end Netanyahu's tenure. It is significant political news with limited direct relevance to your focus areas.
+    https://www.aljazeera.com/news/2026/12/10/trump-says-eisenkot-will-be-excellent-shortly-before-israeli-govt-vote?traffic_source=rss
 [3] Trump says US will extend trade truce with China
     Trump said the US will extend its trade truce with China, an agreement that was set to expire January 10. Matters for global trade and markets, though details are thin.
     https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china?traffic_source=rss
 [3] Could open AI models be made illegal due to the risks to cryptography?
     New Scientist columnist Jacob Aron asks whether open AI models could be made illegal because AI is finding flaws in cryptography, arguing there is no clean line between cryptography and mathematics. Relevant to AI safety and security policy.
     https://www.newscientist.com/article/2603997-could-open-ai-models-be-made-illegal-due-to-the-risks-to-cryptography/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
-[3] ChatGPT spots man is having stroke in chat about tech support
-    ChatGPT flagged jumbled words in a man's messages during a tech support chat and urged him to seek medical attention, as he was having a stroke. A striking example of AI catching a medical emergency.
-    https://www.bbc.co.uk/news/articles/ckpdw3zzvg26o?at_medium=RSS&at_campaign=rss
 
 ENTREPRENEURSHIP
 [4] [Update] Fibe IPO: Issue Subscribed 31% On Day 1, QIB Quota Oversubscribed
     Fibe's IPO reached 31% subscription on day one, with investors bidding for 1.78 times the offered shares, and the QIB quota was oversubscribed. Strong early demand signals investor appetite for the lending-focused fintech.
     https://inc42.com/buzz/fibe-ipo-issue-subscribed-13-on-day-1-so-far/
+[3] Show HN: Fennec – Open-source, self-hostable home for any coding agent
+    Fennec is an open-source, self-hostable workspace for running any coding agent. The title gives no architecture or adoption details. It may interest you if you build or host agent infrastructure.
+    https://runfennec.com/
+[3] IPO-Bound PRISM Nets ₹1,507 Cr From Anchor Investors
+    PRISM, parent company of OYO, raised nearly ₹1,507 crore from anchor investors ahead of its public issue. The raise shows strong pre-IPO demand for a large Indian hospitality company. It is a useful benchmark for Indian startup listings.
+    https://inc42.com/buzz/ipo-bound-prism-nets-%e2%82%b91507-cr-from-anchor-investors/
 [3] Fireflies.ai Eyes Cheaper India Subscriptions, Recorder Preorders To Open In Jan
     Fireflies.ai plans cheaper India subscriptions and will open preorders for its Fly hardware recorder next month, per CEO Krish Ramineni. The move shows how AI meeting tools adjust pricing for emerging markets.
     https://inc42.com/buzz/fireflies-ai-eyes-cheaper-india-subscriptions-recorder-preorders-to-open-in-jan/
 [3] My AI Agent Can Draft All the Social Media Posts It Wants. Here’s Why I Won’t Let It Publish One.
     A founder explains why they let their AI agent draft social media posts but never publish them without approval. The argument is that approval gates catch bad actions but miss good ones repeated past usefulness. Useful for anyone designing human-in-the-loop agent workflows.
     https://www.entrepreneur.com/business-news/my-ai-agent-can-draft-all-the-social-media-posts-it-wants-heres-why-i-wont-let-it-publish-one
-[3] Hiring by SaaS companies in India decline 7% in 2026 as focus shifts to AI skills: report
-    A report says SaaS hiring in India fell 7% in 2026, while 24.6% of job postings now seek AI skills. The shift suggests where engineering demand is heading in the Indian SaaS market.
-    https://yourstory.com/2026/12/hiring-saas-companies-india-decline-2026-focus-ai-skills-report
-[3] Foxconn Eyes Entering Indian AI Server Manufacturing Market
-    Taiwanese manufacturer Foxconn is exploring server manufacturing in India, beyond its consumer electronics base. A move into AI server hardware could build domestic capacity for AI infrastructure.
-    https://inc42.com/buzz/foxconn-eyes-entering-indian-ai-server-manufacturing-market/
 
 HEALTH-TECH
 [4] Prior Authorization Is Moving Into the Order Screen — Who Owns It There?
