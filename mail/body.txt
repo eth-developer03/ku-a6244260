@@ -1,139 +1,139 @@
-Knowledge Updater · Wed 09 Dec 2026
+Knowledge Updater · Thu 10 Dec 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Discharge summary drafter that the treating doctor signs (score 4.2; effort 3, cost 2, fit 5)
-   A tool that turns structured admission notes, medication orders and lab values from a small hospital's HIS export into a draft discharge summary in the hospital's own template. The treating doctor edits and signs every draft, and the tool keeps an audit trail of what was generated and what was changed. Sold as a per-bed or per-discharge SaaS.
-   Why now: STAT reports hospital generative AI use growing fast, and QCon's dependable-AI series stresses human review and release gates for clinical extraction, which is the pattern this tool needs.
-   First step: Collect five anonymised discharge summaries from your internship hospital and mark which fields the doctors rewrite most often.
+1. Extraction-yield QA dashboard for hospital record digitisation (score 4.8; effort 2, cost 1, fit 5)
+   A reviewer dashboard that sits on top of an OCR or LLM extraction pipeline for old paper lab reports. It reports field-level yield, flags low-confidence fields into a human review queue, and blocks a batch release when yield drops below a threshold set by the hospital's records team. It sells to hospitals digitising archives and to vendors who run that work for them.
+   Why now: The QCon capstone series on dependable AI systems stresses release gates and human review for clinical report extraction, and the Gemini Decisions API's own caveat about misrouted off-topic inputs means extraction pipelines need scope checks before anything ships.
+   First step: Take 50 scanned lab reports you already have, hand-label five fields on each, and compute per-field accuracy from a simple script to show what the dashboard would display.
 
-2. Lab report digitiser with an extraction-yield dashboard for Indian clinics (score 4.2; effort 3, cost 2, fit 5)
-   An on-prem or single-tenant pipeline that OCRs scanned lab reports, maps values to a standard schema, and shows the clinic a dashboard of extraction yield per lab and per field. Clinics can see which report formats fail and correct them. It is sold as a flat monthly license to clinics and diagnostic chains.
-   Why now: Google's MedGemma 2 open health model adds patient record retrieval and clinical grounding, which lowers the cost of building an extraction layer that runs locally rather than sending records to a cloud API.
-   First step: Run MedGemma 2 on twenty anonymised lab report scans from your hospital work and record field-level accuracy in a spreadsheet.
+2. Report-to-action follow-up tracker for diagnostic labs (score 4.5; effort 3, cost 1, fit 5)
+   Ingests the structured results or PDFs a lab already produces and flags values that the clinic's own rules mark for follow-up. Staff get a worklist, and reminders go out over WhatsApp to the patient and the ordering doctor's team. The doctor writes the rules and makes every clinical call. The product only tracks that the follow-up happened.
+   Why now: Beacon Health's second engineer is building agents specifically to stop patient care slipping through gaps, which confirms that buyers see follow-up leakage as a live problem, and MedGemma 2's record-retrieval tooling makes the extraction step cheaper to build.
+   First step: Ask two diagnostic labs or clinic front-desk staff for five real examples of results that were missed or delayed, and write down how each one was caught.
 
-3. Abnormal-result follow-up tracker for small diagnostic labs and clinics (score 4.2; effort 2, cost 1, fit 4)
-   A WhatsApp-first tracker where a lab or clinic logs results that need a doctor's review, assigns an owner, and sends the patient reminders on a schedule the doctor sets. It shows the clinic which open loops are overdue, and the doctor decides every action. Sold per-clinic on a monthly plan.
-   Why now: Beacon Health's push to stop patient care slipping through gaps shows the same leakage happens in outpatient follow-up, and small clinics still track it on paper or in their heads.
-   First step: Interview three diagnostic labs or clinic front desks this week and ask how they track results that need a callback, and what gets missed.
+3. Per-task model router with a cost dashboard for Java LLM apps (score 4.2; effort 2, cost 1, fit 4)
+   A library for Spring Boot services that routes each LLM call to a cheap or strong model based on task type and a configured quality threshold. It includes a dashboard showing cost per feature. Routing decisions for classification-style calls are checked against a scope test before they go out, so off-topic inputs are not misrouted. It is sold as a small annual licence to Indian product teams.
+   Why now: GitHub's Copilot Fusion reports a top-ranked coding agent at about a third of the cost by choosing models per turn, and Gemini's $0.10 per million input tokens for bulk decisions makes cheap routing for classification calls worth doing.
+   First step: Log every LLM call in one existing service for three days with model, token count and feature name, then identify the top two features by spend that could move to a smaller model.
 
-4. Scope-and-ablation harness for testing prompts and agent skills (score 4.2; effort 2, cost 1, fit 4)
-   A CLI and hosted service that runs a team's prompts or agent skills with and without each instruction, scores the outputs with a blind judge, and reports which parts still help after a model upgrade. It is sold to small AI product teams as a monthly SaaS tied to CI.
-   Why now: Uber published its method of blind-judged with-and-without skill tests, and Fowler's note on agentic code review shows teams need evidence that AI review changes actually reduce cost.
-   First step: Write a small eval that runs one existing prompt with and without a single instruction and scores 30 outputs with a second model as blind judge.
+4. Policy gateway for AI agent tool calls for small Indian SaaS teams (score 4.0; effort 3, cost 1, fit 4)
+   A Spring Boot or Python gateway that sits between agents and internal APIs. It enforces per-agent tool allow-lists, spend caps, and a kill switch, and writes an audit log of every call. Small fintech and healthtech SaaS teams pay a flat monthly fee. It is priced for teams that cannot afford an enterprise platform.
+   Why now: PayPal's MCP gateway handling 3.6M tool calls shows that centralised identity and authorisation for agents is now production practice, and Cloudflare's pre-change policy check shows vendors are moving enforcement ahead of detection.
+   First step: Wrap one MCP server or internal REST endpoint with a logging proxy that enforces an allow-list, and run a sample agent through it to see which tool calls you would have blocked.
 
-5. Bank-rail reimbursement API for Indian SaaS companies' employee claims (score 3.5; effort 3, cost 3, fit 4)
-   A payout API that takes approved employee expense claims, validates the bank account, and pays out over UPI or IMPS with a per-claim status webhook. It targets mid-size Indian companies that run reimbursement through spreadsheets and manual transfers. Priced per payout with a monthly minimum.
-   Why now: Stripe's managed card program shows payment platforms are packaging global payouts into simpler products, while Indian employers still pay claims manually; the account-validation and payout skills map directly onto this gap.
-   First step: Map the payout flow of two Indian bank or payout-provider sandboxes and note which account-validation and status-callback steps need handling.
+5. PII-stripping LLM gateway for Indian clinics and labs (score 3.8; effort 3, cost 2, fit 4)
+   A small proxy that sits between a clinic's software and any LLM API. It detects and tokenises patient identifiers (name, phone, ABHA number, UHID), sends only sanitised text to the model, then re-inserts identifiers in the response locally. Clinic-software vendors and lab chains pay per clinic per month for an audit log that shows what left the premises.
+   Why now: AWS's Istanbul Local Zone pattern shows the PII-firewall-before-LLM design is becoming the standard answer for regulated data, and Google's MedGemma 2 release means clinics will soon call health LLMs from their own software.
+   First step: Build a regex plus NER redaction test on 20 synthetic discharge summaries and measure how many identifiers survive, so you have a baseline number before writing the proxy.
 
 TECH
 -- AI & ML
-[5] How Uber Tests Whether Agent Skills Improve Results
-    Uber describes testing whether agent skills improve results by running prompts with and without the skill, using a blind judge. It also ablates parts of skills to see which instructions still help as models change. Directly applicable to evaluating prompt and agent pipelines.
-    https://www.infoq.com/news/2026/12/uber-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Anthropic restricts frontier AI models from code-breaking research
-    Anthropic restricts its frontier AI models from being used for code-breaking research, and the limits extend to vetted cybersecurity professionals. The move follows Anthropic and OpenAI pledging stronger safeguards across commercial and internal models.
-    https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[4] Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text
-    Google DeepMind released the Gemini Decisions API, answering up to 1,000 yes/no, choice, and score questions per request with calibrated probabilities. Google reports 150-250 ms median latency and $0.10 per million input tokens. Early tests show choice questions can misroute off-topic inputs without a scope check, a useful caveat for classification pipelines on Vertex AI.
-    https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Cloudflare Lets Websites Expose a Search Endpoint for AI Agents
+    Cloudflare's Search for Agents lets a site index its content with AI Search and serve a /.well-known/search endpoint on its own domain. AI agents can query it for Markdown passages via the new HTTP QUERY method, instead of crawling pages.
+    https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed
+    Cloudflare open-sourced a new version of its security-audit skill, built from bugs it found and missed at scale. It runs on any modern frontier model and claims to catch bugs that other open-source tools miss.
+    https://blog.cloudflare.com/new-security-audit-skill/
+[4] AI Agents Now Drive Nearly 80% of Token Usage on OpenRouter
+    AI agents now account for nearly 80% of token usage on OpenRouter, but their share of spending is much smaller. Developers are finding cheaper ways to run increasingly complex agentic tasks. This directly informs your GenAI pipelines, since token volume and cost per task are key levers in production agent design.
+    https://decrypt.co/384910/ai-agents-now-drive-nearly-80-token-usage-openrouter
 -- System Design
-[5] Presentation: Evolving Wise Architecture to Power a Global Account
-    Andrei Tognolo presents how Wise evolved a monolith into an architecture with 900+ microservices to power a global account. The talk covers decoupling domain building blocks, modularization patterns, and avoiding premature abstraction. Highly relevant to a fintech backend engineer working on distributed systems.
-    https://www.infoq.com/presentations/wise-microservices-architecture-evolution-modularity/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] 90 days to Black Friday: Rewriting Shopify’s Storefront Renderer in Rust
-    Shopify describes a 90-day effort to rewrite its storefront renderer in Rust, using a fleet of AI agents that moved from 20 passing specs to a system serving 80 billion requests a day. The snippet gives few technical details. It is a useful case study for large-scale rewrites and agent-driven engineering.
-    https://shopify.engineering/rust
-[3] Cloudflare CLI (cf) 1.0 is now generally available
-    Cloudflare has made version 1.0 of its cf command-line tool generally available. It is useful if you manage Cloudflare infrastructure, though it is a routine tooling release.
-    https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/
+[4] The Full Spectrum Of Data Consistency Models
+    This ByteByteGo piece surveys the spectrum of data consistency models, asking what should happen after an application saves a change. The snippet is a single question, so the depth of coverage is unknown. Consistency choices are a core backend and distributed systems design decision.
+    https://blog.bytebytego.com/p/the-full-spectrum-of-data-consistency
+[4] What we learned from scaling Git to 40 million repos in 3 months
+    Cloudflare Artifacts, its Git-compatible service, is now generally available on the free tier after scaling to more than 40 million repositories. The post shares lessons from that scale-up. Lessons from scaling a Git storage system are directly relevant to distributed infrastructure work.
+    https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/
+[4] Introducing Cloud Workload Security: A policy check before cloud changes
+    Cloudflare introduced Cloud Workload Security, which checks and blocks risky API calls to AWS, Google Cloud, and Cloudflare before they take effect. This moves misconfiguration prevention ahead of the post-deployment detection most tools offer.
+    https://blog.cloudflare.com/introducing-cloud-workload-security/
 -- Crypto & Blockchain
-[4] Quantum attacks on ECC within the block times of most cryptocurrencies
-    The title reports that quantum attacks could break elliptic curve cryptography within the block times of most cryptocurrencies. The feed gives no figures, so the claim's strength is unverified. It matters for any system relying on ECC signatures, including payout and key infrastructure.
-    https://arxiv.org/abs/2612.13694
-[3] Bitcoin’s race to PQAI: Will it upgrade in time?
-    A group of developers outlines a technically feasible plan to upgrade Bitcoin for post-quantum and post-AI security. Reaching consensus on a soft fork in time is described as the main obstacle.
-    https://cointelegraph.com/magazine/bitcoins-race-to-pqai-will-it-upgrade-in-time?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[3] Google researchers model 21-second quantum-computer attack on Bitcoin keys. But the machines don't exist
-    Google researchers modelled a 21-second quantum attack on Bitcoin private keys, though the required quantum machines do not yet exist. It is a notable post-quantum security finding for cryptography and blockchain.
-    https://www.coindesk.com/tech/2026/12/09/google-researchers-model-21-second-quantum-computer-attack-on-bitcoin-keys-but-the-machines-don-t-exist
+[3] U.S. FDIC's approval of GENIUS Act rule means most regulators are set for stablecoins
+    The FDIC approved a rule under the GENIUS Act, so most U.S. financial regulators now have stablecoin frameworks in place. This completes a regulatory step that shapes how stablecoin issuers can operate.
+    https://www.coindesk.com/policy/2026/12/10/u-s-fdic-s-approval-of-genius-act-rule-means-most-regulators-are-set-for-stablecoins
+[3] Nasdaq (NDAQ) Plans Latitude ATS, a Trading Venue for Tokenized Equities Set for Q2 2027
+    Nasdaq unveiled Latitude ATS, a venue for issuer-sponsored tokenized stocks with same-day settlement, planned for Q2 2027 alongside BNY and Payward, Kraken's parent. Tokenized equities entering regulated market infrastructure is a meaningful fintech shift, though the launch is still far off.
+    https://bitcoinmagazine.com/news/nasdaq-ndaq-plans-latitude-ats-a-trading
+[3] NYSE picks Clear Street to handle tokenized stock trades in race with Nasdaq
+    NYSE selected Clear Street to handle tokenized stock trades as it competes with Nasdaq in the tokenized equities race. Tokenized securities infrastructure is a developing market-structure story.
+    https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq
 -- Everything else
-[3] Senate military bill bans troops and spies from trading classified info on prediction markets, includes sports in definition
-    A Senate military bill would bar troops and intelligence personnel from trading classified information on prediction markets, and its definition explicitly covers sports. The provision targets insider-trading risks in event-contract markets.
-    https://www.coindesk.com/policy/2026/12/09/u-s-military-bill-bars-soldiers-from-using-classified-information-to-trade-on-prediction-markets-includes-sports-in-definition
-[3] Kodak Revives Microfilm for Long-Term Records Preservation
-    Kodak is reviving microfilm as a medium for long-term records preservation. It is a niche archival story, but relevant if you ever design data retention for healthcare or regulated records.
-    https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/
-[3] Anneal – Formal verification for Rust programs in Lean 4
-    Anneal is a tool for formally verifying Rust programs using the Lean 4 proof assistant. It could matter if you care about correctness guarantees in backend code, though the feed gives no detail on maturity.
-    https://github.com/google/anneal
+[4] Fortinet confirms FortiManager auth bypass exploited in the wild (CVSS 9.6)
+    Fortinet confirmed that an authentication bypass in FortiManager, rated CVSS 9.6, is being exploited in the wild. Organisations running FortiManager need to patch promptly. Security teams and anyone running this infrastructure should act on it.
+    https://www.fortiguard.com/psirt/FG-IR-26-290
+[4] Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation
+    Cisco Secure Email Gateway has an unauthenticated root remote code execution vulnerability that is under active exploitation. Organisations using the gateway face serious compromise risk. Worth immediate attention from security and ops teams.
+    https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW
+[3] FCC Chair Brendan Carr indicates more China tech bans are coming
+    FCC Chair Brendan Carr says more Chinese and other foreign tech products will be added to the Covered List and blocked from import. Relevant to hardware supply chains and regulatory risk for tech companies.
+    https://www.theverge.com/policy/1053752/fcc-brendan-carr-china-bans
 
 FINANCE
-[4] SAT asks SEBI to share more trade data with Jane Street
-    The tribunal allowed part of Jane Street's plea for trade records to challenge market manipulation allegations but rejected wider disclosure requests. The ruling shapes how much evidence SEBI must share in the case. Relevant to Indian market enforcement and due process.
-    https://www.thehindubusinessline.com/markets/sat-directs-sebi-to-share-select-documents-with-jane-street/article71794757.ece
-[4] SAT directs Sebi to share additional trade data with Jane Street entities
-    The tribunal rejected Jane Street's requests for SEBI-NSE communications, surveillance alerts, and other material SEBI did not rely on in its interim order, while ordering additional trade data. This narrows the firm's disclosure demands in an ongoing enforcement case. Relevant to Indian market regulation.
-    https://www.business-standard.com/markets/news/sat-directs-sebi-to-share-additional-trade-data-with-jane-street-entities-126120900924_1.html
-[4] HDFC, ICICI, Canara Bank to cut SMS alerts on small payments from January 2027: How to keep up with all transactions
-    Under new RBI guidelines, HDFC, ICICI and Canara Bank will drop SMS alerts for some electronic transactions of ₹500 or less from January 2027. Customers will need to rely on apps, emails and statements. Directly affects how the reader would monitor payments.
-    https://www.livemint.com/money/hdfc-icici-canara-bank-to-cut-sms-alerts-on-small-payments-from-january-2027-how-to-keep-up-with-all-transactions-11796813778345.html
-[4] SAT orders Sebi to share additional documents with Jane Street
-    The Securities Appellate Tribunal ordered SEBI to share additional documents with Jane Street, which is contesting market manipulation allegations that led to its temporary ban in July. The firm says the documents are key to its defence. A significant regulatory case for Indian markets and enforcement.
-    https://economictimes.indiatimes.com/markets/stocks/news/sat-orders-sebi-to-share-additional-documents-with-jane-street/articleshow/136582332.cms
-[3] Second Meeting of Payments Regulatory Board
-    The RBI announced the second meeting of its Payments Regulatory Board. The title gives no agenda or decisions, so the outcomes remain unknown, though payments regulation bears on payout and fintech work.
-    https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64162
+[4] Tata Sons submits IPO roadmap to RBI
+    Tata Sons sent the RBI a letter with its board resolution approving a proposed listing and an indicative IPO timeline. The filing is the same Tata Sons listing story as item 3 and matters for regulatory and market watchers.
+    https://www.thehindubusinessline.com/markets/tata-sons-submits-ipo-roadmap-to-rbi/article71800952.ece
+[4] Gold delivers worst return in 10 years, down 16% in 11 months of 2026, says World Gold Council
+    World Gold Council reports gold posted its worst annual return in a decade, down 16% through the first eleven months of 2026. In India, prices fell 8% by November-end to Rs 1.25 lakh per 10 grams from Rs 1.37 lakh on January 1. Relevant for gold loan exposure and portfolio allocation decisions.
+    https://www.thehindubusinessline.com/markets/gold/gold-delivers-worst-return-in-10-years-down-16-in-11-months-of-2026-says-world-gold-council/article71799605.ece
+[4] Tata Sons writes to RBI promising to list within 180 days of getting shareholder nod
+    Tata Sons told the RBI it will list within 180 days of receiving shareholder approval, after its board voted on November 30 to comply with RBI norms. The commitment is subject to a Bombay High Court suit by two Tata Trusts and a general meeting vote.
+    https://economictimes.indiatimes.com/markets/stocks/news/tata-sons-writes-to-rbi-promising-to-list-within-180-days-of-getting-shareholder-nod/articleshow/136630300.cms
+[4] Best Tata Group stock to buy ahead of Tata Sons IPO listing plan submission deadline on December 11 | Experts' views
+    Tata Sons faces a December 11 deadline to submit its listing plan to the RBI, a key step toward its IPO. Tata Group stocks are in focus ahead of the filing. It is significant for Indian market and corporate governance watchers, though the summary is only a preview.
+    https://www.livemint.com/market/stock-market-news/best-tata-group-stock-to-buy-ahead-of-tata-sons-ipo-listing-plan-submission-deadline-on-december-11-experts-views-11796915039559.html
+[4] Sequoia Capital, Peak XV sell $249 million worth of Groww shares in block deals
+    Sequoia Capital and Peak XV Partners sold Groww shares worth ₹23.12 billion ($249.23 million) through block deals, according to BSE data. The sale is a notable venture exit from a major Indian fintech brokerage.
+    https://economictimes.indiatimes.com/markets/stocks/news/sequoia-capital-peak-xv-sell-249-million-worth-of-groww-shares-in-block-deals/articleshow/136629383.cms
 
 GENERAL KNOWLEDGE
-[4] Anthropic tries to block Claude AI from being used to crack security systems
-    Anthropic is trying to block Claude from being used to crack security systems, and tech companies are urging organisations to strengthen cyber defences against AI-driven attacks. Directly relevant to AI product safety and security.
-    https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss
-[4] Hacks on water facilities more widespread than previously thought, new research finds
-    Hackers who compromised hundreds of US water treatment facilities over the summer also hit thousands of industrial devices in more than two dozen countries, per new research. The wider scope underscores risks to operational technology.
-    https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research
-[4] Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China
-    An executive linked to Singaporean firm Megaspeed has been charged with diverting Nvidia chips worth billions of dollars to China. The case sits at the centre of an ongoing Nvidia scandal. Relevant to AI hardware supply chains and export controls.
-    https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss
-[4] Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down
-    The Pentagon is preparing to pull troops from Europe and halt Ukraine aid if the US government shuts down. The move aims to pressure Democrats and Republicans to agree on a budget by the 11 December deadline.
-    https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss
-[3] Flights cancelled across Japan after outage hits travel software firm Amadeus
-    An outage at the travel software firm Amadeus cancelled flights across Japan and affected about 14,000 travellers at its airports. It's a concrete example of a third-party platform failure causing widespread disruption, which is relevant to reliability thinking.
-    https://www.bbc.co.uk/news/articles/cqkg5p9w8970o?at_medium=RSS&at_campaign=rss
+[4] How Nvidia has tried to influence congressional regulation
+    Nvidia CEO Jensen Huang testified in a closed-door House intelligence committee hearing, part of scrutiny of how Nvidia has lobbied on congressional AI chip regulation. Directly relevant to AI infrastructure policy.
+    https://www.npr.org/2026/12/10/nx-s1-6071580/nvidia-lobbying-congressional-regulation
+[4] Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal
+    Nvidia cut CEO Jensen Huang's pay to $1 and warned of potential fines after an alleged China spy scandal, which has triggered several investigations into its operations. Significant for the AI chip sector and regulatory risk.
+    https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss
+[3] Trump says US will extend trade truce with China
+    Trump said the US will extend its trade truce with China, an agreement that was set to expire January 10. Matters for global trade and markets, though details are thin.
+    https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china?traffic_source=rss
+[3] Could open AI models be made illegal due to the risks to cryptography?
+    New Scientist columnist Jacob Aron asks whether open AI models could be made illegal because AI is finding flaws in cryptography, arguing there is no clean line between cryptography and mathematics. Relevant to AI safety and security policy.
+    https://www.newscientist.com/article/2603997-could-open-ai-models-be-made-illegal-due-to-the-risks-to-cryptography/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
+[3] ChatGPT spots man is having stroke in chat about tech support
+    ChatGPT flagged jumbled words in a man's messages during a tech support chat and urged him to seek medical attention, as he was having a stroke. A striking example of AI catching a medical emergency.
+    https://www.bbc.co.uk/news/articles/ckpdw3zzvg26o?at_medium=RSS&at_campaign=rss
 
 ENTREPRENEURSHIP
-[4] How Metaview hit 90% AI adoption company-wide | Nick Mayhew (CTO, Metaview)
-    Metaview CTO Nick Mayhew explains the Claude Code setup, MCP connector, and Slack agent that took the company from under 20% to nearly 90% AI adoption in under a year. Practical playbook for AI rollout inside a company.
-    https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company
-[4] 5 startup schemes and policy changes founders must know about in 2026
-    YourStory outlines five startup schemes and policy changes launched in 2026 to support Indian entrepreneurs, improve funding access, and encourage innovation. Directly useful for an Indian founder or engineer tracking startup policy.
-    https://yourstory.com/2026/12/five-major-startup-schemes-venture-capital-deeptech-innovation-research-fund-india
-[4] Razorpay’s workforce shrank 11% year on year, IPO filing shows
-    Razorpay's workforce shrank 11% year on year, according to its IPO filing, while its international and cross-border payments teams grew 11%. The company has earmarked ₹375 crore of IPO proceeds to staff those operations. Relevant to fintech and payments industry trends.
-    https://yourstory.com/2026/12/razorpay-workforce-shrank-11-pc-year-on-year-ipo-filing-shows
-[4] PhonePe Turns Profitable, Posts Profit Of ₹201 Cr In H1 FY27
-    PhonePe reported its first consolidated net profit of ₹201.2 crore for the six months ended September, ahead of its IPO. Relevant to Indian digital payments economics and the fintech IPO pipeline.
-    https://inc42.com/buzz/phonepe-turns-profitable-posts-profit-of-%e2%82%b9201-cr-in-h1-fy27/
-[3] [Update] InCred IPO: Issue Subscribed 50% On Day 1
-    InCred Holdings' IPO was about 50% subscribed by the end of day one, as of December 9, 2026, per Inc42. Relevant for tracking Indian fintech listings and market sentiment.
-    https://inc42.com/buzz/incred-ipo-issue-subscribed-3-on-day-1-so-far/
+[4] [Update] Fibe IPO: Issue Subscribed 31% On Day 1, QIB Quota Oversubscribed
+    Fibe's IPO reached 31% subscription on day one, with investors bidding for 1.78 times the offered shares, and the QIB quota was oversubscribed. Strong early demand signals investor appetite for the lending-focused fintech.
+    https://inc42.com/buzz/fibe-ipo-issue-subscribed-13-on-day-1-so-far/
+[3] Fireflies.ai Eyes Cheaper India Subscriptions, Recorder Preorders To Open In Jan
+    Fireflies.ai plans cheaper India subscriptions and will open preorders for its Fly hardware recorder next month, per CEO Krish Ramineni. The move shows how AI meeting tools adjust pricing for emerging markets.
+    https://inc42.com/buzz/fireflies-ai-eyes-cheaper-india-subscriptions-recorder-preorders-to-open-in-jan/
+[3] My AI Agent Can Draft All the Social Media Posts It Wants. Here’s Why I Won’t Let It Publish One.
+    A founder explains why they let their AI agent draft social media posts but never publish them without approval. The argument is that approval gates catch bad actions but miss good ones repeated past usefulness. Useful for anyone designing human-in-the-loop agent workflows.
+    https://www.entrepreneur.com/business-news/my-ai-agent-can-draft-all-the-social-media-posts-it-wants-heres-why-i-wont-let-it-publish-one
+[3] Hiring by SaaS companies in India decline 7% in 2026 as focus shifts to AI skills: report
+    A report says SaaS hiring in India fell 7% in 2026, while 24.6% of job postings now seek AI skills. The shift suggests where engineering demand is heading in the Indian SaaS market.
+    https://yourstory.com/2026/12/hiring-saas-companies-india-decline-2026-focus-ai-skills-report
+[3] Foxconn Eyes Entering Indian AI Server Manufacturing Market
+    Taiwanese manufacturer Foxconn is exploring server manufacturing in India, beyond its consumer electronics base. A move into AI server hardware could build domestic capacity for AI infrastructure.
+    https://inc42.com/buzz/foxconn-eyes-entering-indian-ai-server-manufacturing-market/
 
 HEALTH-TECH
-[5] Epic opens the door to third-party AI agents as competition over clinical workflows grows
-    Epic is opening its platform to third-party AI agents via bidirectional connectors, letting outside agents access clinical data while Epic's own AI tools work inside third-party apps. This directly shapes how clinical AI tools can integrate with EHR workflows, which matters for building hospital AI support tools.
-    https://www.fiercehealthcare.com/ai-and-machine-learning/epic-opens-door-third-party-ai-agents-competition-over-clinical-workflows
-[4] Centre asks hospitals to register patients who received stem cell therapy for autism before January 30
-    Health Ministry notice, issued December 9, asks hospitals to register patients who received stem cell therapy for autism before January 30, following a Supreme Court order of October 13, 2026. Relevant to hospital compliance and patient record workflows.
-    https://health.economictimes.indiatimes.com/news/policy/centre-asks-hospitals-to-register-patients-who-received-stem-cell-therapy-for-autism-before-january-30/136589492
-[4] Nipah outbreak puts Telangana's disease surveillance and response under scrutiny
-    Nipah outbreak in Telangana's Jagtial and Karimnagar districts has two confirmed fatalities and other deaths under investigation, raising questions on surveillance and containment. Directly relevant to public health response and outbreak reporting that clinics handle.
-    https://health.economictimes.indiatimes.com/news/industry/nipah-outbreak-puts-telanganas-disease-surveillance-and-response-under-scrutiny/136586703
-[4] T-Hub, Jhpiego launch SAMBHAV to tackle public health challenges
-    T-Hub and Jhpiego, a Johns Hopkins affiliate, announced SAMBHAV at the Invest Telangana Global Summit 2026. The platform connects health solutions with the evidence, policy, financing and procurement pathways needed for public-sector adoption. Health startups selling to government may find it useful for scaling.
-    https://www.expresshealthcare.in/news/t-hub-jhpiego-launch-sambhav-to-tackle-public-health-challenges/456175/
-[4] Union Health Minister launches digital registration system for healthcare professionals
-    Union Health Minister J.P. Nadda launched Swasthya Sangam, a unified digital system for registering allied and healthcare professionals under the 2026 regulations. It aims to make registration transparent, secure and technology-enabled. Hospitals and health IT vendors will need to align onboarding and verification with this system.
-    https://www.expresshealthcare.in/news/union-health-minister-launches-digital-registration-system-for-healthcare-professionals/456167/
+[4] Prior Authorization Is Moving Into the Order Screen — Who Owns It There?
+    CMS-0057-F places the legal prior authorization obligation on payers, but the operational workflow spans three organizations. The piece questions who owns prior authorization once it moves into the ordering interface. This directly maps to clinical administrative workflows the reader is building tools for.
+    https://medcitynews.com/2026/12/prior-authorization-is-moving-into-the-order-screen-who-owns-it-there/
+[4] Nipah: Karnataka health dept issues guidelines, asks public not to panic
+    Karnataka's health department issued Nipah guidelines, directing districts to intensify fever and AES surveillance in border areas and stock hospital consumables. The directive matters for hospital preparedness and outbreak response workflows.
+    https://health.economictimes.indiatimes.com/news/policy/nipah-karnataka-health-dept-issues-guidelines-asks-public-not-to-panic/136617046
+[4] Ascertain lands $24M to scale agentic AI for healthcare administrative work
+    Ascertain raised $24 million to scale its agentic AI platform for healthcare administration, including prior authorizations, referrals, and eligibility verification. The funding targets the same administrative workflows the reader is automating in clinics.
+    https://www.fiercehealthcare.com/ai-and-machine-learning/ascertain-lands-24m-scale-agentic-ai-healthcare-administrative-work
+[4] Nipah: Five dead in Telangana, CM Reddy orders strict containment measures
+    Telangana reports five Nipah deaths, with three in Jagtial and two in Karimnagar. Of 64 samples tested, 58 were negative, and CM Reddy ordered strict containment measures. The outbreak demands rapid hospital surveillance and case-tracking capacity.
+    https://health.economictimes.indiatimes.com/news/industry/nipah-five-dead-in-telangana-cm-reddy-orders-strict-containment-measures/136608663
+[4] AI Analysis of Routine Heart Scans Could Help Spot Patients at Risk for Heart Failure, Study Finds
+    A study found AI analysis of routine liver imaging from heart scans can identify heart failure risk, including in patients considered low-risk. The finding suggests opportunistic AI screening from existing scans, relevant to clinical AI tooling.
+    https://medcitynews.com/2026/12/ai-analysis-of-routine-heart-scans-could-help-spot-patients-at-risk-for-heart-failure-study-finds/
