@@ -3,108 +3,105 @@ Knowledge Updater · Sun 13 Dec 2026
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Per-step model routing and cost audit for agent pipelines (score 4.8; effort 2, cost 1, fit 5)
-   A small tool that logs token use per agent step, scores each role against cheaper models using a cost-versus-quality frontier, and recommends where the expensive model can be replaced. Sold to Indian startups running multi-step LLM workflows that have no visibility into their API bill.
-   Why now: AgentOpt v0.2 adds Pareto recommendations over quality and deployment cost for choosing per-role models, and Anthropic's harness post says extra scaffolding can raise cost without improving accuracy, so teams now have both the method and the reason to audit.
-   First step: Instrument one existing agent workflow to log tokens and latency per step for a week, then rank the steps by cost to find the top two candidates for a cheaper model.
+1. PII-stripping gateway for LLM calls from Indian health-software vendors (score 4.2; effort 3, cost 2, fit 5)
+   A small service deployed inside India that detects and tokenises identifiers such as Aadhaar numbers, ABHA IDs, phone numbers and addresses before text is sent to a cloud LLM, then restores them in the response. Clinic software vendors use it so they can add AI summaries without sending patient identifiers offshore. It is sold per API call or as a flat monthly fee.
+   Why now: A new pattern for keeping PII inside a national boundary while using a cloud model shows that data-residency designs for generative AI are becoming standard, and Indian DPDP rules raise the same need for health data.
+   First step: Write a regex and checksum detector for Aadhaar (Verhoeff) and ABHA formats, then run it on 50 anonymised discharge-summary samples to measure false positives.
 
-2. Java upgrade blast-radius report for Spring and Quarkus services (score 4.5; effort 3, cost 1, fit 5)
-   A CLI and GitHub Action that compares dependency trees and known API removals between two versions of a Java service, then runs the existing test suite plus generated smoke calls and reports what breaks. Aimed at Indian SaaS teams that cannot afford a slow manual upgrade cycle, sold as a per-repo subscription.
-   Why now: Quarkus 4.0 raises the minimum Java version to 21 and moves to Vert.x 5, Netty 4.2 and Jackson 3 together, which means many services will face a multi-library upgrade at once.
-   First step: Take one real Java service, upgrade it across a single Quarkus major version, and record every compile and runtime failure to see which breaks can be detected automatically.
+2. Pending-action tracker for Indian diagnostic labs and clinics (score 4.0; effort 3, cost 1, fit 4)
+   A web tool that takes results from a lab or clinic's existing system, flags results that need a doctor's follow-up, and assigns each one to a staff member with reminders and an audit trail. The doctor decides what happens next; the tool only tracks that it was handled. Sold per lab location per month.
+   Why now: Beacon Health's second-engineer story shows that patient care is slipping through gaps between results and action, and small clinics rarely have software that closes that loop.
+   First step: Interview five lab managers or clinic front-desk staff this week and ask how they currently track pending follow-ups, who owns them, and where they get lost.
 
-3. Patient follow-up recall for small clinics and labs (score 4.2; effort 3, cost 2, fit 5)
-   A per-clinic SaaS that reads follow-up items from discharge notes and lab reports, then drafts WhatsApp reminders and tracks whether each patient booked the follow-up. The clinic staff and doctor make every clinical call; the tool only handles outreach and tracking. Sold to clinics monthly, not to patients, which avoids the consumer-data trust problem that sank 23andMe.
-   Why now: Beacon Health's second engineering hire is building agents to stop patient care from slipping through gaps, which confirms that care-gap tracking is a live problem for healthcare startups.
-   First step: Interview five clinic or lab front-desk staff this week and ask how they currently track pending follow-ups and how many they miss in a typical week.
+3. Java SDK that validates LLM tool-call plans before execution (score 4.0; effort 3, cost 1, fit 4)
+   A Spring Boot starter that wraps an LLM's tool calls: the model writes a typed plan, and deterministic rule-based checks approve or reject each step before anything runs. It reduces reliance on a second expensive LLM reviewer. It is sold as a library with a license fee for internal teams building agents on Java.
+   Why now: A recent paper shows a small planner with lightweight deterministic judges can cut verification cost and make outcomes more predictable, and AgentOpt v0.2 shows cost-aware model selection is becoming a standard part of agent builds.
+   First step: Define a typed plan schema for three tool calls in your existing Spring Boot project and write a validator that rejects any plan with an unknown tool or out-of-range argument.
 
-4. In-country PII tokenizer for clinic LLM calls (score 3.8; effort 3, cost 2, fit 4)
-   A small SDK and API that detects and tokenizes patient identifiers such as names, phone numbers, ABHA IDs and MRNs before text leaves the clinic's network, then restores them in the model output. Clinic-software vendors and hospital IT teams integrate it to call cloud LLMs without sending raw identifiers abroad.
-   Why now: AWS's Istanbul Bridge Pattern keeps PII in-country with a local zone and sends only sanitized payloads to a managed model, which is the design an Indian clinic-AI vendor would need to meet data-localisation expectations.
-   First step: Take a set of anonymised discharge summaries and list every identifier type present, then build a regex plus named-entity prototype that tokenizes and restores them with a round-trip test.
+4. Certificate and crypto-readiness scanner for Indian SMEs and hosting providers (score 3.8; effort 2, cost 1, fit 3)
+   A hosted scanner that checks a domain's certificates and TLS setup, reports which ones use algorithms that browsers will stop accepting, and gives a dated remediation list. It is sold as a flat monthly plan to web agencies and small hosting providers who manage many client domains.
+   Why now: Browsers will reject P-256 CA keys from March 2027, and Stripe's post-quantum key exchange deadline is December 2026, so agencies managing client sites need to know which domains are affected now.
+   First step: Write a script that pulls the certificate chain for 100 Indian government and e-commerce domains and lists which use P-256 CA keys or older algorithms.
 
-5. Document tamper check for medical reimbursement claims (score 3.8; effort 3, cost 2, fit 4)
-   A pay-per-check API that screens scanned bills, pharmacy invoices and lab receipts submitted for employee or SME medical reimbursements, flagging likely edits or regenerated pages. The reviewer keeps the decision; the tool surfaces the suspicious regions and the metadata mismatches. Sold to HR platforms and small insurers, not used for diagnosis.
-   Why now: DocTwin released a paired forgery dataset covering receipts and invoices, with attack types that include whole-page regeneration, which gives a concrete benchmark for building and testing a detector.
-   First step: Download the DocTwin dataset, train a baseline detector on its receipt subset, and measure recall on the coupled-edit attacks before writing any product code.
+5. Tampering checker API for receipts and invoices in Indian payout and claims flows (score 3.5; effort 4, cost 2, fit 4)
+   An API that takes an uploaded receipt, invoice or medical bill and returns a risk score based on metadata inconsistencies, duplicate detection, and image-manipulation signals. It is sold to HR expense platforms, insurance TPAs and small fintechs that approve reimbursements. It uses open-source forensic detectors rather than training a new model.
+   Why now: A new dataset of paired forged and genuine documents covering receipts, invoices and forms makes detector benchmarks public, while a CBI case over a Rs 26 crore fintech hack shows fraud controls are under scrutiny.
+   First step: Collect 200 receipts and invoices from public or consented sources, run two open-source tamper detectors on them, and measure how many forged samples each one catches.
 
 TECH
 -- AI & ML
-[4] OpenAI's proof of the Extended Riemann Hypothesis passes lean checks
+[4] Free workshop: How to Evaluate an AI Agent (Muse)
+    ByteByteGo is offering a free workshop on evaluating AI agents, taught with the Muse approach. The session covers evaluation methods, and the item notes Anthropic's CPO calls writing evals among the most important practices.
+    https://blog.bytebytego.com/p/free-workshop-how-to-evaluate-an
+[4] The extended Riemann hypothesis
     A claimed OpenAI proof of the Extended Riemann Hypothesis reportedly passes Lean checks. Lean verification means the proof is machine-checked in a formal proof assistant. The title alone does not establish the proof's scope or whether experts accept it.
     https://math.mit.edu/~drew/erh/
 [4] Show HN: Kennelbench – Which language is the most token-efficient for CRUD apps?
     Kennelbench compared Java, Go, Rust, and TypeScript by having agentic harnesses implement 18 chained OpenAPI specs for CRUD apps. It reports TypeScript as the most token-efficient language, challenging claims that Rust is best for LLM coding.
     https://www.kennelbench.pet/
-[4] Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers
-    Former OpenAI and Anthropic safety staff are lobbying lawmakers for legislation to slow frontier AI development. They argue competitive pressure inside labs has undermined safety work.
-    https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/
 -- System Design
-[4] AWS Launches Elastic Load Balancing for Envoy with Managed Patching and Nitro Isolation
-    AWS made Elastic Load Balancing for Envoy generally available, running open-source Envoy on Nitro-isolated instances in the customer's VPC. AWS manages scaling, patching, and release qualification while teams keep their Envoy configuration and xDS control planes.
-    https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[3] Show HN: I rebuilt Haraka, my programmable mail server, as a full mail suite
-    Matt Sergeant released Haraka v4 on npm, expanding his SMTP server into a full mail suite with IMAP, JMAP, CalDAV, CardDAV, webmail, and an admin panel. It claims full v3 backward compatibility, post-quantum encryption readiness, and better performance.
-    https://harakamail.com
+[4] Tracing PostgreSQL Production Builds with eBPF and Dwarf
+    A post describes tracing production PostgreSQL builds using eBPF and DWARF debug information. The technique allows profiling and debugging of a running database without rebuilding, which is useful for database observability work.
+    https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html
+[3] Apple's password reset is offline with error 503
+    Apple's password reset service reportedly returned an HTTP 503 error, indicating it was unavailable. The item does not state duration or scope. For engineers, it is a reminder of how account-recovery outages affect users.
+    https://iforgot.apple.com/
 -- Crypto & Blockchain
-[4] Ledger tells Taproot users to move funds
-    Ledger confirmed a flaw in Ledger Bitcoin app versions older than 2.6.0 that left Taproot (bc1p) addresses vulnerable. Affected users were told to move their funds.
-    https://www.theverge.com/tech/1055404/ledger-tells-taproot-users-to-move-funds
-[3] Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo
-    Australian crypto app Bamboo froze withdrawals, leaving $18.5 million of customer funds in limbo. It is a custody and withdrawal failure relevant to fintech risk controls.
-    https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo
-[3] ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says
-    The ECB is considering an adaptable digital euro built on cryptoagility, allowing cryptographic algorithms to be swapped frequently. It is an architecture decision for a central bank digital currency.
-    https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] Blockchain-based bank N3XT bets on full-reserve banking as AI threatens to speed up bank runs
+    N3XT, a blockchain-based bank, is pursuing full-reserve banking as AI could accelerate bank runs. The item covers the model's rationale, with no figures in the title or snippet.
+    https://www.coindesk.com/business/2026/12/13/blockchain-based-bank-n3xt-bets-on-full-reserve-banking-as-ai-threatens-to-speed-up-bank-runs
+[3] Bitcoin’s security scare raises a question for Wall Street’s tokenized stocks
+    A Bitcoin security incident has prompted questions about the reliability of tokenized stocks on Wall Street. The title does not describe the nature of the scare or the scale of exposure.
+    https://www.coindesk.com/tokenization/2026/12/13/bitcoin-s-security-scare-raises-a-question-for-wall-street-s-tokenized-stocks
+[3] Ethereum's 25-day staking wait has flipped from getting in to getting out
+    Ethereum's validator exit queue has reversed from a 25-day wait to unstaking, from a previous backlog to stakers wanting out. The shift reflects changing staking sentiment, with no figures in the snippet.
+    https://www.coindesk.com/tech/2026/12/13/ethereum-s-25-day-staking-wait-has-flipped-from-getting-in-to-getting-out
 -- Everything else
+[3] Australian PM to discuss wave of cyberattacks with AI chiefs at G-20
+    Australia's prime minister will discuss a wave of cyberattacks with AI company chiefs at the G20. Immunefi says crypto hacks nearly tripled in the first 11 months of 2026, showing rising attack pressure on digital systems.
+    https://cointelegraph.com/news/australian-pm-to-discuss-wave-of-cyberattacks-with-ai-chiefs-at-g-20?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] Show HN: Tuck, a 600-line menu bar icon hider for macOS (MIT)
+    An MIT-licensed macOS menu bar icon hider, Tuck, is shared at about 600 lines of code. It is a small, focused indie utility, and its brevity offers a model for lean side projects.
+    https://github.com/dominik-meszaros/tuck
 [3] Memory safe C and C++, checked at compile time
     A proposal promises memory-safe C and C++ with checks done at compile time. The listing gives no details on the approach or its limits. Memory-safety tooling matters for systems and security work.
     https://safe-c-project.github.io/
-[3] Where does P-256 live in a passport?
-    The post asks where the P-256 elliptic-curve key is stored in a passport. The listing gives no answer or technical details. It touches on e-passport cryptography relevant to identity verification workflows.
-    https://unmitigatedrisk.com/2026/12/where-does-p-256-live-in-a-passport/
-[3] Seagate has sold out all of next years HDD supply, raising prices to test demand
-    Seagate has sold out its entire HDD supply for next year and is raising prices to test demand. Tight hard-drive supply and higher prices could raise storage costs for data-heavy systems. The move signals constrained capacity in the storage market.
-    https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage
 
 FINANCE
+[4] Missed EMIs after a job loss? Why RBI’s proposed ₹50 lakh wilful defaulter rule could change everything for borrowers
+    RBI has proposed a ₹50 lakh threshold for wilful defaulter status, under which missed EMIs caused by job loss, medical emergency or business setback would not qualify. The rule change would significantly affect borrowers and lenders. Directly relevant to RBI regulation and credit policy.
+    https://www.livemint.com/money/personal-finance/missed-emis-after-a-job-loss-why-rbi-s-proposed-50-lakh-wilful-defaulter-rule-could-change-everything-for-borrowers-11797169461503.html
+[4] RBI's rupee measures dominate Malhotra's 2-year governorship
+    The rupee has depreciated about 9.21% since Sanjay Malhotra took charge as RBI Governor on December 11, 2024, when it traded at ₹84.84 per dollar. Rupee measures dominate his two-year tenure. This matters for forex exposure and RBI policy direction.
+    https://www.thehindubusinessline.com/markets/forex/rbis-rupee-measures-dominate-malhotras-2-year-governorship/article71810479.ece
+[4] MSEDCL's IPO could pave way for more state power utility listings: Experts
+    Maharashtra State Electricity Distribution Co (MSEDCL) has proposed a Rs 10,000-crore IPO. A Ministry of Power report says at least 19 state power utilities across 12 states are exploring listings, with 10 at an advanced stage. Experts expect this to set a benchmark for similar PSU power listings.
+    https://www.business-standard.com/markets/ipo/msedcl-s-ipo-could-pave-way-for-more-state-power-utility-listings-experts-126121300233_1.html
 [4] India's $814 billion stock market comeback faces fresh tests in 2027
     The Nifty 50 has recovered to within 1.5% of erasing its 2026 losses, but rich valuations, earnings growth and upcoming state elections could test the rally. Global banks still forecast double-digit returns. For an Indian salaried investor, the outlook depends on whether earnings catch up with prices.
     https://www.business-standard.com/markets/news/india-s-814-billion-stock-market-comeback-faces-fresh-tests-in-2027-126121300194_1.html
-[4] Hawkish US Fed clouds global outlook; SBI sees rupee at 90-92, RBI pause in FY27
-    SBI Research says the hawkish US Fed could cloud global growth, while the rupee may reach 90-92 and the RBI may pause in FY27. The Fed's restrictive policy despite weakening labour signs adds to global uncertainty. This is the same SBI Research story as item 4.
-    https://www.thehindubusinessline.com/economy/hawkish-us-fed-clouds-global-outlook-sbi-sees-rupee-at-90-92-rbi-pause-in-fy27/article71807377.ece
 [4] RBI likely to hold rates, rupee may strengthen to 90-92: SBI Research
     SBI Research expects the RBI to hold the repo rate steady, with the rupee strengthening to 90-92 and bond yields easing through the end of the current fiscal year. It warns that the Federal Reserve's restrictive stance despite weak US jobs data could unsettle global markets. This matters for loan rates and rupee-linked decisions.
     https://www.business-standard.com/finance/news/rbi-likely-to-hold-rates-rupee-may-strengthen-to-90-92-sbi-research-126121200456_1.html
-[3] 8th Pay Commission: Why central government employees could get 18 months of salary arrears, triple the 7th CPC period
-    The 8th Pay Commission could bring 18 months of salary and pension arrears for central government employees, three times the 7th CPC period. ICRA estimates the retrospective revision could raise the Centre's fiscal burden by up to ₹2.8 trillion in FY2028. Central government staff would see the largest direct impact.
-    https://www.livemint.com/money/personal-finance/8th-pay-commission-why-central-government-employees-could-get-18-months-of-salary-arrears-triple-the-7th-cpc-period-11797087639660.html
-[3] Wall St week ahead: Investors look to tech earnings after bruising week
-    Investors are awaiting results from Oracle and Micron, key US economic data, and testimony on export controls. Concerns over interest rates and the AI investment boom are weighing on tech stocks. Tech earnings may set the tone for AI-linked names.
-    https://www.business-standard.com/markets/news/wall-st-week-ahead-investors-look-to-tech-earnings-after-bruising-week-126121300190_1.html
 
 GENERAL KNOWLEDGE
-[4] Blast at Serbia explosives factory kills 11 and injures more than 1,700
-    A blast at a Serbian explosives factory killed 11 people and injured more than 1,700. The Seismological Survey recorded more than 10 detonations within 15 minutes in the area. It is a major industrial disaster with a large casualty count.
-    https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss
-[4] Senate passes funding bill to avert US government shutdown
-    The US Senate passed a funding bill that keeps the federal government open and averts a shutdown. President Trump confirmed on Saturday that there would be no shutdown.
-    https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss
-[4] 'Almost apocalyptic scenes': BBC reporter at the scene of Serbian blast
-    A massive blast at a Serbian explosives factory killed 11 people and injured nearly 1,800, according to Serbia's prime minister. The BBC reporter at the scene described apocalyptic conditions.
-    https://www.bbc.co.uk/news/videos/cwj3k6vd008jo?at_medium=RSS&at_campaign=rss
+[4] India and Canada strike landmark trade deal after years of tensions
+    India and Canada have finalised a landmark trade deal after years of tensions, with the aim of doubling bilateral trade by 2030. This is a significant bilateral economic development. It overlaps with the Canada-India tariff story.
+    https://www.aljazeera.com/video/newsfeed/2026/12/13/india-and-canada-strike-landmark-trade-deal-after-years-of-tensions?traffic_source=rss
+[4] Canada and India will cut or eliminate most bilateral tariffs, Carney says
+    Canada and India have concluded trade negotiations and will cut or eliminate most bilateral tariffs, according to Prime Minister Carney. Both leaders say the trade deal is successfully finalised. Significant for India's trade relations.
+    https://www.bbc.co.uk/news/articles/cqp9deerlrgdo?at_medium=RSS&at_campaign=rss
 [4] AI Security Risks Have Created a ‘Closing Window of Peril’
     Former CISA chief Jen Easterly discusses AI security risks in a WIRED interview, describing a 'closing window of peril' amid hacks and outages. The conversation addresses current threat concerns for AI systems. Relevant to anyone building AI-enabled products and considering security.
     https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/
-[4] Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires
-    Putin and Zelensky separately spoke with Trump about a planned prisoner swap and proposed Christmas and New Year ceasefires. Both sides signalled support, though the source gives no final agreement.
-    https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss
+[3] France’s Greens vote to back Melenchon for president
+    Green leader Marine Tondelier has withdrawn from France's presidential race and backed Jean-Luc Mélenchon to help defeat the far right. The move consolidates the left ahead of the vote and could reshape the race's competitive field.
+    https://www.aljazeera.com/news/2026/12/13/frances-greens-vote-to-back-melenchon-for-president?traffic_source=rss
+[3] Iran’s FM makes historic Libya visit in push for African ties
+    Iranian Foreign Minister Abbas Araghchi is visiting Libya and Niger, seeking new markets and African partnerships while Tehran faces a US naval blockade. The trip signals Iran's effort to reduce its isolation through diplomacy in Africa.
+    https://www.aljazeera.com/video/newsfeed/2026/12/13/irans-fm-makes-historic-libya-visit-in-push-for-african-ties?traffic_source=rss
 
 ENTREPRENEURSHIP
-[5] GPT-6.3 Astra
-    OpenAI released GPT-6.3 Astra as its new flagship model, which can see, hear, and work for hours. This is a major model release with direct implications for anyone building GenAI pipelines or evaluating model options.
-    https://www.producthunt.com/products/openai
 [4] Show HN: Kennelbench – Which language is the most token-efficient for CRUD apps?
     Kennelbench compared Java, Go, Rust, and TypeScript by having agentic harnesses implement 18 chained OpenAPI specs for CRUD apps. It reports TypeScript as the most token-efficient language, challenging claims that Rust is best for LLM coding.
     https://www.kennelbench.pet/
@@ -117,11 +114,17 @@ ENTREPRENEURSHIP
 [4] Show HN: Local agent memory that learns from agent trajectories, in Rust
     Ampup, in a Show HN post, released a local agent memory library in Rust. It judges agent runs through implicit or explicit signals and stores distilled advice notes, then injects the relevant note into context for similar future tasks.
     https://github.com/A79-ai/ampup-memory
+[3] A grounding conversation on what AI is not changing | Jeff Patton
+    Jeff Patton discusses what AI does not change in product work, including dropping the user story template and the two things every strong product team does. The 77-minute episode offers practical product-building perspective.
+    https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what
 
 HEALTH-TECH
-[4] Weekly Rundown: ChatGPT integrates with Quest Diagnostics, Labcorp; Atlantic Health cuts call wait times in half with Hyro's AI
-    A weekly rundown reports that ChatGPT now integrates with Quest Diagnostics and Labcorp, and that Atlantic Health halved call wait times using Hyro's AI. The integrations point to AI entering lab and patient-access workflows. Directly relevant to AI in clinical operations.
-    https://www.fiercehealthcare.com/health-tech/weekly-rundown-zocdoc-integrates-chatgpt-healthcare-bookings-atlantic-health-hyro-share
+[3] In Consumer Telehealth, the Most Important Line Is One Patients Never See
+    MedCity News argues that the hardest problem in consumer telehealth is no longer persuading patients but building infrastructure. It highlights the separation between the business and clinical decision-making as the key, unseen piece. For a builder of clinical AI tools, this points to where governance and architecture design matter most.
+    https://medcitynews.com/2026/12/in-consumer-telehealth-the-most-important-line-is-one-patients-never-see/
+[3] Telangana reports one new Nipah virus case; total tally reaches 7
+    Telangana reported one new Nipah case on the day of the bulletin, bringing the state's cumulative total to 7 positives out of 307 samples tested. Of the day's 98 samples, 97 were negative, and no deaths were reported. Currently 299 people are under home quarantine and 280 in hospital isolation, which matters for hospital preparedness…
+    https://health.economictimes.indiatimes.com/news/industry/telangana-reports-one-new-nipah-virus-case-total-tally-reaches-7/136694848
 [3] Fabric notches 6th acquisition, acquires virtual primary care provider PlushCare
     Fabric has made its sixth acquisition, buying virtual primary care provider PlushCare. The deal advances Fabric's plan to build an AI-enabled care delivery platform that combines virtual care with ongoing primary care. Relevant to consolidation in digital care delivery.
     https://www.fiercehealthcare.com/health-tech/fabric-notches-6th-acquisition-acquires-virtual-primary-care-provider-plushcare
@@ -131,6 +134,3 @@ HEALTH-TECH
 [3] New HIPAA Rule Makes Data Easily Shareable, But Will it Keep it Safe?
     A new HHS rule adjusts HIPAA to let patients access and share health information more easily, including with third-party apps. Commentators question security given hundreds of major healthcare data breaches this year. Relevant to health data interoperability and privacy design.
     https://medcitynews.com/2026/12/new-hipaa-rule-makes-data-easily-shareable-but-will-it-keep-it-safe/
-[3] Stellarus Launches Marketplace to Connect Health Plans to Care Solutions
-    Stellarus has launched a marketplace connecting health plans to care solutions, with four initial partners: Delfina Care, LainaHealth, Signos, and Camber. It is aimed at payer-side care procurement. Modestly relevant to health-tech vendor distribution.
-    https://medcitynews.com/2026/12/stellarus-launches-marketplace-to-connect-health-plans-to-care-solutions/
