@@ -1,139 +1,139 @@
-Knowledge Updater · Mon 14 Dec 2026
+Knowledge Updater · Tue 15 Dec 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Agent spend and write-cap guard for Spring Boot and Python agent services (score 4.8; effort 2, cost 1, fit 5)
-   A library and small hosted dashboard that enforces per-run token budgets, disk and log write caps, and a kill switch on agent workflows, with alerts before a runaway job spends money or fills storage. Priced per service for Indian SaaS startups running multi-agent pipelines.
-   Why now: AWS open-sourced its Agent Tokenomics Framework for controlling multi-agent token costs, and a Hacker News report of a coding agent writing 287 GB in about 3.5 hours shows the failure mode is already happening in production.
-   First step: Wrap one of your existing LLM calls in a Spring Boot aspect that counts tokens and bytes written per request, and log the totals to a table so you can see real per-run numbers this week.
+1. Payout-rail failure simulator for Indian fintechs (score 4.5; effort 3, cost 1, fit 5)
+   A sandbox and CI library for Spring Boot payout services that simulates bank and UPI-style failures: timeouts, duplicate callbacks, reversals, and partial credits. Startups running employee reimbursements or gig payouts can test retries and reconciliation before go-live without moving real money.
+   Why now: Lyft built a fake payment provider to load-test payment services under processor failures, but no comparable solo-buildable tool exists for Indian payout rails, where reconciliation bugs are common.
+   First step: Write a Spring Boot test double that returns timeout and duplicate-callback responses for one payout endpoint, and share it with two fintech engineers for feedback.
 
-2. Follow-up tracker for Indian clinics: doctor-flagged pending actions with WhatsApp reminders (score 4.2; effort 2, cost 1, fit 4)
-   A lightweight tool where the doctor or staff tags a pending follow-up (repeat test, review visit, referral) during or after a consult, and the front desk gets a dashboard of overdue items with automated WhatsApp or SMS reminders to patients. The doctor sets every clinical action; the software only tracks that it happened. Sold per clinic per month to small multi-doctor clinics.
-   Why now: Beacon Health's push to use AI agents to stop patient care slipping through gaps, covered by Y Combinator's blog, shows the problem is being funded and is not yet solved for small Indian clinics.
-   First step: Interview three clinic front-desk staff or doctors you know from your hospital internship about how they currently track pending follow-ups, and write down the exact steps they use.
+2. Per-tenant token budget and kill switch for small AI SaaS teams (score 4.2; effort 2, cost 1, fit 4)
+   A thin Java or Python middleware that enforces per-customer and per-agent token budgets, rate limits and a kill switch across Vertex or Bedrock calls, with a dashboard showing spend per feature. It targets Indian startups whose LLM bills grow faster than revenue.
+   Why now: AWS open-sourced an agent tokenomics framework for controlling multi-agent costs on Bedrock, but it is a reference implementation rather than a hosted product for small teams on other clouds.
+   First step: Implement a budget check as a Spring filter that counts tokens per API key in Redis, and test it against one Vertex AI endpoint.
 
-3. Post-quantum readiness scanner for Indian SaaS and fintech domains (score 4.0; effort 3, cost 1, fit 4)
-   A CLI and hosted report that scans a company's public domains, certificates and TLS endpoints, lists which use keys or algorithms that will be rejected or need migration, and ranks the fixes by deadline. Sold as a one-time audit plus a monthly re-scan to small payment and SaaS companies.
-   Why now: Cloudflare says browsers will reject P-256 CA keys from March 2027, and Stripe is enabling post-quantum key exchange by December 31, 2026, so teams now have concrete dates to plan against.
-   First step: Run a TLS scan on the domains of three Indian SaaS products you use and record which certificate key types and TLS settings they serve, so you can check the output against the March 2027 date.
+3. WhatsApp follow-up tracker for Indian OPD clinics (score 4.0; effort 3, cost 1, fit 4)
+   A per-clinic SaaS that tracks chronic-care and post-visit follow-ups (review dates, missed refills, overdue tests) and sends WhatsApp reminders in English, Hindi and regional languages. Doctors see a daily list of lapsed patients and decide what to do; the tool never gives clinical advice.
+   Why now: Beacon Health's engineers are building agents to stop patient care slipping through gaps, which validates the problem but is aimed at US-style care settings, leaving Indian OPD clinics underserved.
+   First step: Interview five clinic front-desk staff this week about how they currently track overdue follow-ups, and note which tool or register they use.
 
-4. Consent, export and deletion API for clinic software vendors handling patient data (score 3.8; effort 3, cost 2, fit 4)
-   A drop-in API that clinic and lab software vendors call to record patient consent, serve data-export requests, and run verified deletion across their stores, with an audit log of each action. Sold to small healthtech vendors in India who need this before enforcement tightens.
-   Why now: The 23andMe post-mortem shows that losing consumer trust over sensitive health data can end a company, and vendors selling to Indian clinics face the same exposure under the Digital Personal Data Protection Act.
-   First step: Write a one-page checklist of the consent, export and deletion requests a clinic would make of its software vendor, and send it to two small clinic software vendors to ask whether they can answer each item.
+4. Dictation-to-draft-note add-on for Indian clinics (score 3.8; effort 3, cost 2, fit 4)
+   A lightweight API and web widget that turns a doctor's dictation (English with Hinglish code-switching) into a structured OPD note in the clinic's own template. The doctor reviews and signs every note; the product only drafts text and never suggests diagnoses or treatment.
+   Why now: Abridge just launched a desktop tool combining dictation with AI notes, which confirms demand for the workflow, but its pricing and US-first focus leave small Indian clinics without an affordable option.
+   First step: Record 10 real OPD dictations from a willing doctor (with consent) and test how Google speech-to-text handles them with Hinglish terms.
 
-5. PII tokenizer for clinic and hospital document pipelines before any LLM call (score 3.5; effort 3, cost 3, fit 4)
-   A service that detects and replaces patient identifiers in discharge summaries, lab reports and referral letters with reversible tokens, stores the mapping inside the clinic's own infrastructure, and sends only sanitised text to a cloud LLM API. It is sold as a Spring Boot container that hospitals deploy in-house, with a flat annual licence.
-   Why now: AWS's Istanbul Bridge Pattern, documented on its Architecture Blog, places a PII firewall in-country so only sanitised payloads reach a cloud model, which is the same design Indian hospitals will need to keep patient data local.
-   First step: Map the five places PII appears in one real discharge summary you have seen during your internship and write a list of the regex and named-entity rules you would need for each.
+5. PII-tokenising gateway for clinics using cloud LLMs (score 3.8; effort 3, cost 2, fit 4)
+   A proxy that detects and tokenises patient identifiers (names, phone numbers, ABHA IDs, Aadhaar-like numbers) inside the clinic's network, stores the mapping in India, and forwards only sanitised text to Vertex AI or other LLM APIs. It also keeps an audit log of what left the clinic, so clinics can show consent and data-handling controls.
+   Why now: AWS's Istanbul Local Zone PII firewall pattern shows the approach for regulated GenAI, and 23andMe's collapse after its data trust eroded shows that handling health data carelessly can end a business, so Indian clinics need this before adopting LLM tools.
+   First step: Build a regex and NER prototype that masks names, phone numbers and ABHA-format IDs in 50 sample clinical notes, and measure how many identifiers it misses.
 
 TECH
 -- AI & ML
-[4] AWS Open-Sources Tokenomics Framework to Control AI Agent Costs
-    AWS open-sourced the Agent Tokenomics Framework, a reference implementation for controlling token costs in multi-agent applications on Amazon Bedrock AgentCore. It targets a real cost problem in agent systems. Directly useful for anyone running multi-agent GenAI pipelines in production.
-    https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] OXIL: Cold-resuming 1M-token LLM context in 24s on a 64GB M1 Max
-    OXIL claims it cold-resumes a 1M-token LLM context in 24 seconds on a 64GB M1 Max. The title gives no model or method details. It is relevant to long-context inference and RAG-style pipeline latency.
-    https://github.com/zach0028/oxil/blob/main/docs/ARCHITECTURE.md
-[4] Article: Engineering Trust into AI-Led Modernization: Evidence-Based Analysis, Explicit Standards and Bounded Agent Loops
-    An InfoQ article describes an ORM migration in which AI agents were kept reliable by AST parsers, automated test gates, circuit breakers, and file-by-file rollback loops. The authors argue that generating code faster does not make it trustworthy. Directly relevant to building safe agentic code workflows.
-    https://www.infoq.com/articles/engineering-trust-ai-modernization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Neuralwatt says it can double inference capacity without new power plants — here’s how
+    Neuralwatt says its software can let existing data centers handle twice the inference workload without new power capacity. The claim is presented as a way to raise throughput under current power constraints. It is relevant to GenAI serving costs and inference scaling.
+    https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/
+[4] How Meesho lets AI clear low-risk pull requests
+    Meesho built a code review system with GPT-6.1 Sol and the Codex SDK. It lets AI approve low-risk pull requests after checking for proven bugs, and flags higher-risk changes for human review. This is a practical example of GenAI in engineering workflows.
+    https://openai.com/business/customer-stories/meesho-code-review-codex
+[4] Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB
+    Hugging Face is open-sourcing three text-to-speech models, with sizes reduced from 12 MB to 22 MB. Compact TTS models can run on lightweight or edge hardware. This is relevant to your speech and voice pipeline work.
+    https://huggingface.co/blog/phonon-small
 -- System Design
-[4] From Batch to Streaming: Reusing a Migration Methodology at Meta Scale
-    Meta explains how it reused a migration methodology from its data ingestion system to move ads ranking data pipelines from batch to streaming. The post covers what was reusable, what had to be built from scratch, and lessons for future migrations. Directly relevant to streaming architecture and large-scale pipeline migration.
-    https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/
-[4] Lyft Extends Production Load Testing to Payment Services with Fake Provider
-    Lyft built a fake payment provider that simulates processor failures, retries, and payment scenarios so it can extend production load testing to payment services. Simulated riders can validate workflows without real transactions. Strongly relevant to fintech payouts and resilience testing in distributed systems.
-    https://www.infoq.com/news/2026/12/lyft-fake-payment-provider/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Microsoft 365 Outage Exposes Weaknesses in Cloud Resilience and Incident Response
-    A November 12-14, 2026 Microsoft 365 outage exposed weaknesses in the engineering practices behind its cloud infrastructure and incident response. The analysis focuses on resilience gaps rather than the specific technical root cause. Relevant lessons for reliability and incident handling at scale.
-    https://www.infoq.com/news/2026/12/microsoft-outage-resilience/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Wikimedia says its hardware costs have ‘tripled,’ and AI bot traffic isn’t helping
+    The Wikimedia Foundation says its hardware costs have tripled over the past year, now reaching $13 million annually, up from $4 to $5 million. It attributes the increase to a RAM and component shortage, while AI bot traffic adds further load. This is a useful real-world example of infrastructure cost and scaling pressure.
+    https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots
+[4] AWS Previews Aurora PostgreSQL Integration with S3 Tables
+    AWS has previewed a managed integration that continuously replicates Aurora PostgreSQL data into S3 Tables in Apache Iceberg format. It removes the need for teams to build and maintain their own replication pipelines. This is relevant to data-platform and backend work that moves transactional data into analytics stores.
+    https://www.infoq.com/news/2026/12/postgresql-s3-tables-integration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Cloudflare Cuts DNS Build Delay and Memory Use with Targeted Zone Builds
+    Cloudflare extended targeted DNS builds to some zone-setting changes and merged queued work into one scheduler. The company reports an 85% reduction in peak Zone Builder memory use and lower build delay. It is a concrete example of reducing memory and latency in a large-scale configuration pipeline.
+    https://www.infoq.com/news/2026/12/cloudflare-targeted-dns-builds/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
 -- Crypto & Blockchain
-[3] Joe Lubin Says You'll Soon Be 'Talking to Your MetaMask' as AI Becomes Crypto's UI
-    MetaMask CEO Joe Lubin told Decrypt that AI will become the main interface for crypto wallets, starting with MetaMask. He argues it will make crypto usable for the next billion users. A vision statement relevant to AI-as-UI patterns.
-    https://decrypt.co/385064/joe-lubin-says-youll-soon-be-talking-to-your-metamask-as-ai-becomes-cryptos-ui
-[3] UK launches inquiry into stablecoins, digital pound and tokenization
-    UK lawmakers are launching an inquiry into stablecoins, a digital pound and tokenisation, assessing economic benefits and security risks. It comes before new crypto rules due in 2027. Relevant to fintech regulation and payments policy.
-    https://cointelegraph.com/news/uk-inquiry-stablecoins-britcoin-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[3] Cayman Islands court strips BitMart board of power and hands control to provisional liquidators
-    A Cayman Islands court stripped BitMart's board of power and handed control to provisional liquidators. The ruling signals a serious insolvency process at a crypto exchange. Relevant as a counterparty-risk and crypto-regulation development.
-    https://www.coindesk.com/policy/2026/12/14/cayman-islands-court-strips-bitmart-board-of-power-and-hands-control-to-provisional-liquidators
+[4] Euroclear, French central bank launch tokenized debt in $322B market
+    Euroclear and the Banque de France have launched infrastructure for tokenized commercial paper, with eight issuers expected in the first wave. The launch brings tokenized debt into a market of about $322 billion, relevant to fintech settlement and capital-markets infrastructure.
+    https://cointelegraph.com/news/euroclear-french-central-bank-tokenized-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] Gemini says it may sell bitcoin to meet redemptions on proposed $50 million retail yield product
+    Gemini says it may sell bitcoin to meet redemptions on a proposed $50 million retail yield product. The disclosure highlights the liquidity risk of crypto-backed retail yield products. It is relevant mainly as a crypto-market and product-risk signal.
+    https://www.coindesk.com/business/2026/12/15/gemini-says-it-may-sell-bitcoin-to-meet-redemptions-on-proposed-usd50-million-retail-yield-product
+[3] Saylor's Strategy acknowledges mistakes: 'We did over-issue STRC'
+    Strategy, the Saylor-led firm, has acknowledged that it over-issued its STRC security. The admission points to mistakes in the issuance of that instrument. It is relevant as a crypto-treasury governance signal.
+    https://www.coindesk.com/markets/2026/12/15/saylor-s-strategy-acknowledges-mistakes-we-did-over-issue-strc
 -- Everything else
-[4] AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies
-    Researchers uncovered an AI-assisted hacking campaign targeting dozens of US government agencies, including NASA, days after Microsoft released a patch for the exploited flaw. It shows attackers using AI against unpatched systems. Relevant to patch latency and security practice.
-    https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government
-[4] Java News Roundup: Yupiik BundleBee, ADK for Kotlin, Spring Tools, Azul Payara, JBang, Hibernate
-    InfoQ's Java roundup for December 7, 2026 covers Spring AI agent utilities, GA releases of Yupiik BundleBee 2.0 and ADK for Kotlin 2.0, and the third release candidate of Hibernate 8.0. It also notes Jakarta EE 12 progress. Directly relevant to your Java and Spring Boot work.
-    https://www.infoq.com/news/2026/12/java-news-roundup-dec07-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[3] Kara raises $8.2M to cool AI chips with lab-grown diamonds
-    Y Combinator startup Kara raised $8.2M to cool data center AI chips using lab-grown diamond heat spreaders. The company is attempting to make diamond, roughly five times better than copper at conducting heat, affordable and manufacturable enough for data center use. Relevant to AI infrastructure cost and thermal constraints.
-    https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/
+[4] Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps
+    Ledger traced a Bitcoin Taproot key flaw to a bias in its OS random number generation, affecting eight apps. The bug could let attackers recover private keys from public signatures, a clear example of why randomness sources need rigorous testing.
+    https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps
+[4] Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System
+    Ledger published a technical report tracing the Taproot key exposure to a random-number function in Ledger OS. The company is working with investigators to track and freeze affected funds, which makes it a useful case study in RNG engineering.
+    https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw
+[4] Ledger traces private key vulnerability to operating system bug
+    Ledger says a programming error in its operating system produced predictable values in digital signatures, which could let attackers recover private keys. It is a concrete lesson in why randomness generation needs strict review in any security-sensitive system.
+    https://cointelegraph.com/news/ledger-traces-private-key-vulnerability-operating-system-bug?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
 
 FINANCE
-[4] Faridabad senior citizen served IT notice over ₹300 cr banking activity after PAN misuse; pension account frozen
-    A Faridabad senior citizen received an Income Tax Department notice over about ₹300 crore in banking transactions, reportedly after unidentified people misused his PAN to register a firm in his name. His pension account has been frozen. The case highlights PAN identity-misuse risks for KYC and bank onboarding systems.
-    https://www.livemint.com/money/faridabad-senior-citizen-served-it-notice-over-rs-300-cr-banking-activity-after-pan-misuse-pension-account-frozen-11797266284318.html
-[4] SEBI reportedly plans regulated pre-IPO trading: Will investors finally get an alternative to the grey market?
-    SEBI is reportedly developing a framework for regulated trading in pre-IPO shares. The aim is to give investors a transparent alternative to the grey market without undermining exchange listings. It is a notable regulatory development for retail access to unlisted shares.
-    https://www.livemint.com/market/stock-market-news/sebi-reportedly-plans-regulated-pre-ipo-trading-will-investors-finally-get-an-alternative-to-the-grey-market-11797259205491.html
-[4] Sebi weighs rules for pre-IPO trading platform to ensure they don't become substitute for listing
-    SEBI is exploring a pre-IPO trading platform meant to complement public listings, not replace them. It is assessing models, including multiple platforms, and expects public consultation after finalising the framework. The platform would cover the gap between allotment and listing.
-    https://economictimes.indiatimes.com/markets/ipos/fpos/sebi-weighs-rules-for-pre-ipo-trading-platform-to-ensure-they-dont-become-substitute-for-listing/articleshow/136729115.cms
-[4] India bonds gain as inflation print undershoots forecasts
-    Indian bonds rallied after November inflation came in below forecasts, easing pressure for aggressive rate hikes. Traders expect the RBI to tighten by 25 basis points rather than 50 over upcoming meetings. The 2036 benchmark yield fell about 2.5 basis points.
-    https://economictimes.indiatimes.com/markets/bonds/india-bonds-gain-as-inflation-print-undershoots-forecasts/articleshow/136728933.cms
-[3] Auction of Government of India Dated Securities
-    The Government of India will re-issue two dated securities, the 6.53% GS 2031 and 7.71% GS 2066, for a notified ₹33,000 crore. The auction is on December 18, 2026, with settlement on December 21. GoI may retain up to ₹2,000 crore extra against each security.
-    https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64194
+[4] RBI Issues Amendment Directions on ‘Branch Authorisation’
+    The RBI issued final Branch Authorisation Amendment Directions for commercial and small finance banks, following a draft from April 6, 2026, and incorporating stakeholder feedback. The directions take effect April 1, 2027 and also touch the Business Correspondent framework and payments. This matters directly for fintech and payouts.
+    https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64201
+[4] Advance tax interest: Why 1 in 3 taxpayers paid extra, who is liable and what are the due dates?
+    About one in three taxpayers paid advance tax interest, as TDS on salaries may not cover income from capital gains, rent, interest or freelancing. The article lists liability rules and due dates. Directly useful for personal tax planning.
+    https://www.livemint.com/money/advance-tax-interest-why-1-in-3-taxpayers-paid-extra-who-is-liable-and-what-are-the-due-dates-11797351658235.html
+[4] Sebi proposes uniform dormancy rules for demat and trading accounts
+    SEBI proposed aligning demat dormancy rules with trading accounts, freezing debits after five years of inactivity and closing zero-balance accounts after seven years. The aim is to curb fraud and unauthorised KYC changes. Affects any demat holder.
+    https://www.business-standard.com/markets/news/sebi-proposes-uniform-dormancy-rules-for-demat-and-trading-accounts-126121501554_1.html
+[4] SEBI proposes freeze on dormant demat accounts after 5 years, closure after 7 years: What investors should know
+    SEBI proposed freezing dormant demat accounts after five years and closing them after seven. The goal is to reduce fraud, identity theft and unauthorised KYC changes. Practical for any demat account holder to know.
+    https://www.livemint.com/money/sebi-proposes-freeze-on-dormant-demat-accounts-after-5-years-closure-after-7-years-what-investors-should-know-11797346575218.html
+[4] Buying car or bike insurance? IRDAI’s 4 new rules come into effect today; what vehicle owners should know
+    IRDAI's four new rules for car and bike insurance took effect today, affecting coverage, policy choices and premium payments. Vehicle owners should review their policies. Directly relevant for personal insurance and insurtech.
+    https://www.livemint.com/money/buying-car-or-bike-insurance-irdai-s-4-new-rules-come-into-effect-today-what-vehicle-owners-should-know-11797345415730.html
 
 GENERAL KNOWLEDGE
-[4] Google Takes on Meta’s Muse With Gemini Agent
-    Google's Gemini Agent is now free. It runs in a continuous thread and proactively prompts users before they ask, which Wired frames as the end of the traditional chatbot era. Product direction in GenAI assistants is relevant to this reader.
-    https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/
-[4] India says sailors missing after attack on UAE boat near Oman
-    India's foreign ministry says it believes a UAE-flagged vessel was attacked off Oman's coast, and Indian sailors are missing. It is a maritime security incident with direct Indian consequences.
-    https://www.aljazeera.com/video/newsfeed/2026/12/14/india-says-sailors-missing-after-attack-on-uae-boat-near-oman?traffic_source=rss
-[4] Israel's new cabinet approves inquiry into 7 October 2023 attack
-    Israel's new cabinet has approved an inquiry into the 7 October 2023 Hamas-led attack, the first official investigation of the authorities' failures that enabled it. It marks a notable shift in accountability.
-    https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss
-[4] Israel’s new prime minister announces October 7 investigation
-    Israeli PM Gadi Eisenkot has announced the formation of an official commission of inquiry into the October 7 attack. It is the same development as the cabinet approval reported elsewhere.
-    https://www.aljazeera.com/video/newsfeed/2026/12/14/israels-new-prime-minister-announces-october-7-investigation?traffic_source=rss
-[4] OpenAI reveals mathematical proof that was thought to be decades away
-    OpenAI published detailed solutions to 12 mathematical problems, including a proof of Schanuel's conjecture, days after Anthropic claimed solutions to eight number theory puzzles. The result is a notable milestone for AI-driven mathematical reasoning.
-    https://www.newscientist.com/article/2604305-openai-reveals-mathematical-proof-that-was-thought-to-be-decades-away/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
+[3] Toxic gas stalls rescue of 50 miners trapped in India coal mine
+    Toxic gas is hampering rescue efforts for at least 50 miners trapped underground in a coal mine in eastern India. This is the same incident as the West Bengal mine explosion story. The rescue remains stalled.
+    https://www.aljazeera.com/video/newsfeed/2026/12/15/toxic-gas-stalls-rescue-of-50-miners-trapped-in-india-coal-mine?traffic_source=rss
+[3] Trump says Turkiye’s purchase of F-35s ‘all set to go’
+    Trump said Turkey's purchase of F-35 fighter jets is 'all set to go' and that the jets will be delivered quickly. The deal has defence and diplomatic implications for the US and Turkey.
+    https://www.aljazeera.com/news/2026/12/15/trump-says-turkiyes-purchase-of-f-35s-all-set-to-go?traffic_source=rss
+[3] AfD premier plans office to organise 'remigration' from eastern German state
+    Ulrich Siegmund, the new AfD premier of Saxony-Anhalt, plans to set up an office to organise 'remigration' and outlined other policies in his first speech. The plan is highly contentious. It is a notable development in German politics.
+    https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss
+[3] UN rights chief decries death toll of nearly 300 in Haiti anti-gang drive
+    The UN rights chief criticised a death toll of nearly 300 in an anti-gang operation in Haiti, which included Salvadoran troops. The UN says these forces may not be respecting international human rights law. It highlights ongoing security and human rights concerns.
+    https://www.aljazeera.com/news/2026/12/15/un-rights-chief-decries-death-toll-of-nearly-300-in-haiti-anti-gang-drive?traffic_source=rss
+[3] Belgium confirms raids on houses linked to DR Congo president
+    Belgian authorities confirmed raids on houses linked to nine relatives of DR Congo President Félix Tshisekedi, who are accused of money-laundering. Their lawyers have denied the allegations. It is a cross-border financial crime and political story.
+    https://www.bbc.co.uk/news/articles/cqg7lx2dyvjko?at_medium=RSS&at_campaign=rss
 
 ENTREPRENEURSHIP
-[4] ElevenLabs sets up its first India office to support 1,000 Karnataka startups
-    ElevenLabs opened its first India office in Bengaluru and signed an MoU with the Karnataka government to give up to 1,000 startups access to its Voice AI platform. This is directly relevant to your speech-to-text work and to the Karnataka startup ecosystem.
-    https://yourstory.com/2026/12/elevenlabs-sets-up-its-first-india-office-to-support-1000-karnataka-startups
-[4] [Update] Kotak Mahindra Bank Restores Services After Suspicious Cloud Activity
-    Kotak Mahindra Bank says it has restored all affected banking services, including UPI, after suspicious cloud activity disrupted them on December 14, 2026. The incident is a direct example of banking-platform outage and cloud-security risk relevant to your fintech and reliability work.
-    https://inc42.com/buzz/kotak-mahindra-bank-outage-hits-upi-payments-digital-banking/
-[4] ElevenLabs Opens First India Office In Bengaluru
-    London-based voice AI company ElevenLabs opened its first India office in Bengaluru and signed an MoU with the Karnataka government. The move is relevant to speech-to-text and voice AI tooling for Indian developers and startups.
-    https://inc42.com/buzz/elevenlabs-opens-first-india-office-in-bengaluru/
-[4] Show HN: An etcd-compatible server in Rust backed by SlateDB
-    A Show HN project implements an etcd-compatible key-value server in Rust, using SlateDB as the storage backend. It offers etcd's API for coordination and metadata use cases. It is relevant to your distributed-systems and storage design work.
-    https://github.com/slatedb/slatedb-etcd
-[3] 🎙️ How I AI: GPT-6.3 Astra review + How Metaview hit 90% AI adoption company-wide
-    Lenny's Podcast episode from How I AI reviews GPT-6.3 Astra and covers how Metaview reached 90% company-wide AI adoption. The episode offers practical lessons on internal rollout for teams building AI tools.
-    https://www.lennysnewsletter.com/p/how-i-ai-gpt-63-astra-review-how
+[4] ED Searches PayNearby Office In ₹49 Lakh Digital Arrest Fraud Case
+    The Enforcement Directorate searched the Mumbai premises of Nearby Technologies, which operates the fintech platform PayNearby, in a ₹49 lakh digital arrest fraud case. It highlights regulatory scrutiny of fintech intermediaries that handle payouts and account onboarding.
+    https://inc42.com/buzz/ed-searches-paynearby-office-in-%e2%82%b949-lakh-digital-arrest-fraud-case/
+[4] Google is cooking: Inside DeepMind’s non-stop push to win the frontier
+    A podcast episode on how Google DeepMind has pushed to win the frontier AI race, including the release of a top-rated model called Neon. It offers insight into frontier model development and strategy. Relevant to GenAI practitioners and worth a listen.
+    https://www.lennysnewsletter.com/p/google-is-cooking
+[3] Flipkart Weighs Shopsy Shutdown Amid Profitability Push
+    Walmart-owned Flipkart is considering shutting down its value-commerce platform Shopsy as part of a broader review of its businesses and spending. The move signals a profitability-first approach that matters for Indian e-commerce.
+    https://inc42.com/buzz/flipkart-weighs-shopsy-shutdown-amid-profitability-push/
+[3] ixigo To Exit FreshBus With ₹14 Cr Stake Sale
+    ixigo is set to exit intercity electric bus operator FreshBus completely through a stake sale reportedly worth ₹14 Cr. It is a useful example of how investors exit portfolio companies in the mobility space.
+    https://inc42.com/buzz/ixigo-to-exit-freshbus-with-%e2%82%b914-cr-stake-sale/
+[3] PhonePe’s New Tune: How Lending Stole The Spotlight From UPI
+    PhonePe's lending business has drawn more attention than UPI, after concerns about its reliance on core payments late in 2025. The shift shows how payment platforms are diversifying revenue into credit.
+    https://inc42.com/features/phonepes-new-tune-how-lending-stole-the-spotlight-from-upi/
 
 HEALTH-TECH
-[4] AI can speed up stroke diagnosis and treatment: Experts
-    A two-day Stroke & AI 2026 conference in Delhi brought together neurologists, data scientists and other specialists from several countries to discuss AI in stroke diagnosis, treatment and rehabilitation. Experts highlighted faster diagnosis as a key benefit. Relevant to clinical AI adoption, though the item reports on discussion rather than a product or deployment.
-    https://www.expresshealthcare.in/news/ai-can-speed-up-stroke-diagnosis-and-treatment-experts/456221/
-[4] AI could make the biggest impact at safety-net hospitals. Can they implement it safely?
-    STAT examines whether safety-net hospitals, which have fewer resources, can implement AI safely even though it could have the biggest impact there. The question of safe implementation under resource constraints is directly relevant to hospital AI tools.
-    https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/?utm_campaign=rss
-[4] Govt plans to phase-out mercury-based Thermometers, BP Monitors by next year
-    The Drugs Consultative Committee discussed a proposal to phase out mercury-based thermometers and BP monitors by next year. The move aligns India with its Minamata Convention commitments. Relevant to hospital equipment procurement and compliance planning for clinics.
-    https://health.economictimes.indiatimes.com/news/medical-devices/govt-plans-to-phase-out-mercury-based-thermometers-bp-monitors-by-next-year/136716806
-[3] Why India’s healthcare system must rethink recovery and long-term care
-    An Express Healthcare opinion piece argues India's healthcare system must put more emphasis on post-treatment recovery and long-term care, not just hospital-based survival. The article suggests this shift is increasingly needed as more people live longer with chronic conditions. Relevant to care-continuity workflows, though the snippet gives few concrete specifics.
-    https://www.expresshealthcare.in/news/why-indias-healthcare-system-must-rethink-recovery-and-long-term-care/456227/
-[3] Paras Health plans 500-bed super speciality hospital in Varanasi
-    Paras Healthcare plans a 500-bed super-speciality hospital in Varanasi after receiving a Letter of Acceptance from the Rail Land Development Authority. The lease covers about 21,237 sq m for 60 years. Signals continued private hospital expansion in tier-2 cities, which matters for hospital-tech demand.
-    https://www.expresshealthcare.in/news/paras-health-plans-500-bed-super-speciality-hospital-in-varanasi/456224/
+[5] Abridge brings traditional dictation, clinical AI together in new desktop tool
+    Clinical AI company Abridge launched a desktop tool that combines traditional medical dictation, AI-generated clinical notes and an AI clinical assistant in one platform. This is directly relevant to clinical documentation, speech-to-text and AI tools for clinicians.
+    https://www.fiercehealthcare.com/ai-and-machine-learning/abridge-brings-traditional-dictation-clinical-ai-together-new-desktop-tool
+[4] How AMA and the Federation of State Medical Boards Differ When it Comes to Regulating AI
+    The AMA and the Federation of State Medical Boards have each issued recommendations and draft guidance on AI regulation. A comparison of the two documents shows how clinical AI oversight is taking shape in the US.
+    https://medcitynews.com/2026/12/how-ama-and-the-federation-of-state-medical-boards-differ-when-it-comes-to-regulating-ai/
+[4] Maha to bring med devices trade margins law in next session; seeks Centre’s nod for price control
+    Maharashtra wrote to the Centre seeking powers to regulate trade margins on medical devices outside the existing price-control schedule, and promised a law in the next session. This could reshape pricing and distribution economics for device makers and hospitals.
+    https://health.economictimes.indiatimes.com/news/policy/maha-to-bring-med-devices-trade-margins-law-in-next-session-seeks-centres-nod-for-price-control/136744379
+[4] Current Health raises $17M to scale AI platform for advanced cancer therapies
+    Current Health raised $17 million to expand its advanced therapy monitoring business and scale its AI platform for cancer therapies. Co-founder Christopher McGhee reacquired the company from Best Buy about 18 months ago. For a healthtech reader, this is a relevant funding signal in AI-driven clinical monitoring.
+    https://www.fiercehealthcare.com/health-tech/current-health-raises-17m-scale-ai-platform-advanced-cancer-therapies
+[3] What the No Surprises Act’s Arbitration Surge Reveals About Out-of-Network Payments
+    An analysis argues that the rising number of No Surprises Act arbitration cases points to weak out-of-network payment practices. It recommends better payment norms, enforcement and eligibility rules to reduce disputes.
+    https://medcitynews.com/2026/12/what-the-no-surprises-acts-arbitration-surge-reveals-about-out-of-network-payments/
