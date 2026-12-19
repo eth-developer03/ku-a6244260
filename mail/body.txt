@@ -3,42 +3,42 @@ Knowledge Updater · Sat 19 Dec 2026
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Extraction-yield dashboard and API for Indian lab report OCR (score 4.5; effort 3, cost 1, fit 5)
-   A hosted API that takes scanned lab reports, extracts structured values, and reports field-level yield and confidence per lab template. Diagnostic labs and clinic EMR vendors pay per page, and a dashboard shows where extraction fails so they can fix templates before results reach a doctor.
-   Why now: OCR Arena's Show HN makes OCR comparison cheap, and a frontier model failing more than half of clinical tasks means extraction needs measured yield before anyone trusts it.
-   First step: Take 30 anonymised reports from a lab partner, run them through two OCR engines, and score field-level accuracy in a spreadsheet to see the real gap.
+1. Lab report digitisation with a clinic-side review queue and yield dashboard (score 4.2; effort 3, cost 2, fit 5)
+   An API and small web app that takes scanned lab reports, extracts parameters with OCR plus an LLM, and sends low-confidence fields to a staff review queue. A dashboard reports extraction yield per lab and per template so the clinic knows how much manual review remains. A doctor or technician confirms every value before it enters the record.
+   Why now: New public OCR benchmarks and frontier-model medical tests both show that accuracy has to be measured per document type, and that model output cannot be trusted without a human check.
+   First step: Collect 30 anonymised or synthetic Indian lab report PDFs from different labs and run them through an open OCR benchmark to record field-level accuracy.
 
-2. WhatsApp recall tracker for pending follow-up tests in clinics (score 4.0; effort 2, cost 2, fit 4)
-   A tool that reads the follow-up items a doctor has already written, such as repeat labs or review visits, and sends scheduled WhatsApp reminders to patients. Staff see a list of open loops and mark them closed. Clinics pay a monthly per-doctor subscription. The doctor sets the follow-up plan; the software only tracks reminders.
-   Why now: Beacon Health's engineers are building agents specifically to stop patient care slipping through gaps, which confirms the problem is funded and that clinics feel it.
-   First step: Ask two clinic receptionists how they currently track missed repeat-test reminders and log the exact steps they follow.
+2. WhatsApp follow-up and recall reminders for diagnostic labs and clinics (score 4.2; effort 2, cost 1, fit 4)
+   A B2B tool where the clinic enters its own approved reminder templates and schedules, and the system sends WhatsApp messages for recalls, repeat tests and missed appointments, with a dashboard that shows which patients were reached. The doctor decides what the reminder says and when; the product only moves the message.
+   Why now: Beacon Health's push to stop patient care slipping through gaps shows the problem is now a funded priority, and small Indian clinics still track recalls on paper or in spreadsheets.
+   First step: Ask two diagnostic labs or clinics you know what their current recall process is and how many follow-ups they missed last month.
 
-3. PII-tokenising gateway for clinics using cloud LLMs (score 3.8; effort 3, cost 2, fit 4)
-   A small Spring Boot or Python gateway that sits between a clinic's software and any cloud LLM API. It detects patient identifiers in prompts, swaps them for reversible tokens stored in-country, and sends only sanitised text out. Clinics and small hospital IT teams pay a monthly fee per site.
-   Why now: AWS's Istanbul Local Zone pattern shows the PII-firewall design works for regulated AI, and India's DPDP rules raise the bar for sending patient data to foreign model APIs.
-   First step: Interview three clinic or diagnostic-lab operators in your network about which patient fields their staff currently paste into AI tools, and write down the top five.
+3. Task-scoped grants and kill switch for Spring Boot AI agent tools (score 4.0; effort 3, cost 1, fit 4)
+   A small Java library and dashboard that wraps an agent's tool calls with per-task scopes, short-lived grants, enforced revocation and an audit log of every action. Teams building internal agents in Spring Boot can add it without rewriting their tool layer.
+   Why now: OpenAI's QCon talk argues that authorization, not authentication, is the hard problem for agents, and Netflix found security had to be added framework by framework, so teams need a reusable layer.
+   First step: Build a sample Spring Boot agent with two tools, add a grant check and a revoke endpoint, and write a one-page note on what an auditor would want to see.
 
-4. Task-scoped, revocable authorization sidecar for agent tool calls (score 3.8; effort 4, cost 1, fit 4)
-   A library and sidecar for Java and Python services that issues short-lived grants per agent task, enforces them on every tool call, and lets an operator revoke a running agent immediately. Each decision is written to an audit log. Sold to startups shipping agents with access to internal systems.
-   Why now: A QCon AI talk argues authorization, not authentication, is the hard part for production agents, and Netflix had to apply security framework by framework, which a single shared layer would avoid.
-   First step: Write a one-page spec of three example grants for a Spring Boot agent tool and test whether a revoke call stops an in-flight tool invocation.
+4. Offline read-only fallback for small Indian clinics (score 3.8; effort 3, cost 2, fit 4)
+   A small on-prem or local-cache sync agent that keeps the last-synced patient list, today's appointments and the medicine/billing lookup available when a hosted clinic SaaS goes down. It sells to single-doctor and small multi-doctor clinics that cannot afford downtime but cannot run their own EHR.
+   Why now: AdvancedMD's two-day outage took records, e-prescribing and scheduling offline for about 65,000 providers, showing how exposed small practices are to a single hosted vendor.
+   First step: Interview five clinic front-desk staff in your network about what they did during their last software outage and list the three functions they could not work without.
 
-5. Offline read-only fallback kit for clinics when cloud practice software is down (score 3.2; effort 3, cost 2, fit 3)
-   A small on-site appliance or scheduled export that keeps a read-only copy of today's appointments, active prescriptions and billing lists, plus printable fallback forms. When the cloud system goes dark, front desks keep working and reconcile later. Sold as a monthly add-on to clinics that already use a cloud EHR.
-   Why now: AdvancedMD took its platform offline for two days across about 65,000 providers, showing that cloud clinic software outages stop scheduling and prescribing at once.
-   First step: List the five functions a front desk needs during an outage, then check which ones your nearest clinic software vendor's export tool can already produce.
+5. Admission-control gateway for multi-turn LLM agent sessions (score 3.2; effort 4, cost 3, fit 4)
+   A proxy in front of vLLM or SGLang that limits how many agent sessions are admitted during a surge, queues the rest and reports cache-hit and latency stats per tenant. It targets small AI SaaS teams that run their own inference and see latency spike when many agent sessions start at once.
+   Why now: A paper measured a one-minute surge of 200 agent sessions multiplying median latency 20-35 times on popular serving engines and recommended admission control as the fix, and another paper argues KV state across tool calls needs its own storage tier.
+   First step: Reproduce the surge result on a single GPU instance using a load script that starts 50 multi-turn sessions, and record the latency curve.
 
 TECH
 -- AI & ML
-[4] Show HN: OCR Arena, the fastest way to benchmark OCR
-    OCR Arena is a Show HN project offering a fast way to benchmark OCR systems. It helps compare OCR tools on accuracy and speed. This is directly relevant to evaluating OCR for clinical reports and documents.
-    https://www.ocrarena.ai
-[4] Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen
-    Google has released Gemini Helium, replacing the month-old Gemini 4 Hydrogen, and claims it outperforms Hydrogen while using fewer tokens. If you build on Gemini through Vertex AI, this affects model selection and cost.
-    https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/
-[4] QCon AI NY 2026 - When Software Becomes a User: Identity and Authorization for Agents in Production
-    A QCon AI New York 2026 talk by OpenAI's Cyber Products lead argues that authorization, not authentication, is the hard problem for agents in production. It covers narrowing task-scoped grants, enforced revocation, and evidence-based permissions. This is directly relevant to building secure agent systems.
-    https://www.infoq.com/news/2026/12/agent-identity-authorization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] OpenAI at QCon AI NY 2026: How AI Reshapes Organizations
+    At QCon AI New York 2026, OpenAI's Jason Zhou said its software factory shifted the bottleneck from coding to requirements, review, source control, and testing. OpenAI took about six years to reach one million pull requests and about six months to reach two million.
+    https://www.infoq.com/news/2026/12/openai-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Former employees say OpenAI and Anthropic prioritized winning over safety
+    Former employees, in lawsuit filings, say OpenAI and Anthropic leadership relaxed safety commitments in favour of winning. The filings also reportedly reveal new details about OpenAI's hack involving Hugging Face.
+    https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety
+[4] Generative Recommendation at Netflix with Semantic IDs
+    Netflix describes using Semantic IDs to link an LLM's understanding of content to catalog entries, including new titles with no viewing history. The post compares two ways of integrating SIDs into the model.
+    https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4
 -- System Design
 [4] PBS station learned “important lessons” after losing access to 50TB of data
     A PBS station lost access to about 50TB of data after its cloud service provider stopped responding. The station says it learned important lessons, which underlines the need for independent backups and provider-risk planning.
@@ -46,19 +46,19 @@ TECH
 [4] New versions of CockroachDB are going to be closed source
     CockroachDB has announced that new versions will be closed source. The change affects teams that depend on the open-source distributed SQL database. It may push them toward alternatives or forks.
     https://www.cockroachlabs.com/blog/source-code-protection/
-[3] Discord: Enabling Project Phoenix
-    Discord has published "Enabling Project Phoenix" on Hacker News. The title suggests an internal infrastructure or platform project, but the post's contents are not visible from the title.
-    http://ashwinnaren.com/blog/2026_12_18_discord_phoenix_short/
+[3] Concurrency in the Linux IP stack using RSS and IP fragmentation
+    A technical article examines concurrency in the Linux IP stack, using RSS and IP fragmentation. It is useful for understanding network-level parallelism and throughput.
+    https://projectzero.google/2026/12/linux-ip-concurrency.html
 -- Crypto & Blockchain
 [4] Coinbase Drops Identity Verification Provider After Customer Data Breach
     Coinbase has stopped sharing data with an identity verification vendor after a breach affected an undisclosed number of customers. Coinbase says customer funds remain secure. The incident is relevant to KYC vendor risk.
     https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach
-[3] Binance restricts KuCoin transactions following EU sanctions
-    Binance is restricting transactions with KuCoin following EU sanctions, warning that attempts involving sanctioned entities could trigger compliance reviews and wallet restrictions. The move shows how sanctions compliance is being enforced on exchanges.
-    https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[3] Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It
-    Chainalysis says crypto thefts in 2026 exceeded $10 billion, more than double 2025's total, with North Korea behind about 86%. Attackers are increasingly targeting the wallets holding the most funds.
-    https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea
+[3] Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027
+    Base and Arbitrum, two Ethereum scaling networks, are pursuing quantum-resistant upgrades with a target of 2027. The story covers how each network approaches protecting wallets against future quantum attacks. It is relevant to anyone tracking post-quantum cryptography in blockchain systems.
+    https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027
+[3] Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million
+    An auditor reportedly flagged a pricing flaw in Hylo five months before it cost depositors $9.9 million. The title alone indicates a DeFi loss and a failure in audit follow-through. It is a useful case study for risk controls in on-chain systems.
+    https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million
 -- Everything else
 [5] AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’
     AdvancedMD took its healthcare software offline for a second day over a security concern, affecting roughly 65,000 providers. The outage has disrupted patient records, e-prescribing, telehealth, scheduling, and billing, which is a clear lesson for clinic software reliability and security.
@@ -71,40 +71,43 @@ TECH
     https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/
 
 FINANCE
-[4] UIDAI deactivates over 3 crore Aadhaar numbers of deceased individuals to prevent misuse of welfare, identity fraud
-    UIDAI has deactivated over 3 crore Aadhaar numbers of deceased individuals, using death records from government agencies, banks and other sources. The move targets identity fraud and misuse of welfare benefits, and it affects identity verification systems that rely on Aadhaar data.
-    https://www.livemint.com/money/personal-finance/uidai-deactivates-over-3-crore-aadhaar-numbers-of-deceased-individuals-to-prevent-identity-fraud-misuse-welfare-benefits-11797660737650.html
+[4] Year-end mutual fund portfolio review: 7 things DIY investors should check before 2027
+    A Mint guide lists seven checks DIY investors should run on their mutual fund portfolios before 2027. It advises starting with financial goals and time horizons rather than past top performers.
+    https://www.livemint.com/money/personal-finance/yearend-mutual-fund-portfolio-review-7-things-diy-investors-should-check-before-2027-11797697106129.html
+[4] Latest FD rates after RBI rate hike: Earn up to 8.25% interest | Public, private banks, SFB fixed deposit rates compared
+    Suryoday Small Finance Bank offers up to 8.25% on 5-year FDs, leading the rate charts after the RBI's cumulative 75-basis-point hike to a 6% repo rate. The article compares public, private and small finance bank FD rates for December 2026.
+    https://www.livemint.com/money/personal-finance/latest-fd-rates-after-rbi-rate-hike-earn-up-to-8-25-interest-public-private-banks-sfb-fixed-deposit-rates-compared-11797670595667.html
+[4] SBI warns customers against fake reward points messages carrying malicious APK links: What you should know
+    SBI has warned customers about fake reward-points messages carrying malicious APK links that could expose banking credentials. The advisory explains how the scam works and how to report suspected cyber fraud.
+    https://www.livemint.com/money/personal-finance/sbi-warns-customers-against-fake-reward-points-messages-carrying-malicious-apk-links-what-you-should-know-11797667686552.html
 [4] Sebi mandates regulatory nods for financial ads with celebrities
     Sebi's common advertisement code will require prior approval for celebrity-led financial ads and mandate standard risk warnings and disclaimers across regulated entities. Brand-led fintech and investment promotions will need tighter compliance review before they go live.
     https://www.business-standard.com/markets/news/sebi-mandates-regulatory-nods-for-financial-ads-with-celebrities-126121801432_1.html
-[3] You pay 3% GST, face buy-sell price gap and have no SEBI protection | Is buying digital gold via UPI really worth it?
-    Digital gold bought through payment apps attracts 3% GST, buy-sell price spreads, and possible storage and delivery charges. It also lacks SEBI protection, so investors should weigh these costs before buying.
-    https://www.livemint.com/money/personal-finance/you-pay-3-gst-face-buy-sell-price-gap-and-have-no-sebi-protection-is-buying-digital-gold-via-upi-really-worth-it-11797660064203.html
-[3] Gold and Silver in 2026: From record highs to sharp corrections, what lies ahead in 2027?
-    Gold and silver hit record highs in 2026 before sharp corrections driven by a stronger dollar, rising yields and profit-booking. Central bank purchases, geopolitical risk and industrial demand underpin a constructive long-term outlook.
-    https://economictimes.indiatimes.com/markets/commodities/news/gold-and-silver-in-2026-from-record-highs-to-sharp-corrections-what-lies-ahead-in-2027/articleshow/136870358.cms
-[3] Battery Smart files draft papers for ₹1,650-cr IPO
-    Battery Smart has filed draft papers for a ₹1,650 crore IPO, comprising a ₹1,500 crore fresh issue and a ₹150 crore offer for sale by existing shareholders. The listing would give a read on investor appetite for battery-swapping and EV-linked startups.
-    https://www.thehindubusinessline.com/markets/battery-smart-files-draft-papers-for-1650-cr-ipo/article71834217.ece
+[3] 171 st Special SLBC Meeting for the State of Rajasthan
+    RBI Governor Sanjay Malhotra chaired the 171st Special SLBC meeting for Rajasthan in Jaipur on December 19, 2026. He stressed that deliberations should serve public interest and pushed financial inclusion for people without bank accounts. It is a policy-level update on inclusion efforts.
+    https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225
 
 GENERAL KNOWLEDGE
-[4] White House accused of ‘bypassing Congress’ in $6bn arms sale to Israel
-    Senior Democrats accuse the Trump administration of bypassing Congress by timing a reported $6bn arms sale to Israel for the holidays. The dispute centres on congressional oversight of US weapons transfers.
-    https://www.aljazeera.com/news/2026/12/19/white-house-accused-of-bypassing-congress-in-6bn-arms-sale-to-israel?traffic_source=rss
-[3] UN extends peacekeeping mission in DR Congo for a year
-    The UN Security Council extended its peacekeeping mission in DR Congo for one year. A France-led resolution calls on armed groups to halt violence in eastern DRC and urges Rwandan troops to withdraw.
-    https://www.aljazeera.com/news/2026/12/19/un-extends-peacekeeping-mission-in-dr-congo-for-a-year?traffic_source=rss
-[3] Thousands of Arab nomads expelled from Niger seek refuge in Nigeria
-    Thousands of Arab nomads expelled from Niger have crossed into Nigeria seeking refuge. The story points to displacement pressures across the Sahel region.
-    https://www.aljazeera.com/video/newsfeed/2026/12/19/thousands-of-arab-nomads-expelled-from-niger-seek-refuge-in-nigeria?traffic_source=rss
-[3] ‘I just want my son’: Families of Indian miners reject compensation offer
-    Families of Indian miners still missing after an explosion last Sunday have rejected a compensation offer. They say they want their missing relatives back. The story raises questions about mine safety and accountability in India.
-    https://www.aljazeera.com/video/newsfeed/2026/12/19/i-just-want-my-son-families-of-indian-miners-reject-compensation-offer?traffic_source=rss
-[3] ‘My son struggles to breathe’: Sudan’s displaced face medicine shortages
-    Displaced families in Sudan report severe medicine shortages, with prices reportedly up 500% due to conflict and damaged infrastructure. Charitable groups are funding some treatment. This is a healthcare access crisis in a conflict zone.
-    https://www.aljazeera.com/features/2026/12/19/my-son-struggles-to-breathe-sudans-displaced-face-medicine-shortages?traffic_source=rss
+[4] Former employees say OpenAI and Anthropic prioritized winning over safety
+    Former employees, in lawsuit filings, say OpenAI and Anthropic leadership relaxed safety commitments in favour of winning. The filings also reportedly reveal new details about OpenAI's hack involving Hugging Face.
+    https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety
+[3] Romania accuses Russia of attacking three cargo ships in Nato country's waters
+    Romania has accused Russia of attacking three cargo ships in its waters, a NATO member. The incident adds to European concern over Russian actions against countries backing Ukraine.
+    https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss
+[3] Ukraine says it has identified suspect in Kyiv car bomb that killed senior general
+    Ukraine says it has identified a suspect in a Kyiv car bomb that killed a senior general. Officials have not named the man, whom they want to charge in absentia with terrorism offences.
+    https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss
+[3] Two killed by Israeli strike on southern Lebanon as UN peacekeepers to exit
+    An Israeli strike in southern Lebanon killed two people as UN peacekeepers prepare to leave the area. Israel continues to occupy territory in southern Lebanon.
+    https://www.aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit?traffic_source=rss
+[3] US soldier convicted over Nicolas Maduro Polymarket bets, acquitted on others
+    A US soldier was convicted over bets on Nicolas Maduro on Polymarket and acquitted on others. Gannon Van Dyke faces up to 20 years for wire fraud, with sentencing set for June 25.
+    https://www.aljazeera.com/news/2026/12/19/us-soldier-convicted-over-nicolas-maduro-polymarket-bets-acquitted-on-others?traffic_source=rss
 
 ENTREPRENEURSHIP
+[4] Now, Bank Of Maharashtra Hit By A Cybersecurity Breach, Begins Assessment
+    State-owned Bank of Maharashtra reported a cybersecurity incident and has begun a detailed assessment of its extent. The snippet gives no details on scope or data impact. Relevant to fintech security and banking-infrastructure risk.
+    https://inc42.com/buzz/now-bank-of-maharashtra-hit-by-a-cybersecurity-breach-begins-assessment/
 [4] Keep Sensitive Data Away From Frontier LLMs: Ex-Infosys CEO Vishal Sikka
     Former Infosys CEO Vishal Sikka urges businesses and startups to keep sensitive data away from frontier LLMs and use on-premise open-weight models. Relevant to the reader's GenAI and data-privacy work, especially in healthcare and fintech.
     https://inc42.com/buzz/keep-sensitive-data-away-from-frontier-llms-ex-infosys-ceo-vishal-sikka/
@@ -114,12 +117,9 @@ ENTREPRENEURSHIP
 [4] How DoorDash Is Building For The Agentic Era
     DoorDash co-founder Andy Fang discusses at Startup School Taipei how the company beat Uber by targeting suburban customers and restaurant choice. He also argues the lean startup playbook needs to change, citing AI-driven migrations.
     https://www.youtube.com/watch?v=cg-hhrSNXtg
-[3] Battery Smart files draft papers for Rs 1,650-Cr IPO
-    Battery Smart filed draft papers with SEBI for a Rs 1,650 crore IPO, comprising a Rs 1,500 crore fresh issue and a Rs 150 crore offer for sale. Relevant to Indian markets and fintech investing.
-    https://yourstory.com/2026/12/battery-smart-files-draft-papers-for-rs-1650-cr-ipo
-[3] Govt to call Meta over WhatsApp cutting off rival AI agents amid Muse launch: Vaishnaw
-    Indian IT minister Vaishnaw says the government will call Meta over WhatsApp deactivating third-party AI assistants from December 14, two days before launching its Muse assistant in India. Relevant to AI platform policy in India.
-    https://yourstory.com/2026/12/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-amid-muse-launch-vaishnaw
+[3] New-Age Tech Stocks Add $3.2 Bn In M-Cap This Week, Ather And Honasa Hit Fresh Highs
+    New-age tech stocks added $3.2 billion in market cap this week, with Ather and Honasa hitting fresh highs. The piece ties this to renewed startup IPO momentum toward the end of 2026. Useful context on Indian startup public-market sentiment.
+    https://inc42.com/buzz/new-age-tech-stocks-add-3-2-bn-in-m-cap-this-week-ather-and-honasa-hit-fresh-highs/
 
 HEALTH-TECH
 [5] Report: Frontier AI Models Practicing Medicine Fail Most of the Time
