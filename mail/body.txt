@@ -1,139 +1,139 @@
-Knowledge Updater · Fri 18 Dec 2026
+Knowledge Updater · Sat 19 Dec 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Lab report digitiser with a review queue for Indian diagnostic labs (score 4.2; effort 3, cost 2, fit 5)
-   An API and web tool that takes scanned or PDF lab reports, extracts structured values with a layout-aware parser plus LLM, and shows a dashboard of extraction yield per lab and per report format. Low-confidence fields go to a human review queue, and every correction improves the eval set. Labs and clinic EMRs buy it per report volume.
-   Why now: Rabobank's production RAG work argues for agentic multimodal parsing in place of naive OCR and for statistical evals, and that is exactly what messy lab-report scans need.
-   First step: Collect 50 anonymised or synthetic lab report PDFs from varied formats and measure field-level extraction accuracy with a simple script before building anything else.
+1. Extraction-yield dashboard and API for Indian lab report OCR (score 4.5; effort 3, cost 1, fit 5)
+   A hosted API that takes scanned lab reports, extracts structured values, and reports field-level yield and confidence per lab template. Diagnostic labs and clinic EMR vendors pay per page, and a dashboard shows where extraction fails so they can fix templates before results reach a doctor.
+   Why now: OCR Arena's Show HN makes OCR comparison cheap, and a frontier model failing more than half of clinical tasks means extraction needs measured yield before anyone trusts it.
+   First step: Take 30 anonymised reports from a lab partner, run them through two OCR engines, and score field-level accuracy in a spreadsheet to see the real gap.
 
-2. Loop and budget guard for multi-turn agent sessions (score 4.0; effort 3, cost 1, fit 4)
-   A middleware layer for small SaaS teams running LLM agents that caps concurrent sessions per tenant, detects repeated summary-compaction loops, and enforces per-session token budgets with graceful queueing. It exposes metrics for cost per resolved task. Sold as a self-hosted proxy with a flat monthly fee.
-   Why now: Recent papers show a one-minute surge of 200 agent sessions can multiply latency by over 20x through KV-cache thrashing, and another shows coding agents livelocking after compaction, so teams need admission control now.
-   First step: Reproduce the livelock by running a coding-agent loop with forced context compaction against a cheap model and log how many turns repeat the same file reads.
+2. WhatsApp recall tracker for pending follow-up tests in clinics (score 4.0; effort 2, cost 2, fit 4)
+   A tool that reads the follow-up items a doctor has already written, such as repeat labs or review visits, and sends scheduled WhatsApp reminders to patients. Staff see a list of open loops and mark them closed. Clinics pay a monthly per-doctor subscription. The doctor sets the follow-up plan; the software only tracks reminders.
+   Why now: Beacon Health's engineers are building agents specifically to stop patient care slipping through gaps, which confirms the problem is funded and that clinics feel it.
+   First step: Ask two clinic receptionists how they currently track missed repeat-test reminders and log the exact steps they follow.
 
-3. Clinic care-gap reminder engine for Indian OPDs (score 3.8; effort 3, cost 2, fit 4)
-   A per-clinic SaaS that reads visit and discharge records the clinic already keeps, then sends WhatsApp and SMS follow-up reminders using templates the doctor approves. Front desk sees a daily work queue of patients who missed a scheduled return visit, with one-click rebooking. The doctor sets every rule, so the product does no clinical reasoning.
-   Why now: Beacon Health's engineers are building agents to stop patient care from slipping through gaps, which shows the problem is live and funded, while Indian small clinics still track returns on paper or in memory.
-   First step: Interview five clinic front-desk staff this week and ask how they currently find patients who missed a return visit, then write down the steps they take.
+3. PII-tokenising gateway for clinics using cloud LLMs (score 3.8; effort 3, cost 2, fit 4)
+   A small Spring Boot or Python gateway that sits between a clinic's software and any cloud LLM API. It detects patient identifiers in prompts, swaps them for reversible tokens stored in-country, and sends only sanitised text out. Clinics and small hospital IT teams pay a monthly fee per site.
+   Why now: AWS's Istanbul Local Zone pattern shows the PII-firewall design works for regulated AI, and India's DPDP rules raise the bar for sending patient data to foreign model APIs.
+   First step: Interview three clinic or diagnostic-lab operators in your network about which patient fields their staff currently paste into AI tools, and write down the top five.
 
-4. Killable, audited agent action ledger for small product teams (score 3.8; effort 3, cost 2, fit 4)
-   A thin service that ingests OpenTelemetry gen-AI spans from agents, records every tool call against a declared scope, and offers a per-agent kill switch. It exports audit reports that compliance teams in regulated Indian businesses can read. It works with any framework that emits standard spans, so the buyer does not have to rewrite their agent stack.
-   Why now: Grafana made agent observability generally available on OpenTelemetry gen-AI conventions, and Netflix says security must be applied per framework, so a framework-agnostic audit layer now has a standard to plug into.
-   First step: Instrument one toy agent with OpenTelemetry gen-AI span attributes and confirm the spans show up in a free Grafana Cloud trial with tool-call names visible.
+4. Task-scoped, revocable authorization sidecar for agent tool calls (score 3.8; effort 4, cost 1, fit 4)
+   A library and sidecar for Java and Python services that issues short-lived grants per agent task, enforces them on every tool call, and lets an operator revoke a running agent immediately. Each decision is written to an audit log. Sold to startups shipping agents with access to internal systems.
+   Why now: A QCon AI talk argues authorization, not authentication, is the hard part for production agents, and Netflix had to apply security framework by framework, which a single shared layer would avoid.
+   First step: Write a one-page spec of three example grants for a Spring Boot agent tool and test whether a revoke call stops an in-flight tool invocation.
 
-5. In-country PII gateway for Indian clinic apps calling LLM APIs (score 3.5; effort 3, cost 3, fit 4)
-   A small proxy that detects and tokenises patient identifiers (name, phone, Aadhaar-like IDs, MRNs) inside the clinic's own region before any prompt reaches a cloud LLM, then restores them on the response. It stores the token map in-region and produces an audit log, which helps with DPDP obligations. It sells as a drop-in SDK or sidecar for health and fintech SaaS.
-   Why now: The Istanbul Bridge Pattern shows a Local Zone acting as a PII firewall, so Indian health and fintech teams that want LLM features now have a clear reference architecture to copy.
-   First step: Write a regex-plus-NER redaction prototype in Python that replaces PII in ten sample clinical notes with reversible tokens, and test whether a downstream LLM still answers correctly.
+5. Offline read-only fallback kit for clinics when cloud practice software is down (score 3.2; effort 3, cost 2, fit 3)
+   A small on-site appliance or scheduled export that keeps a read-only copy of today's appointments, active prescriptions and billing lists, plus printable fallback forms. When the cloud system goes dark, front desks keep working and reconcile later. Sold as a monthly add-on to clinics that already use a cloud EHR.
+   Why now: AdvancedMD took its platform offline for two days across about 65,000 providers, showing that cloud clinic software outages stop scheduling and prescribing at once.
+   First step: List the five functions a front desk needs during an outage, then check which ones your nearest clinic software vendor's export tool can already produce.
 
 TECH
 -- AI & ML
-[4] Grafana Cloud Agent Observability Reaches GA
-    Grafana Labs made Agent Observability generally available in Grafana Cloud, monitoring and evaluating AI agents with guards and pre-release experiments. It accepts spans following OpenTelemetry's generative AI semantic conventions, so existing instrumentation works without a proprietary SDK. Directly relevant to observability of GenAI pipelines.
-    https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Lies, Damned Lies, and AI Benchmarks
-    An article critiques the reliability of AI benchmark results, based on the title. The snippet is empty, so specific examples or findings are unavailable. Relevant to evaluating LLMs and RAG systems, where benchmark claims often drive model selection.
-    https://hamel.dev/blog/posts/benchmarks/
-[4] Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
-    Hugging Face examines how the prompt language setting affects Arabic automatic speech recognition using NVIDIA's Nemotron 3.5 Transcribe model. It is directly relevant to speech-to-text work and multilingual transcription pipelines.
-    https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts
+[4] Show HN: OCR Arena, the fastest way to benchmark OCR
+    OCR Arena is a Show HN project offering a fast way to benchmark OCR systems. It helps compare OCR tools on accuracy and speed. This is directly relevant to evaluating OCR for clinical reports and documents.
+    https://www.ocrarena.ai
+[4] Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen
+    Google has released Gemini Helium, replacing the month-old Gemini 4 Hydrogen, and claims it outperforms Hydrogen while using fewer tokens. If you build on Gemini through Vertex AI, this affects model selection and cost.
+    https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/
+[4] QCon AI NY 2026 - When Software Becomes a User: Identity and Authorization for Agents in Production
+    A QCon AI New York 2026 talk by OpenAI's Cyber Products lead argues that authorization, not authentication, is the hard problem for agents in production. It covers narrowing task-scoped grants, enforced revocation, and evidence-based permissions. This is directly relevant to building secure agent systems.
+    https://www.infoq.com/news/2026/12/agent-identity-authorization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
 -- System Design
-[5] LinkedIn Uses Database PIN to Preserve Consistency During Live Database Migrations
-    LinkedIn introduced Database Pin, a per-entity routing mechanism to migrate financial systems from Oracle to MySQL without downtime. It uses short-lived records, bidirectional replication, and feature flags to keep read-after-write consistency while gradually shifting live traffic. Relevant to anyone planning zero-downtime database migrations in financial backends.
-    https://www.infoq.com/news/2026/12/linkedin-database-pin-migration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[5] Article: How Large JSON Payloads and Async Fan-Out Created GC Spikes During Performance Testing
-    A migration from WebSphere on Java 8 to Tomcat on OpenShift exposed GC pauses of about 500 ms and erratic p99 latency under load. The authors trace it to CompletableFuture fan-out without a dedicated executor, MDC context leaking on pooled threads, and a non-thread-safe HashSet, with three fixes. Strong match for Java backend performance work.
-    https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving
-    The paper shows that on SGLang and vLLM, a 1-minute surge of 200 multi-turn agent sessions can cause persistent KV-cache thrashing, multiplying median session latency by 20.8-35.4x. It proposes admission control as a remedy. Directly relevant to scaling LLM serving backends.
-    https://arxiv.org/abs/2612.29390v1
+[4] PBS station learned “important lessons” after losing access to 50TB of data
+    A PBS station lost access to about 50TB of data after its cloud service provider stopped responding. The station says it learned important lessons, which underlines the need for independent backups and provider-risk planning.
+    https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/
+[4] New versions of CockroachDB are going to be closed source
+    CockroachDB has announced that new versions will be closed source. The change affects teams that depend on the open-source distributed SQL database. It may push them toward alternatives or forks.
+    https://www.cockroachlabs.com/blog/source-code-protection/
+[3] Discord: Enabling Project Phoenix
+    Discord has published "Enabling Project Phoenix" on Hacker News. The title suggests an internal infrastructure or platform project, but the post's contents are not visible from the title.
+    http://ashwinnaren.com/blog/2026_12_18_discord_phoenix_short/
 -- Crypto & Blockchain
-[4] Block agrees to $964M penalty over Cash App anti-money laundering failures
-    Block agreed to a $964M penalty over Cash App anti-money laundering failures. Prosecutors said it failed to address known criminal exploitation of Bitcoin transactions, which is highly relevant to AML monitoring in fintech.
-    https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[4] Cash App builder Block to pay $1 billion to settle Bank Secrecy Act violations
-    Block, the parent company of Cash App, agreed to pay $1 billion to settle Bank Secrecy Act violations. It is relevant to AML and KYC compliance expectations for payment platforms.
-    https://www.coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations
-[3] Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum
-    Aave is weighing a $53M treasury contribution to clear Kelp debt on Ethereum, with December liquidation revenue closing part of the gap. A $40 million shortfall remains on Arbitrum. It is relevant to DeFi solvency and risk mechanics.
-    https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[4] Coinbase Drops Identity Verification Provider After Customer Data Breach
+    Coinbase has stopped sharing data with an identity verification vendor after a breach affected an undisclosed number of customers. Coinbase says customer funds remain secure. The incident is relevant to KYC vendor risk.
+    https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach
+[3] Binance restricts KuCoin transactions following EU sanctions
+    Binance is restricting transactions with KuCoin following EU sanctions, warning that attempts involving sanctioned entities could trigger compliance reviews and wallet restrictions. The move shows how sanctions compliance is being enforced on exchanges.
+    https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It
+    Chainalysis says crypto thefts in 2026 exceeded $10 billion, more than double 2025's total, with North Korea behind about 86%. Attackers are increasingly targeting the wallets holding the most funds.
+    https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea
 -- Everything else
-[4] North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI
-    The FBI says North Korea's TraderTraitor group posed as crypto firm CITA Lab, using fake job listings and 'code review tests' to plant malware and steal crypto. DevOps staff were the targets. Engineers should treat unsolicited hiring tasks and review assignments as a possible attack vector.
-    https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi
-[4] Formally Verifying Signal's Security at the Machine-Code Level
-    Work on formally verifying Signal's security properties at the machine-code level is described by the title. The snippet is empty, so methods and results are unknown. Notable for anyone interested in cryptographic protocol assurance and secure messaging.
-    https://arxiv.org/abs/2612.26424
-[4] Jack Dorsey's Block to Pay Nearly $1 Billion Over Cash App's Money-Laundering Failures
-    Prosecutors say Block will pay nearly $1 billion after willfully weakening Cash App's anti-money-laundering controls for years. Fraud proceeds and illicit Bitcoin flows moved through the app. AML control failures carry major enforcement costs for fintech companies.
-    https://decrypt.co/385348/jack-dorsey-block-pay-nearly-1-billion-cash-app-money-laundering-failures
+[5] AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’
+    AdvancedMD took its healthcare software offline for a second day over a security concern, affecting roughly 65,000 providers. The outage has disrupted patient records, e-prescribing, telehealth, scheduling, and billing, which is a clear lesson for clinic software reliability and security.
+    https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/
+[4] Redis confirms GitHub breach: Hijacked accounts hit signing key
+    Redis has confirmed a GitHub breach in which hijacked accounts were used to access a signing key. Compromised signing keys can let attackers ship tampered artifacts that appear legitimate. Teams relying on signed releases or supply-chain trust should review their exposure.
+    https://knoxcall.com/blog/article/redis-github-breach-package-signing-key
+[4] State Department takes systems offline amid cybersecurity investigation
+    The US State Department has taken systems offline during a cybersecurity investigation, amid active exploitation of a critical Windows vulnerability. This is a live incident that matters for enterprise patching and incident response.
+    https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/
 
 FINANCE
-[5] Salary increment 2027: Aon projects 9.1% rise, but higher living costs may limit employees’ savings and spending plans
-    Aon projects an average 9.1% salary increment for Indian companies in 2027. Rising inflation may, however, reduce employees' real income gains and affect household budgets and savings.
-    https://www.livemint.com/money/personal-finance/salary-increment-2027-aon-projects-9-1-rise-but-higher-living-costs-may-limit-employees-savings-and-spending-plans-11797586293077.html
-[4] Credit card users alert! Check revised fees, rewards and benefits across banks from January 2027; here's what changes
-    Several Indian banks will revise credit card rewards, fees, cash advance limits and benefits from January 2027. Changes include Axis Bank reward rates, Canara Bank cash withdrawal limits, HDFC Bank benefits, and DCB Bank charges.
-    https://www.livemint.com/money/credit-card-users-alert-check-revised-fees-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html
-[4] Celebrity endorsements in financial ads to require prior approval under Sebi's common code
-    SEBI's common advertising code requires prior approval for celebrity-led promotions by regulated entities. Celebrities must state that the ad promotes a brand, not investment advice. Standard risk warnings apply, the code takes effect April 8, 2027, and ads must be reported within three working days.
-    https://economictimes.indiatimes.com/markets/stocks/news/celebrity-endorsements-in-financial-ads-to-require-prior-approval-under-sebis-common-code/articleshow/136855407.cms
-[4] Sebi board to take up FPI relief, SME IPO reforms, fund-use norms on Dec 22
-    Sebi's board meets on December 22 to consider easing disclosure rules for foreign investors, overhauling SME listing norms, tightening monitoring of issue proceeds, and strengthening governance for market institutions. These changes would affect how foreign portfolio investors and smaller companies access Indian capital markets.
-    https://www.business-standard.com/markets/news/sebi-board-to-take-up-fpi-relief-sme-ipo-reforms-fund-use-norms-on-dec-22-126121801126_1.html
-[4] 8th Pay Commission Morgan Stanley Report: What happened to salary hike when 7th CPC introduced a 2.57 fitment factor?
-    A Morgan Stanley report on the 8th Pay Commission looks at how the 7th Pay Commission's 2.57 fitment factor affected salary hikes. It frames what the next revision could mean for government salaries.
-    https://www.livemint.com/money/personal-finance/8th-pay-commission-morgan-stanley-report-what-happened-to-salary-hike-when-7th-cpc-introduced-a-2-57-fitment-factor-11797590580242.html
+[4] UIDAI deactivates over 3 crore Aadhaar numbers of deceased individuals to prevent misuse of welfare, identity fraud
+    UIDAI has deactivated over 3 crore Aadhaar numbers of deceased individuals, using death records from government agencies, banks and other sources. The move targets identity fraud and misuse of welfare benefits, and it affects identity verification systems that rely on Aadhaar data.
+    https://www.livemint.com/money/personal-finance/uidai-deactivates-over-3-crore-aadhaar-numbers-of-deceased-individuals-to-prevent-identity-fraud-misuse-welfare-benefits-11797660737650.html
+[4] Sebi mandates regulatory nods for financial ads with celebrities
+    Sebi's common advertisement code will require prior approval for celebrity-led financial ads and mandate standard risk warnings and disclaimers across regulated entities. Brand-led fintech and investment promotions will need tighter compliance review before they go live.
+    https://www.business-standard.com/markets/news/sebi-mandates-regulatory-nods-for-financial-ads-with-celebrities-126121801432_1.html
+[3] You pay 3% GST, face buy-sell price gap and have no SEBI protection | Is buying digital gold via UPI really worth it?
+    Digital gold bought through payment apps attracts 3% GST, buy-sell price spreads, and possible storage and delivery charges. It also lacks SEBI protection, so investors should weigh these costs before buying.
+    https://www.livemint.com/money/personal-finance/you-pay-3-gst-face-buy-sell-price-gap-and-have-no-sebi-protection-is-buying-digital-gold-via-upi-really-worth-it-11797660064203.html
+[3] Gold and Silver in 2026: From record highs to sharp corrections, what lies ahead in 2027?
+    Gold and silver hit record highs in 2026 before sharp corrections driven by a stronger dollar, rising yields and profit-booking. Central bank purchases, geopolitical risk and industrial demand underpin a constructive long-term outlook.
+    https://economictimes.indiatimes.com/markets/commodities/news/gold-and-silver-in-2026-from-record-highs-to-sharp-corrections-what-lies-ahead-in-2027/articleshow/136870358.cms
+[3] Battery Smart files draft papers for ₹1,650-cr IPO
+    Battery Smart has filed draft papers for a ₹1,650 crore IPO, comprising a ₹1,500 crore fresh issue and a ₹150 crore offer for sale by existing shareholders. The listing would give a read on investor appetite for battery-swapping and EV-linked startups.
+    https://www.thehindubusinessline.com/markets/battery-smart-files-draft-papers-for-1650-cr-ipo/article71834217.ece
 
 GENERAL KNOWLEDGE
-[4] Ukraine strikes Russian bridge to Crimea, Russia says
-    Russia says Ukraine struck a bridge linking Russia to Crimea, and train services were temporarily suspended. The extent of the damage has not been confirmed. The strike targets a key logistics route in the war.
-    https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss
-[4] Whistleblower warns FAA's 'hasty' rollout of AI tool puts flying public at risk
-    A longtime air traffic controller has alleged in a letter to Congress that the FAA's rushed rollout of an AI-enhanced software system puts air travelers at risk. The whistleblower went public today. The case raises concerns about deploying AI in safety-critical systems.
-    https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk
-[4] Anthropic unveils hundreds of potential biological AI discoveries
-    Anthropic has unveiled hundreds of potential biological discoveries produced by its AI. The company is offering scientists up to $100m in grants to investigate the findings. This shows AI being used to generate and fund scientific research.
-    https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss
-[3] Shipwreck off Italy’s Lampedusa kills at least 15 migrants
-    A dinghy carrying 49 people set off from Libya and hit rocks off the Italian island of Lampedusa, killing at least 15 migrants. The shipwreck is part of ongoing deadly Mediterranean crossings. The event is a humanitarian tragedy.
-    https://www.aljazeera.com/news/2026/12/18/shipwreck-off-italys-lampedusa-kills-at-least-15-migrants?traffic_source=rss
-[3] US man who faced nine execution dates told by judge he can walk free from court
-    A US judge told Richard Glossip, who was convicted of murder in 1997, that he can walk free from court. He had faced nine execution dates while fighting to prove his innocence. The ruling ends a long legal and public campaign.
-    https://www.bbc.co.uk/news/articles/cmkgvvgqwwwno?at_medium=RSS&at_campaign=rss
+[4] White House accused of ‘bypassing Congress’ in $6bn arms sale to Israel
+    Senior Democrats accuse the Trump administration of bypassing Congress by timing a reported $6bn arms sale to Israel for the holidays. The dispute centres on congressional oversight of US weapons transfers.
+    https://www.aljazeera.com/news/2026/12/19/white-house-accused-of-bypassing-congress-in-6bn-arms-sale-to-israel?traffic_source=rss
+[3] UN extends peacekeeping mission in DR Congo for a year
+    The UN Security Council extended its peacekeeping mission in DR Congo for one year. A France-led resolution calls on armed groups to halt violence in eastern DRC and urges Rwandan troops to withdraw.
+    https://www.aljazeera.com/news/2026/12/19/un-extends-peacekeeping-mission-in-dr-congo-for-a-year?traffic_source=rss
+[3] Thousands of Arab nomads expelled from Niger seek refuge in Nigeria
+    Thousands of Arab nomads expelled from Niger have crossed into Nigeria seeking refuge. The story points to displacement pressures across the Sahel region.
+    https://www.aljazeera.com/video/newsfeed/2026/12/19/thousands-of-arab-nomads-expelled-from-niger-seek-refuge-in-nigeria?traffic_source=rss
+[3] ‘I just want my son’: Families of Indian miners reject compensation offer
+    Families of Indian miners still missing after an explosion last Sunday have rejected a compensation offer. They say they want their missing relatives back. The story raises questions about mine safety and accountability in India.
+    https://www.aljazeera.com/video/newsfeed/2026/12/19/i-just-want-my-son-families-of-indian-miners-reject-compensation-offer?traffic_source=rss
+[3] ‘My son struggles to breathe’: Sudan’s displaced face medicine shortages
+    Displaced families in Sudan report severe medicine shortages, with prices reportedly up 500% due to conflict and damaged infrastructure. Charitable groups are funding some treatment. This is a healthcare access crisis in a conflict zone.
+    https://www.aljazeera.com/features/2026/12/19/my-son-struggles-to-breathe-sudans-displaced-face-medicine-shortages?traffic_source=rss
 
 ENTREPRENEURSHIP
-[4] Anthropic’s Claude adds voice support in Tamil, Telugu, Marathi, Kannada and Urdu
-    Anthropic's Claude now offers voice support in Tamil, Telugu, Marathi, Kannada and Urdu, and text dictation in those plus Bengali, Gujarati, Punjabi, Malayalam and Assamese. The feature is in beta on all plans and is directly relevant to speech-to-text and multilingual clinical workflows.
-    https://yourstory.com/2026/12/anthropic-claude-voice-support-tamil-telugu-marathi-kannada-urdu
-[4] CRED Slashes FY26 Operating Loss 46% To ₹159 Cr, Revenue Up 4%
-    Fintech unicorn CRED reported FY26 consolidated operating revenue up 4% to ₹2,846 Cr, while its operating loss fell 46% to ₹159 Cr. The results show a path toward profitability for a large Indian consumer fintech.
-    https://inc42.com/buzz/cred-slashes-fy26-operating-loss-46-to-%e2%82%b9159-cr-revenue-up-4/
-[4] ‘Not For Sale’: Cashfree Rejects Reports Of Paytm Acquisition Talks
-    Fintech startup Cashfree has denied reports that it is in acquisition talks with Paytm, stating it is not for sale. The denial matters for the competitive structure of India's payments and payout infrastructure market.
-    https://inc42.com/buzz/not-for-sale-cashfree-rejects-reports-of-paytm-acquisition-talks/
-[4] Why Most AI Rollouts Stall — and How to Get Your Team to Actually Use the Tools
-    The piece says most AI rollouts stall because teams do not adopt the tools, and recommends starting with one problem staff already want solved. This closely matches the adoption challenge of selling AI tools to hospitals and clinics.
-    https://www.entrepreneur.com/business-news/why-most-ai-rollouts-stall-and-how-to-get-your-team-to-actually-use-the-tools
-[3] Can Navi’s UPI Flywheel Keep Its Lending Engine Growing?
-    Navi, founded by Sachin Bansal, filed draft IPO papers with SEBI, and the article asks whether its UPI-driven lending engine can keep growing. The filing is relevant to fintech and lending, though the snippet offers few numbers.
-    https://inc42.com/buzz/can-navis-upi-flywheel-keep-its-lending-engine-growing/
+[4] Keep Sensitive Data Away From Frontier LLMs: Ex-Infosys CEO Vishal Sikka
+    Former Infosys CEO Vishal Sikka urges businesses and startups to keep sensitive data away from frontier LLMs and use on-premise open-weight models. Relevant to the reader's GenAI and data-privacy work, especially in healthcare and fintech.
+    https://inc42.com/buzz/keep-sensitive-data-away-from-frontier-llms-ex-infosys-ceo-vishal-sikka/
+[4] Show HN: OCR Arena, the fastest way to benchmark OCR
+    OCR Arena is a Show HN project offering a fast way to benchmark OCR systems. It helps compare OCR tools on accuracy and speed. This is directly relevant to evaluating OCR for clinical reports and documents.
+    https://www.ocrarena.ai
+[4] How DoorDash Is Building For The Agentic Era
+    DoorDash co-founder Andy Fang discusses at Startup School Taipei how the company beat Uber by targeting suburban customers and restaurant choice. He also argues the lean startup playbook needs to change, citing AI-driven migrations.
+    https://www.youtube.com/watch?v=cg-hhrSNXtg
+[3] Battery Smart files draft papers for Rs 1,650-Cr IPO
+    Battery Smart filed draft papers with SEBI for a Rs 1,650 crore IPO, comprising a Rs 1,500 crore fresh issue and a Rs 150 crore offer for sale. Relevant to Indian markets and fintech investing.
+    https://yourstory.com/2026/12/battery-smart-files-draft-papers-for-rs-1650-cr-ipo
+[3] Govt to call Meta over WhatsApp cutting off rival AI agents amid Muse launch: Vaishnaw
+    Indian IT minister Vaishnaw says the government will call Meta over WhatsApp deactivating third-party AI assistants from December 14, two days before launching its Muse assistant in India. Relevant to AI platform policy in India.
+    https://yourstory.com/2026/12/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-amid-muse-launch-vaishnaw
 
 HEALTH-TECH
-[4] Hospital chains line up ₹35k cr capex to add 22,000 beds by FY29
-    Hospital chains plan around ₹35,000 Cr in capex to add roughly 22,000 beds by FY29. Most new capacity is expected in Tier-II and Tier-III cities and metro peripheries, pointing to demand for hospital systems in underserved markets.
-    https://health.economictimes.indiatimes.com/news/industry/hospital-chains-line-up-35k-cr-capex-to-add-22000-beds-by-fy29/136847023
-[4] Ellipsis Health raises $70M series B, backed by CVS, Salesforce, to expand AI care manager
-    Ellipsis Health raised a $70M Series B, backed by CVS and Salesforce, to expand its Sage AI care manager. The funds will support care management, post-discharge follow-up, patient access, and chronic condition support.
-    https://www.fiercehealthcare.com/finance/ellipsis-health-raises-70m-series-b-backed-cvs-health-ventures-and-salesforce-expand-ai
-[4] Truevis, Pramodini Medicare and Neusoft Medical sign Rs 250 crore pact for AI-powered radiology centres in India
-    Truevis Technologies, Pramodini Medicare, and Neusoft Medical Systems signed an MoU worth about Rs 250 crore to build AI-powered radiology and diagnostic centres across India. The deal was announced at RSNA 2026 in Chicago.
-    https://www.expresshealthcare.in/news/truevis-pramodini-medicare-and-neusoft-medical-sign-rs-250-crore-pact-for-ai-powered-radiology-centres-in-india/456272/
-[4] Maha passes Bill to regulate hospitals, curbs hidden charges
-    Maharashtra passed a bill that replaces the 1949 Nursing Homes Registration Act and extends regulation to hospitals. The law aims to curb hidden charges, which may affect billing and compliance workflows for hospitals in the state.
-    https://health.economictimes.indiatimes.com/news/policy/maha-passes-bill-to-regulate-hospitals-curbs-hidden-charges/136806956
-[4] October's tight margins, bad debt burden threaten hospitals' cash reserves
-    Hospitals reported weak operating margins in October, driven by rising non-labor expenses, eroding payer mix, and growing bad debt and charity care burdens from policy changes. The pressure is persistent through 2026. Tight margins make cost-saving tools, such as revenue cycle and documentation automation, more urgent to hospital buyers.
-    https://www.fiercehealthcare.com/providers/octobers-tight-margins-bad-debt-burden-threaten-hospitals-cash-reserves
+[5] Report: Frontier AI Models Practicing Medicine Fail Most of the Time
+    Alterra Labs released a clinical AI benchmark that tested frontier models on medical tasks. The top model, OpenAI's GPT6.3 Astra, passed only 47%, so more than half of cases failed. This is a key caution for hospital AI tools.
+    https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/
+[4] Study finds sharp variations in cancer diagnoses across states
+    A Scientific Reports study of 66,433 Indians aged 45 and above found the odds of a cancer diagnosis were 2.33 times higher among the richest group than the poorest, after adjusting for other factors. Relevant to healthcare access and diagnosis equity in India.
+    https://health.economictimes.indiatimes.com/news/industry/study-finds-sharp-variations-in-cancer-diagnoses-across-states/136866927
+[3] Novo Gets FDA Nod for Obesity Combo Drug, But Its Most Competitive Feature Is Price
+    Novo Nordisk received FDA approval for Glemway, a next-generation obesity drug combining two peptides. In a head-to-head test run by Novo, it still trailed Eli Lilly's Zepbound, so its main edge is price.
+    https://medcitynews.com/2026/12/novo-nordisk-obesity-glemway-semaglutide-cagrilintide-cagrisema-glp-1-amylin-nvo/
+[3] Industry Voices—How health system leaders need to respond to the 'Big Squeeze'
+    Healthcare financial consultants write that the financial impact of 2025's H.R. 1 will intensify next year. Health systems must quickly become leaner and more effective to cope.
+    https://www.fiercehealthcare.com/providers/industry-voices-how-health-system-leaders-need-respond-big-squeeze
+[3] Smirk Health Raises $12M to Put Individuals at the Center of Health Benefits
+    Smirk Health raised $12M in seed funding for a health benefits platform centred on individuals. Investors include Stand Together Ventures Lab, City Light Capital, Stellar Fund, Plug and Play and Brainstorm Ventures.
+    https://medcitynews.com/2026/12/smirk-health-raises-12m-to-put-individuals-at-the-center-of-health-benefits/
