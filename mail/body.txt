@@ -1,139 +1,120 @@
-Knowledge Updater · Sat 19 Dec 2026
+Knowledge Updater · Sun 20 Dec 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Lab report digitisation with a clinic-side review queue and yield dashboard (score 4.2; effort 3, cost 2, fit 5)
-   An API and small web app that takes scanned lab reports, extracts parameters with OCR plus an LLM, and sends low-confidence fields to a staff review queue. A dashboard reports extraction yield per lab and per template so the clinic knows how much manual review remains. A doctor or technician confirms every value before it enters the record.
-   Why now: New public OCR benchmarks and frontier-model medical tests both show that accuracy has to be measured per document type, and that model output cannot be trusted without a human check.
-   First step: Collect 30 anonymised or synthetic Indian lab report PDFs from different labs and run them through an open OCR benchmark to record field-level accuracy.
+1. Lab report extraction API for small diagnostic labs with per-field confidence (score 4.5; effort 3, cost 1, fit 5)
+   A REST endpoint turns scanned lab reports, including regional-language printouts, into structured test name, value, unit and reference range. Each field carries a confidence score, and a yield dashboard shows which fields needed human correction, so labs and LIS vendors can buy on measured accuracy.
+   Why now: OCR Arena makes it quick to benchmark OCR systems, so buyers can compare extractors on their own samples, but they still lack a per-field yield number to decide on.
+   First step: Collect about 50 de-identified scanned reports through a lab contact, label them by hand, and score two OCR or LLM extractors on them using OCR Arena's approach.
 
-2. WhatsApp follow-up and recall reminders for diagnostic labs and clinics (score 4.2; effort 2, cost 1, fit 4)
-   A B2B tool where the clinic enters its own approved reminder templates and schedules, and the system sends WhatsApp messages for recalls, repeat tests and missed appointments, with a dashboard that shows which patients were reached. The doctor decides what the reminder says and when; the product only moves the message.
-   Why now: Beacon Health's push to stop patient care slipping through gaps shows the problem is now a funded priority, and small Indian clinics still track recalls on paper or in spreadsheets.
-   First step: Ask two diagnostic labs or clinics you know what their current recall process is and how many follow-ups they missed last month.
+2. Independent nightly backup and restore-test for clinic EMR and billing data (score 4.2; effort 2, cost 1, fit 4)
+   Clinics using cloud EMR or billing tools get a scheduled export of patient, appointment and billing data to storage the clinic controls, plus a monthly automated restore test. Priced at a low monthly subscription per clinic, with a simple dashboard for the owner.
+   Why now: A PBS station lost access to about 50TB of data when its cloud provider stopped responding, which shows single-provider data custody is a live risk for small operators.
+   First step: Interview five clinic owners or front-desk staff from your internship network about what they would do if their software vendor went offline for a week.
 
-3. Task-scoped grants and kill switch for Spring Boot AI agent tools (score 4.0; effort 3, cost 1, fit 4)
-   A small Java library and dashboard that wraps an agent's tool calls with per-task scopes, short-lived grants, enforced revocation and an audit log of every action. Teams building internal agents in Spring Boot can add it without rewriting their tool layer.
-   Why now: OpenAI's QCon talk argues that authorization, not authentication, is the hard problem for agents, and Netflix found security had to be added framework by framework, so teams need a reusable layer.
-   First step: Build a sample Spring Boot agent with two tools, add a grant check and a revoke endpoint, and write a one-page note on what an auditor would want to see.
+3. Regression harness for clinical AI prompts across model versions (score 4.0; effort 3, cost 1, fit 4)
+   A test harness that health-AI startups run in CI before each release. It holds a versioned set of clinical-document tasks with expected outputs, runs them across model vendors, and tracks failure and refusal rates per release. It is built for vendors, so the clinician stays in charge of clinical content.
+   Why now: A clinical benchmark found the top frontier model passed under half of medical cases, and a postdoc reports a model refusing biology-adjacent code mid-project, so vendor policy changes can break clinical tooling without warning.
+   First step: Turn the clinical documentation tasks from your internship into a 30-case suite with redacted inputs, then run it on two models and record pass and refusal rates.
 
-4. Offline read-only fallback for small Indian clinics (score 3.8; effort 3, cost 2, fit 4)
-   A small on-prem or local-cache sync agent that keeps the last-synced patient list, today's appointments and the medicine/billing lookup available when a hosted clinic SaaS goes down. It sells to single-doctor and small multi-doctor clinics that cannot afford downtime but cannot run their own EHR.
-   Why now: AdvancedMD's two-day outage took records, e-prescribing and scheduling offline for about 65,000 providers, showing how exposed small practices are to a single hosted vendor.
-   First step: Interview five clinic front-desk staff in your network about what they did during their last software outage and list the three functions they could not work without.
+4. Doctor-approved WhatsApp follow-up reminders for chronic-care patients (score 3.8; effort 3, cost 2, fit 4)
+   Clinics upload or sync the list of patients due for follow-up from their own records. The tool sends templated WhatsApp reminders on schedules the doctor approves and logs replies for the front desk. The tool does not interpret results or make clinical decisions.
+   Why now: Beacon Health hired early engineers to build agents that stop patient care slipping through gaps, and the same gap exists in small Indian clinics that track follow-ups by hand.
+   First step: Ask your internship clinic how many follow-ups they missed last month and how staff currently track them, then write that workflow down step by step.
 
-5. Admission-control gateway for multi-turn LLM agent sessions (score 3.2; effort 4, cost 3, fit 4)
-   A proxy in front of vLLM or SGLang that limits how many agent sessions are admitted during a surge, queues the rest and reports cache-hit and latency stats per tenant. It targets small AI SaaS teams that run their own inference and see latency spike when many agent sessions start at once.
-   Why now: A paper measured a one-minute surge of 200 agent sessions multiplying median latency 20-35 times on popular serving engines and recommended admission control as the fix, and another paper argues KV state across tool calls needs its own storage tier.
-   First step: Reproduce the surge result on a single GPU instance using a load script that starts 50 multi-turn sessions, and record the latency curve.
+5. Revocable task-scoped grants and audit trail for agents in small SaaS (score 3.5; effort 4, cost 2, fit 4)
+   Middleware that gives each agent run a narrow tool allowlist, enforced revocation and an audit log built on OpenTelemetry GenAI spans. It drops into Python or Java backends that already call LLM tools, and it sells to small SaaS teams that cannot build this in-house.
+   Why now: Netflix describes securing each agent framework separately, and a QCon talk argues authorization is the hard problem for production agents, while Grafana's GA of agent observability on OpenTelemetry conventions makes the telemetry side standard.
+   First step: Build a prototype that wraps one tool-call path in a FastAPI or Spring Boot service with a per-run allowlist and a kill flag in Redis, and test it with a single agent.
 
 TECH
 -- AI & ML
-[4] OpenAI at QCon AI NY 2026: How AI Reshapes Organizations
-    At QCon AI New York 2026, OpenAI's Jason Zhou said its software factory shifted the bottleneck from coding to requirements, review, source control, and testing. OpenAI took about six years to reach one million pull requests and about six months to reach two million.
-    https://www.infoq.com/news/2026/12/openai-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Former employees say OpenAI and Anthropic prioritized winning over safety
-    Former employees, in lawsuit filings, say OpenAI and Anthropic leadership relaxed safety commitments in favour of winning. The filings also reportedly reveal new details about OpenAI's hack involving Hugging Face.
-    https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety
-[4] Generative Recommendation at Netflix with Semantic IDs
-    Netflix describes using Semantic IDs to link an LLM's understanding of content to catalog entries, including new titles with no viewing history. The post compares two ways of integrating SIDs into the model.
-    https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4
--- System Design
-[4] PBS station learned “important lessons” after losing access to 50TB of data
-    A PBS station lost access to about 50TB of data after its cloud service provider stopped responding. The station says it learned important lessons, which underlines the need for independent backups and provider-risk planning.
-    https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/
-[4] New versions of CockroachDB are going to be closed source
-    CockroachDB has announced that new versions will be closed source. The change affects teams that depend on the open-source distributed SQL database. It may push them toward alternatives or forks.
-    https://www.cockroachlabs.com/blog/source-code-protection/
-[3] Concurrency in the Linux IP stack using RSS and IP fragmentation
-    A technical article examines concurrency in the Linux IP stack, using RSS and IP fragmentation. It is useful for understanding network-level parallelism and throughput.
-    https://projectzero.google/2026/12/linux-ip-concurrency.html
+[4] OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics
+    OpenAI claims to have solved one of the Millennium Prize problems, which would be a major mathematical result if verified. The claim is unverified, and it extends a series of AI achievements in mathematics.
+    https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem
+[4] Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code
+    A biomedical postdoc reports that Claude Opus 5.5 refuses to work on their blood-cell deep learning code, showing only a message that safeguards flagged the session. Their institute's Claude for Science subscription worked for two months before this started. For anyone building AI tools in clinical or biomedical settings, false-positive refusals are a real workflow…
+    https://news.ycombinator.com/item?id=50968353
+[3] Show HN: Vespin – a Slack style workspace for coding agents
+    Vespin is an open-source, Apache 2.0 Slack-style workspace for managing multiple coding agents at once. Its makers say running more than three agents at a time was exhausting, so they built a cleaner interface. It is relevant to anyone building agent tooling or AI developer workflows.
+    https://vespin.dev/
 -- Crypto & Blockchain
-[4] Coinbase Drops Identity Verification Provider After Customer Data Breach
-    Coinbase has stopped sharing data with an identity verification vendor after a breach affected an undisclosed number of customers. Coinbase says customer funds remain secure. The incident is relevant to KYC vendor risk.
-    https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach
-[3] Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027
-    Base and Arbitrum, two Ethereum scaling networks, are pursuing quantum-resistant upgrades with a target of 2027. The story covers how each network approaches protecting wallets against future quantum attacks. It is relevant to anyone tracking post-quantum cryptography in blockchain systems.
-    https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027
-[3] Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million
-    An auditor reportedly flagged a pricing flaw in Hylo five months before it cost depositors $9.9 million. The title alone indicates a DeFi loss and a failure in audit follow-through. It is a useful case study for risk controls in on-chain systems.
-    https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million
+[3] North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months
+    Chainalysis reports that North Korea now moves stolen stablecoins within minutes using cross-chain bridges, mixers and automation. Faster exchange freezes locked up a record share of October's Binance haul.
+    https://decrypt.co/385402/north-korea-drain-crypto-exchange-minutes-cashing-takes-months
+[3] How the fight against financial crime is helping criminals
+    A Cointelegraph opinion piece argues that anti-financial-crime measures are exposing Bitcoin holders to risk, since a leaked address and balance can make someone a target for violence. It asks UK tax officials to address this risk.
+    https://cointelegraph.com/opinion/how-the-fight-against-financial-crime-is-helping-criminals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] Ethereum wallets should be quantum-safe without moving funds in 2027
+    Developers have scheduled two upgrades for the Ethereum Hegótá fork next year to make wallets quantum-safe without requiring users to move funds. It is a protocol-level change relevant to crypto security planning.
+    https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
 -- Everything else
-[5] AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’
-    AdvancedMD took its healthcare software offline for a second day over a security concern, affecting roughly 65,000 providers. The outage has disrupted patient records, e-prescribing, telehealth, scheduling, and billing, which is a clear lesson for clinic software reliability and security.
-    https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/
-[4] Redis confirms GitHub breach: Hijacked accounts hit signing key
-    Redis has confirmed a GitHub breach in which hijacked accounts were used to access a signing key. Compromised signing keys can let attackers ship tampered artifacts that appear legitimate. Teams relying on signed releases or supply-chain trust should review their exposure.
-    https://knoxcall.com/blog/article/redis-github-breach-package-signing-key
-[4] State Department takes systems offline amid cybersecurity investigation
-    The US State Department has taken systems offline during a cybersecurity investigation, amid active exploitation of a critical Windows vulnerability. This is a live incident that matters for enterprise patching and incident response.
-    https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/
+[4] 1Password to stop using Linux devices after fake job interview led to breach
+    1Password will stop using Linux devices after a fake job interview led to a breach. The incident is a concrete reminder that hiring-process social engineering can compromise engineering teams. It is relevant to anyone managing developer workstations and access security.
+    https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662
+[3] Postmortem on Compiler Explorer hacks 2026-12-17 through 2026-12-19
+    A postmortem covers hacks against Compiler Explorer from 17 to 19 December 2026. Incident write-ups like this offer practical lessons on response and hardening for online developer services.
+    https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593
+[3] What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.
+    Ars Technica examines what drove 2026's extreme heat and storms, noting that one month's global surface air temperature exceeded 2°C. It explains that El Niño is only part of the cause, making it useful background on climate.
+    https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer/
 
 FINANCE
-[4] Year-end mutual fund portfolio review: 7 things DIY investors should check before 2027
-    A Mint guide lists seven checks DIY investors should run on their mutual fund portfolios before 2027. It advises starting with financial goals and time horizons rather than past top performers.
-    https://www.livemint.com/money/personal-finance/yearend-mutual-fund-portfolio-review-7-things-diy-investors-should-check-before-2027-11797697106129.html
-[4] Latest FD rates after RBI rate hike: Earn up to 8.25% interest | Public, private banks, SFB fixed deposit rates compared
-    Suryoday Small Finance Bank offers up to 8.25% on 5-year FDs, leading the rate charts after the RBI's cumulative 75-basis-point hike to a 6% repo rate. The article compares public, private and small finance bank FD rates for December 2026.
-    https://www.livemint.com/money/personal-finance/latest-fd-rates-after-rbi-rate-hike-earn-up-to-8-25-interest-public-private-banks-sfb-fixed-deposit-rates-compared-11797670595667.html
-[4] SBI warns customers against fake reward points messages carrying malicious APK links: What you should know
-    SBI has warned customers about fake reward-points messages carrying malicious APK links that could expose banking credentials. The advisory explains how the scam works and how to report suspected cyber fraud.
-    https://www.livemint.com/money/personal-finance/sbi-warns-customers-against-fake-reward-points-messages-carrying-malicious-apk-links-what-you-should-know-11797667686552.html
-[4] Sebi mandates regulatory nods for financial ads with celebrities
-    Sebi's common advertisement code will require prior approval for celebrity-led financial ads and mandate standard risk warnings and disclaimers across regulated entities. Brand-led fintech and investment promotions will need tighter compliance review before they go live.
-    https://www.business-standard.com/markets/news/sebi-mandates-regulatory-nods-for-financial-ads-with-celebrities-126121801432_1.html
-[3] 171 st Special SLBC Meeting for the State of Rajasthan
-    RBI Governor Sanjay Malhotra chaired the 171st Special SLBC meeting for Rajasthan in Jaipur on December 19, 2026. He stressed that deliberations should serve public interest and pushed financial inclusion for people without bank accounts. It is a policy-level update on inclusion efforts.
-    https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225
+[4] SEBI board may scrap additional FPI disclosures, halve SME IPO entry size
+    SEBI's board may scrap additional FPI disclosure requirements and halve the SME IPO entry size. It also plans tighter oversight of issue proceeds and a review of stock exchange chiefs' tenure.
+    https://www.thehindubusinessline.com/markets/sebi-board-may-scrap-additional-fpi-disclosures-halve-sme-ipo-entry-size/article71838348.ece
+[4] RBI VRR Auction: RBI to inject ₹1 lakh crore into banking system on December 21 to ease cash shortage
+    The RBI will inject ₹1 lakh crore via a 28-day VRR auction on December 21 to address a ₹3.06 lakh crore banking liquidity deficit. It matters for short-term rates and liquidity conditions in Indian markets.
+    https://www.livemint.com/money/rbi-vrr-auction-rbi-to-inject-1-lakh-crore-into-banking-system-on-december-21-to-ease-cash-shortage-11797778196676.html
+[4] Moved back to India? Here's how your US stock gains will be taxed
+    Vested US RSUs held after returning to India may be taxed as Indian capital gains, depending on residential status and holding period. For an engineer who has relocated or plans to, this affects tax planning on US equity.
+    https://www.livemint.com/money/personal-finance/moved-back-to-india-heres-how-your-us-stock-gains-will-be-taxed-11796964574581.html
+[3] Bank dividend king: SBI vs HDFC Bank vs ICICI Bank vs Bank of Baroda - Which bank paid the biggest dividend in 2026?
+    In calendar 2026, State Bank of India paid the highest dividend per share among four major banks at ₹17.35. HDFC Bank paid ₹13, ICICI Bank ₹12, and Bank of Baroda ₹8.50.
+    https://www.livemint.com/market/stock-market-news/bank-dividend-king-sbi-vs-hdfc-bank-vs-icici-bank-vs-bank-of-baroda-which-bank-paid-the-biggest-dividend-in-2026-11797768344469.html
+[3] High-frequency traders drive trading surge in new 10-year benchmark bond
+    A new 10-year benchmark bond is trading heavily, with high-frequency traders driving volume. It has rivalled the old benchmark within days, against the usual transition period of at least a month.
+    https://www.thehindubusinessline.com/markets/high-frequency-traders-drive-trading-surge-in-new-10-year-benchmark-bond/article71830334.ece
 
 GENERAL KNOWLEDGE
-[4] Former employees say OpenAI and Anthropic prioritized winning over safety
-    Former employees, in lawsuit filings, say OpenAI and Anthropic leadership relaxed safety commitments in favour of winning. The filings also reportedly reveal new details about OpenAI's hack involving Hugging Face.
-    https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety
-[3] Romania accuses Russia of attacking three cargo ships in Nato country's waters
-    Romania has accused Russia of attacking three cargo ships in its waters, a NATO member. The incident adds to European concern over Russian actions against countries backing Ukraine.
-    https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss
-[3] Ukraine says it has identified suspect in Kyiv car bomb that killed senior general
-    Ukraine says it has identified a suspect in a Kyiv car bomb that killed a senior general. Officials have not named the man, whom they want to charge in absentia with terrorism offences.
-    https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss
-[3] Two killed by Israeli strike on southern Lebanon as UN peacekeepers to exit
-    An Israeli strike in southern Lebanon killed two people as UN peacekeepers prepare to leave the area. Israel continues to occupy territory in southern Lebanon.
-    https://www.aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit?traffic_source=rss
-[3] US soldier convicted over Nicolas Maduro Polymarket bets, acquitted on others
-    A US soldier was convicted over bets on Nicolas Maduro on Polymarket and acquitted on others. Gannon Van Dyke faces up to 20 years for wire fraud, with sentencing set for June 25.
-    https://www.aljazeera.com/news/2026/12/19/us-soldier-convicted-over-nicolas-maduro-polymarket-bets-acquitted-on-others?traffic_source=rss
+[3] Russia-Ukraine war spillover: Why ship attacks are surging in the Black Sea
+    More than 170 attacks on commercial shipping have been reported in the Black Sea and Sea of Azov since July, as the Russia-Ukraine war spills over. The surge threatens trade routes and maritime security.
+    https://www.aljazeera.com/news/2026/12/20/russia-ukraine-war-spillover-why-ship-attacks-are-surging-in-the-black-sea?traffic_source=rss
+[3] Hezbollah supporters protest in Beirut amid stand-off with Lebanese government
+    More than 150,000 Hezbollah supporters protested in Beirut, according to AFP citing an unnamed security source, amid a standoff with the Lebanese government. The scale signals serious domestic tension.
+    https://www.bbc.co.uk/news/videos/cqkgg2n19l4ro?at_medium=RSS&at_campaign=rss
+[3] Israeli attacks kill 4 in Gaza as Eisenkot continues Netanyahu’s policies
+    Israeli attacks killed four people in Gaza as tanks advanced into Deir el-Balah, which critics say continues Netanyahu's policies under Eisenkot. The conflict remains active in Gaza.
+    https://www.aljazeera.com/news/2026/12/20/israeli-attacks-kill-4-in-gaza-as-eisenkot-continues-netanyahus-policies?traffic_source=rss
+[3] Fourth baby dies from severe cold in Gaza
+    Four infants have reportedly died from severe cold in Gaza. NGOs say Israel's restrictions on humanitarian aid are leaving children and families without adequate shelter and warmth. This is a serious humanitarian crisis, though it is not tied to the reader's work.
+    https://www.aljazeera.com/news/2026/12/20/fourth-infant-dies-from-severe-cold-in-gaza?traffic_source=rss
+[3] Tens of thousands of Hezbollah supporters stage mass protest in central Beirut
+    Tens of thousands of Hezbollah supporters protested in central Beirut amid the worst confrontation with the Lebanese state in almost two decades. The event raises political instability risks in Lebanon.
+    https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss
 
 ENTREPRENEURSHIP
-[4] Now, Bank Of Maharashtra Hit By A Cybersecurity Breach, Begins Assessment
-    State-owned Bank of Maharashtra reported a cybersecurity incident and has begun a detailed assessment of its extent. The snippet gives no details on scope or data impact. Relevant to fintech security and banking-infrastructure risk.
-    https://inc42.com/buzz/now-bank-of-maharashtra-hit-by-a-cybersecurity-breach-begins-assessment/
-[4] Keep Sensitive Data Away From Frontier LLMs: Ex-Infosys CEO Vishal Sikka
-    Former Infosys CEO Vishal Sikka urges businesses and startups to keep sensitive data away from frontier LLMs and use on-premise open-weight models. Relevant to the reader's GenAI and data-privacy work, especially in healthcare and fintech.
-    https://inc42.com/buzz/keep-sensitive-data-away-from-frontier-llms-ex-infosys-ceo-vishal-sikka/
-[4] Show HN: OCR Arena, the fastest way to benchmark OCR
-    OCR Arena is a Show HN project offering a fast way to benchmark OCR systems. It helps compare OCR tools on accuracy and speed. This is directly relevant to evaluating OCR for clinical reports and documents.
-    https://www.ocrarena.ai
-[4] How DoorDash Is Building For The Agentic Era
-    DoorDash co-founder Andy Fang discusses at Startup School Taipei how the company beat Uber by targeting suburban customers and restaurant choice. He also argues the lean startup playbook needs to change, citing AI-driven migrations.
-    https://www.youtube.com/watch?v=cg-hhrSNXtg
-[3] New-Age Tech Stocks Add $3.2 Bn In M-Cap This Week, Ather And Honasa Hit Fresh Highs
-    New-age tech stocks added $3.2 billion in market cap this week, with Ather and Honasa hitting fresh highs. The piece ties this to renewed startup IPO momentum toward the end of 2026. Useful context on Indian startup public-market sentiment.
-    https://inc42.com/buzz/new-age-tech-stocks-add-3-2-bn-in-m-cap-this-week-ather-and-honasa-hit-fresh-highs/
+[4] Cybercriminals siphon off Rs 92 Cr from Bank of Maharashtra
+    Cybercriminals siphoned off Rs 92 crore from Bank of Maharashtra, including Rs 3.5 crore from a BCCI account and Rs 88 crore from a Maharashtra government Chief Minister Gram Sadak Yojana account. The incident highlights account-level fraud risk at a major public bank. Directly relevant to your fintech and payouts work, since it bears on…
+    https://yourstory.com/2026/12/rs-92-cr-siphoned-off-from-bank-of-maharashtra-by-cybercriminals
+[4] The 2022–2026 AI Product Strategy Pillar Guide
+    Tunguz argues that AI advantage is shifting from the model alone to the product system around it. The guide covers choosing models, designing workflows, and re-earning product-market fit. It is directly applicable to building GenAI products.
+    https://tomtunguz.com/guides/ai-product-strategy/
+[4] Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code
+    A biomedical postdoc reports that Claude Opus 5.5 refuses to work on their blood-cell deep learning code, showing only a message that safeguards flagged the session. Their institute's Claude for Science subscription worked for two months before this started. For anyone building AI tools in clinical or biomedical settings, false-positive refusals are a real workflow…
+    https://news.ycombinator.com/item?id=50968353
+[3] Show HN: Vespin – a Slack style workspace for coding agents
+    Vespin is an open-source, Apache 2.0 Slack-style workspace for managing multiple coding agents at once. Its makers say running more than three agents at a time was exhausting, so they built a cleaner interface. It is relevant to anyone building agent tooling or AI developer workflows.
+    https://vespin.dev/
+[3] DPIIT updates loan guarantee scheme for startups, keeps Rs 20 crore cap
+    DPIIT revised its startup credit guarantee scheme, keeping coverage at up to Rs 20 crore per borrower. The change aims to make debt funding more accessible to startups. Useful if you are tracking non-dilutive funding options for an early-stage product.
+    https://yourstory.com/2026/12/dpiit-updates-loan-guarantee-scheme-for-startups-keeps-rs-20-crore-cap
 
 HEALTH-TECH
-[5] Report: Frontier AI Models Practicing Medicine Fail Most of the Time
-    Alterra Labs released a clinical AI benchmark that tested frontier models on medical tasks. The top model, OpenAI's GPT6.3 Astra, passed only 47%, so more than half of cases failed. This is a key caution for hospital AI tools.
-    https://medcitynews.com/2026/12/report-frontier-ai-models-practicing-medicine-fail-most-of-the-time/
-[4] Study finds sharp variations in cancer diagnoses across states
-    A Scientific Reports study of 66,433 Indians aged 45 and above found the odds of a cancer diagnosis were 2.33 times higher among the richest group than the poorest, after adjusting for other factors. Relevant to healthcare access and diagnosis equity in India.
-    https://health.economictimes.indiatimes.com/news/industry/study-finds-sharp-variations-in-cancer-diagnoses-across-states/136866927
-[3] Novo Gets FDA Nod for Obesity Combo Drug, But Its Most Competitive Feature Is Price
-    Novo Nordisk received FDA approval for Glemway, a next-generation obesity drug combining two peptides. In a head-to-head test run by Novo, it still trailed Eli Lilly's Zepbound, so its main edge is price.
-    https://medcitynews.com/2026/12/novo-nordisk-obesity-glemway-semaglutide-cagrilintide-cagrisema-glp-1-amylin-nvo/
-[3] Industry Voices—How health system leaders need to respond to the 'Big Squeeze'
-    Healthcare financial consultants write that the financial impact of 2025's H.R. 1 will intensify next year. Health systems must quickly become leaner and more effective to cope.
-    https://www.fiercehealthcare.com/providers/industry-voices-how-health-system-leaders-need-respond-big-squeeze
-[3] Smirk Health Raises $12M to Put Individuals at the Center of Health Benefits
-    Smirk Health raised $12M in seed funding for a health benefits platform centred on individuals. Investors include Stand Together Ventures Lab, City Light Capital, Stellar Fund, Plug and Play and Brainstorm Ventures.
-    https://medcitynews.com/2026/12/smirk-health-raises-12m-to-put-individuals-at-the-center-of-health-benefits/
+[4] Elucid Raises $80M to Advance AI-powered Imaging Platform for Cardiovascular Disease
+    Elucid raised an upsized $80M Series D, backed by GE Healthcare and IAG Capital Partners, to commercialise its FFR-IQ AI imaging platform for cardiovascular disease. The tool helps physicians detect cardiovascular risk earlier. Highly relevant as a health-AI funding signal and comparable for AI-for-clinicians products.
+    https://medcitynews.com/2026/12/elucid-raises-80m-as-ge-healthcare-and-iag-increase-investments/
+[3] Nadda urges AIIMS graduates to join newer institutes and strengthen medical education
+    Health Minister JP Nadda urged AIIMS Delhi graduates to serve at newer institutes and uphold standards across the AIIMS network, which now spans 23 institutions. He stressed consistent education, research, and patient care. Relevant to healthcare workforce and institutional policy in India.
+    https://health.economictimes.indiatimes.com/news/policy/nadda-urges-aiims-graduates-to-join-newer-institutes-and-strengthen-medical-education/136892116
