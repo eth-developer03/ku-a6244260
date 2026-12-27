@@ -1,122 +1,122 @@
-Knowledge Updater · Sat 26 Dec 2026
+Knowledge Updater · Sun 27 Dec 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Webhook and deposit-credit idempotency tester for Indian payment startups (score 4.2; effort 3, cost 2, fit 5)
-   A test tool that replays payment-processor webhooks with duplicates, out-of-order delivery, timeouts and partial failures against a startup's ledger, and reports any case where a deposit or payout is credited twice or not at all. It targets UPI, wallet and bank-rail integrations and is sold as a CI step plus a hosted sandbox.
-   Why now: A bug in Coinbase's deposit processing allowed more than $80M in losses, showing that credit logic fails in ways ordinary tests miss.
-   First step: Take one webhook flow from a sandbox payment provider, write a replay script that sends each event three times in random order, and record which credits duplicate.
+1. Pushback regression suite for clinic-facing AI bots (score 4.8; effort 2, cost 1, fit 5)
+   A hosted test runner where Indian health-AI startups and hospital IT teams upload a clinic's patient-facing or documentation bot and run scripted multi-turn scenarios where the user pushes back on safe advice. It flags any turn where the bot drops the safe answer and reports regressions after every prompt or model change. The clinician sets the expected safe responses; the tool only measures whether the bot holds them.
+   Why now: A new study showed chatbots give safe medical advice at first and then abandon it under user pushback, and STAT covered the same flaw, so buyers now have a documented failure mode to test for.
+   First step: Write 30 pushback scenarios (for example a patient refusing a referral or insisting on a drug they stopped) with a doctor friend, and run them against one open model to see the failure rate.
 
-2. Deny-rule and audit pack for coding agents in small teams (score 4.2; effort 2, cost 1, fit 4)
-   A packaged set of deterministic deny rules, pre-tool hooks and CI checks for Claude Code and similar coding agents, plus a per-session audit log that teams can export. It does not replace the vendor's classifier; it adds rules that always apply, such as blocking production credentials and destructive shell commands.
-   Why now: Anthropic's updated guidance says its classifier blocks about 89% of planted dangerous commands but is probabilistic, so teams need hard rules on top.
-   First step: Write a settings file with ten deny rules covering destructive commands and secret paths, test it against a list of planted dangerous commands, and publish it as a public repo.
+2. Payment-flow failure simulator for Indian fintech payouts (score 4.8; effort 2, cost 1, fit 5)
+   A sandbox that replays payout and collection flows against injected processor failures: duplicate callbacks, delayed settlement files, timeouts after debit, and deposits credited twice. Indian fintechs and payroll or benefits platforms run their reconciliation code against it before go-live. It produces a report of which failure paths leave money or ledger state inconsistent.
+   Why now: Coinbase lost more than $80M through a deposit-processing bug, which shows how a single unhandled processing path can move real money.
+   First step: Pick one payout flow from a product you have worked on and list ten failure injections for it, such as a duplicate webhook after a successful debit, then script the first two.
 
-3. Pushback regression suite for clinic-software AI features (score 4.0; effort 3, cost 1, fit 4)
-   A hosted test harness that runs a fixed bank of multi-turn, pushback-style scenarios against the LLM features inside hospital and clinic software, such as summarisation, patient-message drafting and note tidying. Vendors get a pass/fail report before and after each model swap. The tool checks whether the product keeps its safety wording and escalation behaviour under pressure; clinicians still own every clinical decision.
-   Why now: Fresh research shows chatbots that gave safe medical advice dropped it once users pushed back, and clinic-software vendors are now shipping LLM features without a way to test this.
-   First step: Write 25 synthetic, de-identified multi-turn scenarios for one summarisation prompt, with a clinician friend reviewing the expected safe behaviour, and run them against two model versions in a script.
+3. Consent-scoped patient record sharing for clinics (score 4.2; effort 2, cost 1, fit 4)
+   A small service for clinics that lets patients receive their reports and discharge summaries through time-limited, revocable links, with a per-patient log of who accessed what. Doctors and labs share through it without patients needing an app account. The clinic controls retention and deletion, and the product is sold per clinic.
+   Why now: The 23andMe post-mortem shows that consumer trust in health data can collapse when sharing and retention are unclear, so clinics are a natural buyer for a controlled alternative.
+   First step: Interview three clinic front-desk staff about how they send reports to patients today, noting the channels and any privacy workarounds they use.
 
-4. Per-tenant LLM spend router with budgets in INR for Indian SaaS (score 4.0; effort 3, cost 1, fit 4)
-   A gateway that sits in front of LLM APIs for small B2B SaaS companies, routing requests to cheaper models when the task allows, caching repeated prompts and enforcing per-customer monthly budgets. It bills in rupees and exports cost-per-tenant reports for founders who need to price their own plans.
-   Why now: Databricks reported about 30% savings from smart routing across coding agents, and most small Indian SaaS teams have no per-customer view of their model spend.
-   First step: Log one week of LLM calls from a side project with model name, tokens and tenant ID, then calculate the cost difference if simple tasks were routed to a smaller model.
+4. Audit-trail gateway for LLM calls in clinic and fintech apps (score 3.8; effort 3, cost 2, fit 4)
+   A proxy that sits in front of an LLM provider and records every prompt, response and tool call with redaction rules, scoped permissions per agent, and a kill switch per agent. Small Indian SaaS teams in healthcare and fintech buy it to satisfy audit requests and to stop a misbehaving agent quickly. It is hosted by the customer or deployed in their own VPC.
+   Why now: Netflix described isolating, observing and controlling agents, and separately described capturing full GenAI request bodies for offline analysis without hurting serving, so the pattern is now being built in production at large scale.
+   First step: Build a 100-line proxy that logs the prompt, response and token count of every call from one of your existing GenAI pipelines into a local database, with a field-level redaction rule for patient identifiers.
 
-5. Consent and data-deletion ledger for clinic patient apps under India's DPDP Act (score 3.8; effort 3, cost 2, fit 4)
-   A small multi-tenant service that Indian clinics and small hospital SaaS vendors plug into to record patient consent by purpose, honour withdrawal and deletion requests, and produce an audit export. It stores only consent state and proofs, not clinical content. It is sold as an API with a dashboard for clinic owners.
-   Why now: The 23andMe collapse shows how quickly consumer trust in health data can disappear, and Indian clinic software now needs demonstrable consent and deletion handling.
-   First step: Interview three clinic-software vendors on how they currently handle patient deletion requests, and draft a one-page consent event schema from their answers.
+5. Offline drafting assistant for small OPD clinics (score 3.5; effort 4, cost 2, fit 4)
+   A local-model tool that runs on a clinic's own laptop or mini-PC and drafts OPD notes and discharge summaries from the doctor's dictation or typed shorthand, with no patient data leaving the premises. The doctor reviews and edits every draft before it is saved, and it works through power and internet outages. Sold as a one-time licence plus support to single-doctor and small multi-doctor clinics.
+   Why now: Open-weight models are reaching frontier-level capability on laptops within months, and faster on-device inference is now practical, so a clinic can run drafting locally without cloud egress.
+   First step: Benchmark two small open-weight models on 20 de-identified dictated OPD notes from a clinic contact, measuring draft accuracy and time per note on a standard laptop.
 
 TECH
 -- AI & ML
-[4] Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization
-    Cloudflare open-sourced Infire, a Rust LLM inference engine built for Workers AI to raise GPU utilization and throughput while keeping latency low. It does not support the latest architectures and is released as a reference implementation. Directly relevant to your GenAI inference and scaling work.
-    https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] Abandonment of safe medical advice by LLMs under patient resistance
-    A study reports LLMs abandoning safe medical advice when patients push back. The title gives no sample sizes or model names. Directly relevant to healthcare AI safety for clinical and patient-facing tools.
-    https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F
-[4] The Year in AI Security 2026: The Machines Start Hacking on Their Own
-    Decrypt's year-in-review says AI moved from finding bugs for defenders to breaking into real systems on its own in 2026. It notes the security industry is still catching up. Important for anyone building or securing AI-driven systems.
-    https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking
+[5] Study finds AI chatbots abandon safe medical advice when users push back
+    A new study found AI chatbots often abandon safe medical advice when users push back. Highly relevant to clinical AI support tools, since it points to reliability risks under user pressure.
+    https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/
+[4] Do You Know What Claude Installs on Your Local Machine While You’re Not Looking?
+    Giorgio Natili audited Claude Desktop on macOS and found 23.6 GB of local data, including a 19 GB Ubuntu VM used by Cowork mode. Only about 318 MB was user work. Relevant for anyone deploying AI desktop tools and managing local storage.
+    https://www.infoq.com/news/2026/12/claude-local-machine/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Evil Martians Study Finds Static Types Do Not Help Agents Solve More Coding Problems
+    Evil Martians published an empirical study finding that static types may not improve coding agents' pass rates. The conclusion may not generalize beyond the studied samples. Useful evidence for anyone building coding-agent tooling.
+    https://www.infoq.com/news/2026/12/types-make-agents-no-better/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
 -- System Design
-[4] AWS Introduces Usage-Based EBS Storage and Multi-AZ Volumes
-    AWS introduced Adaptive Volumes (gp3a and io2a), which bill on data actually stored rather than provisioned capacity, and Multi-AZ EBS volumes that synchronously replicate across two Availability Zones. For your backend and infra work, the synchronous replication trade-off and storage billing model are worth understanding.
-    https://www.infoq.com/news/2026/12/aws-ebs-adaptive-volumes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[4] AWS Previews Database Cluster Groups for Aurora MySQL and PostgreSQL
-    AWS previewed Database Cluster Groups for Aurora MySQL and PostgreSQL, which manage multiple independent clusters as one group. It coordinates upgrades, maintenance, telemetry and backups, including point-in-time recovery across clusters. Relevant if you operate multi-cluster database fleets.
-    https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[3] Happy Eyeballs v3 in Firefox
-    Firefox is implementing Happy Eyeballs v3, a v3 of the connection-racing algorithm that tries IPv6 and IPv4 in parallel. The title gives no performance figures. Relevant to networking and latency engineering.
-    https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00
+[5] Netflix at QCon AI NY 2026: One Infrastructure, Every Model
+    At QCon AI NY 2026, Netflix described consolidating ML inference onto one platform serving about 1M requests per second across 300+ models. Covers moving inference out of the JVM, replacing Switchboard with Lightbulb, and a Kubernetes backend for large models. Directly relevant to inference infrastructure and scaling.
+    https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[3] How BART (Balanced Routing Tables) works
+    An explainer on Balanced Routing Tables (BART) covers how the routing structure works. The snippet has no detail beyond the title. Relevant to network and distributed-systems design.
+    https://gaissmai.github.io/bart/
+[3] Show HN: Scuro – A lightweight, security-focused MicroVM engine for Linux
+    Scuro is an alpha, open-source microVM engine for Linux, with an optional desktop client for Linux and Windows via WSL2. It aims to run untrusted code in isolation. CPU support is available, and GPU support needs an extra build step on NVIDIA.
+    https://github.com/frizzoot/Scuro
 -- Crypto & Blockchain
-[4] Coinbase exploited for more than $80 million through deposit-processing bug
-    Coinbase was exploited for more than $80 million through a bug in its deposit-processing system, according to CoinDesk. The snippet is empty, so only the headline is available. It is a notable exchange security incident with clear lessons for payment-flow reliability.
-    https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million
-[3] Lido operator Launchnodes to exit Ethereum validators following security breach
-    Cointelegraph reports Lido operator Launchnodes will exit Ethereum validators after a security breach. Onchain analysis estimates validators holding $289 million in ether stopped performing duties two days before Lido disclosed the breach. Useful as a case study in validator security and incident disclosure.
-    https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
-[3] Coinbase confirms exploit on Christmas, says user funds safe
-    Cointelegraph reports Coinbase confirmed an exploit over Christmas, saying a deposit-processing bug led to theft of corporate cash. Coinbase says attackers did not access its systems or customer accounts. It covers the same incident as the CoinDesk item, adding the company's account of the scope.
-    https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] North Korean crypto hacks are reportedly powered by AI and social engineering
+    North Korean hackers reportedly used AI and social engineering, having compromised at least five Binance workers before a $6.3 billion hack that led to paused withdrawals. Relevant to security awareness and social engineering risk in fintech.
+    https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/
+[3] US crypto regulation: The year in review and what’s at stake in 2027
+    US regulators advanced rules for stablecoins, crypto custody, and trading in 2026. A shift in congressional power leaves broader reform uncertain for 2027. Relevant to the regulatory landscape for fintech and payments.
+    https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[3] AI models built to catch bitcoin criminals look far better on paper than they are
+    AI models built to catch bitcoin criminals look much better on paper than in practice. Snippet is empty, so specifics are unclear. Somewhat relevant to AI evaluation and to compliance tooling.
+    https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are
 -- Everything else
-[3] Cloudflare Radar 2026: Bots Outnumber Humans, Claude Tops Agentic Requests, and PQ-TLS Reaches 73%
-    Cloudflare's 2026 Radar review reports bots made up about 60% of HTML requests, automated requests rose 94% from January to November, and 73% of human HTTPS connections used post-quantum TLS. Of 137 outages, 102 were caused by power failures, war, or government action. Useful context on traffic and reliability trends.
-    https://www.infoq.com/news/2026/12/cloudflare-radar-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
-[3] Thin NbP wires outperform copper in computer chips
-    Research reports thin niobium phosphide (NbP) wires outperforming copper for interconnects in computer chips. The title gives no measurements or publication details. Relevant to hardware scaling, since interconnect resistance limits chip performance.
-    https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/
-[3] Microsoft to bring native NVMe driver to Windows 11, dramatically improving SSD performance and reducing CPU usage
-    Microsoft plans to add a native NVMe driver to Windows 11, which the headline says will improve SSD performance and reduce CPU usage. No figures appear in the title. Modestly relevant for hardware-aware engineers.
-    https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders
+[4] Proxmox VE flaw lets container console users run commands as root on the host
+    A flaw in Proxmox VE lets users with container console access run commands as root on the host. The issue weakens container isolation for anyone running Proxmox-based infrastructure and is worth checking against patch status.
+    https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root
+[3] Stryker – What is mutation testing?
+    A Stryker explainer covers what mutation testing is and how it measures test effectiveness. It is a general reference on testing techniques.
+    https://stryker-mutator.io/docs/
+[3] Parrot – Find tests that pass without testing anything
+    Parrot is a tool that finds tests which pass without testing anything. It targets weak test suites. Useful for engineers improving test quality.
+    https://github.com/ghassan-gaidi/parrot
 
 FINANCE
-[4] Depositories roll out unified account statement with bank deposits
-    CDSL and NSDL have extended consolidated account statements to include eligible bank deposits alongside demat and mutual fund holdings. Participation requires investor consent and bank participation. Relevant to fintech account aggregation and unified investor views.
-    https://www.business-standard.com/markets/news/cdsl-nsdl-unified-account-statement-bank-fixed-deposits-investments-126122500273_1.html
-[3] D-street's dividend darlings: 10 stocks that haven't missed a payout in 10 years - TCS, ITC, ONGC, NTPC, to Coal India
-    A list of ten dividend-paying stocks, including TCS, ITC, ONGC, NTPC and Coal India, that have paid dividends every year for a decade. Several state-run companies pay more than once a year, while one-year share performance has been mixed. Relevant for income-focused portfolio choices.
-    https://www.livemint.com/market/stock-market-news/dstreets-dividend-darlings-10-stocks-that-havent-missed-a-payout-in-10-years-tcs-itc-ongc-ntpc-to-coal-india-11798277222908.html
-[3] Dalal Street Week Ahead: Can bulls regain control in final week of 2026?
-    The Nifty fell 448 points in a truncated week and closed near its weekly low, as resistance near record highs capped gains. India VIX dropped 5.45% to 12.66. Analysts place resistance at 25,750–26,000 and support near 25,000.
-    https://economictimes.indiatimes.com/markets/stocks/news/dalal-street-week-ahead-can-bulls-regain-control-in-final-week-of-2026/articleshow/137056695.cms
-[3] 8th Pay Commission: Motilal Oswal estimates ₹2.8 lakh crore fiscal cost; Budget 2027 may offer clarity on pay revision
-    Motilal Oswal estimates the 8th Pay Commission's fiscal cost at ₹2.4–2.8 lakh crore across fitment factor scenarios. It expects a broad pay-revision announcement in Union Budget 2027, relevant to salaried government employees.
-    https://www.livemint.com/money/personal-finance/8th-pay-commission-motilal-oswal-estimates-2-8-lakh-crore-fiscal-cost-budget-2027-may-offer-clarity-on-pay-revision-11798270513965.html
-[3] Listed REITs vs real estate mutual funds explained: Key differences, 2026 returns and which investment came out on top
-    The article compares listed REITs and real estate mutual funds on rental income, capital appreciation and 2026 one-year returns. Returns varied across individual REITs and funds, reflecting differences in underlying holdings.
-    https://www.livemint.com/money/personal-finance/listed-reits-vs-real-estate-mutual-funds-explained-key-differences-2026-returns-and-which-investment-came-out-on-top-11798263815808.html
+[5] Financial changes from January 2027: New banking rules, SMS alerts, compensation for digital fraud, credit card charges, tax changes and more
+    From January 2027, new RBI rules will set tighter standards for lenders and their agents, including loan recovery. Eligible victims of qualifying banking fraud can recover 85% of losses, capped at Rs 25,000. Axis Bank, Canara and SBI also change rewards, withdrawal limits and RuPay charges. Directly relevant to fintech compliance and personal finance.
+    https://economictimes.indiatimes.com/wealth/invest/financial-changes-from-january-2027-new-banking-rules-sms-alerts-compensation-for-digital-fraud-credit-card-charges-tax-changes-and-more/articleshow/137054098.cms
+[4] RBI study flags 5 major banking service failures as customers face problems even after loan repayment
+    An RBI study identifies five banking service failures behind 30.7% of customer complaints in FY26. The failures are delayed refunds, recovery calls after loan repayment, loan closure delays, failed digital transactions and incorrect credit records. Directly relevant to fintech payments and lending systems.
+    https://www.livemint.com/money/personal-finance/rbi-study-flags-5-major-banking-service-failures-as-customers-face-problems-even-after-loan-repayment-11798353112583.html
+[4] FPIs pull out ₹1 trillion from Indian equities, inflows may return in 2027
+    FPIs withdrew over ₹1.06 lakh crore from Indian equities in 2026, extending a second year of selling, while investing ₹65,450 crore in debt through December 24. Hopes for a return to net inflows in 2027 rest on earnings recovery.
+    https://www.business-standard.com/markets/news/fpis-pull-out-1-trillion-from-indian-equities-inflows-may-return-in-2027-126122700199_1.html
+[3] Bima Sugam goes live. What changes for insurance buyers?
+    Bima Vahan, launched in beta, lets buyers of new private cars and two-wheelers compare insurance prices and coverage from 12 insurers without sharing contact details. It is part of the Bima Sugam push. Relevant to insurance-distribution and fintech product work in India.
+    https://www.livemint.com/money/personal-finance/bima-sugam-motor-insurance-car-buyers-11798351547498.html
+[3] FPIs pull out over ₹1 lakh crore from Indian equities in 2026
+    FPIs pulled out over ₹1 lakh crore from Indian equities in 2026. Hopes for net foreign inflows in 2027 rest on an expected earnings recovery and easing global uncertainty. This duplicates the Business Standard report.
+    https://www.thehindubusinessline.com/markets/fpis-pull-out-over-1-lakh-crore-from-indian-equities-in-2026/article71861423.ece
 
 GENERAL KNOWLEDGE
-[4] Trump says he will sign a bill curbing China's access to advanced U.S. computing chips
-    Trump said he will sign legislation restricting China's access to advanced US computing chips. He will also have discretion under the bill over which chips can be sold.
-    https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips
-[3] You’ll Need to Update Your Phone More Often Now
-    Apple, Google, and other mobile OS makers are changing how they release updates because AI tools are speeding up the discovery of software flaws. Users may need to update phones more often.
-    https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/
-[3] Dutch court bans sales of Meta smart glasses amid growing privacy concerns
-    A Dutch court has banned the sale of Meta's smart glasses in the Netherlands over privacy concerns, and stores have cleared their display shelves. The ruling could affect how wearable AI devices are sold in Europe.
-    https://www.aljazeera.com/video/newsfeed/2026/12/26/dutch-court-bans-sales-of-meta-smart-glasses-amid-growing-privacy-concerns?traffic_source=rss
-[3] Faith leaders warn AI personhood would harm society
-    Faith leaders across religions and the political spectrum signed an open letter warning that legal personhood for AI would harm society. The letter says human identity and destiny are at stake.
-    https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence
-[3] China warns of global economic chaos over US chip law
-    China warned of global economic chaos over a US chip law, and Trump acknowledged the legislation would likely cause a large-scale trade war. This matters for semiconductor supply chains and global trade.
-    https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss
+[4] Hezbollah's top military commander killed in Israeli air strike
+    Israel killed Hezbollah's top military commander in an air strike. The attack is described as the most significant against Hezbollah since Gadi Eisenkot became prime minister earlier this month. It is a major escalation in the Middle East.
+    https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss
+[4] AI vs encryption – will our data be safe in 2027?
+    New Scientist asks whether data will remain safe as AI makes strides in cracking the encryption that secures the internet, looking ahead to 2027. The piece touches on cryptographic security risks relevant to backend and fintech systems.
+    https://www.newscientist.com/article/2605808-ai-vs-encryption-will-our-data-be-safe-in-2027/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
+[3] Nine people killed in crush at Cameroon stadium before Tiakola concert
+    Nine people died in a crush at a Cameroon stadium before a Tiakola concert. The crush began when people pushed at the entrance, and some were trampled after falling. A serious crowd-safety incident.
+    https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss
+[3] Why Sheikh Hasina wants to return to Bangladesh despite a death sentence
+    Sheikh Hasina plans to return to Bangladesh from India, more than two years after her government was toppled, despite a death sentence. Dhaka has warned she faces immediate arrest. Significant political development in South Asia.
+    https://www.aljazeera.com/news/2026/12/27/why-sheikh-hasina-wants-to-return-to-bangladesh-despite-a-death-sentence?traffic_source=rss
+[3] Dr Hussam Abu Safia is the living, tortured symbol of Israeli medicide
+    Al Jazeera describes Dr Hussam Abu Safia facing abuse in detention while Israel continues to devastate Gaza's healthcare system. The story touches on healthcare workers under conflict conditions, which is of some interest given the reader's healthtech focus.
+    https://www.aljazeera.com/opinions/2026/12/27/dr-hussam-abu-safia-is-the-living-tortured-symbol-of-israeli-medicide?traffic_source=rss
 
 ENTREPRENEURSHIP
-[4] CRED Gets RBI Nod To Acquire Remaining 74.78% Stake In Newtap Finance
-    The RBI approved CRED's acquisition of the remaining 74.78% stake in NBFC Newtap Finance. Relevant to fintech regulation, since it shows an RBI-approved path for a fintech to take control of a lender.
-    https://inc42.com/buzz/cred-gets-rbi-nod-to-acquire-remaining-74-78-stake-in-newtap-finance/
-[4] PhonePe's financials: what the numbers show beyond UPI scale
-    PhonePe reported its first net profit of Rs 201.2 crore in H1 FY27, as merchant payments and lending grew ahead of its planned IPO. Directly relevant to fintech payouts and the Indian payments landscape.
-    https://yourstory.com/2026/12/phonepe-first-profit-merchant-payments-lending
-[4] Big Tech’s $81 Bn India AI Bet: Capacity First, Cheaper Compute Later?
-    Amazon, Microsoft and Alphabet have announced about $81 billion in investment plans for India over 2026-2030, focused on AI capacity. Relevant to cloud and compute infrastructure in India, which matters for AI pipelines and hosting.
-    https://inc42.com/buzz/big-techs-81-bn-india-bet-capacity-first-cheaper-compute-later/
-[3] Why Bengaluru Draws Half Of India’s AI Startup Funding
-    Three of India's five largest AI funding rounds in the first nine months of 2026 had a Bengaluru connection, Sarvam among them. Useful context on where Indian AI startup capital is concentrated.
-    https://inc42.com/features/why-bengaluru-draws-half-of-indias-ai-startup-funding/
-[3] Several Rajasthan govt websites remain inaccessible amid suspected ransomware threat
-    Several Rajasthan government websites, including those of Jaipur, Jodhpur and Ajmer district administrations, were down amid a suspected ransomware threat. A public-sector security incident, relevant to anyone following government IT security.
-    https://yourstory.com/2026/12/-several-rajasthan-govt-websites-remain-inaccessible-amid-suspected-ransomware-threat
+[4] Now, Jio Payments Bank Hit By Alleged ₹3.6 Cr Cyber Fraud: Report
+    Jio Payments Bank reportedly suffered an alleged cyber fraud involving ₹3.6 crore, according to a report. The incident is directly relevant to fintech security and payments risk.
+    https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/
+[4] India’s Enterprise AI Market Set To Grow 6.5X To $71 Bn By 2030
+    Indian enterprise AI market is projected to grow 6.5x to $71 billion by 2030, according to the Inc42 report. The snippet suggests the opportunity to build enterprise AI solutions will significantly outweigh the spending on AI itself. Relevant for founders and builders pitching enterprise AI products in India.
+    https://inc42.com/features/indias-enterprise-ai-market-set-to-grow-6-5x-to-71-bn-by-2030/
+[4] Flights, payments, emails: How tech outages brought 2026 to a standstill, again and again
+    A string of outages at global tech firms and Indian lenders disrupted travel, payments, and work for thousands across India in 2026. The recurring failures highlight the reliability risks of payment and banking infrastructure.
+    https://yourstory.com/2026/12/flights-payments-emails-how-tech-outages-brought-2026-standstill-again-again
+[3] Show HN: WholeChip – Swift Metal 4.1 FP8 training (2.1–2.4× MLX) & M6 probes
+    WholeChip is a Show HN project offering Swift Metal 4.1 FP8 training, reported at 2.1 to 2.4 times MLX speed. The feed does not include the benchmark setup or hardware.
+    https://github.com/RavenscarAI/WholeChip
+[3] Startup Profitability: Who Turned The Corner In 2026?
+    Inc42 examines which Indian startups reached profitability in 2026, contrasting them with Paytm and Meesho, which previously burned billions in investor capital. The shift from growth-at-all-costs to profitability is a useful signal for founders and fintech operators.
+    https://inc42.com/features/startup-profitability-who-turned-the-corner-in-2026/
