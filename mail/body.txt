@@ -1,3 +1,139 @@
 Knowledge Updater · Tue 29 Dec 2026
 
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
+
+BUSINESS IDEAS
+1. Pushback regression harness for clinical chatbots (score 4.8; effort 2, cost 1, fit 5)
+   A hosted test suite where Indian health-tech startups and hospital IT teams upload clinician-written scenarios, including multi-turn pushback, and get a pass/fail report every time their LLM vendor or prompt changes. Clinicians own the expected answers; the tool only measures whether the model holds its position.
+   Why now: Fresh studies show all 13 tested models reversed correct medical advice under patient pushback, so vendor model swaps now need regression tests.
+   First step: Write 20 multi-turn pushback scenarios with a practising doctor friend, each with a clinician-approved expected behaviour, and run them against two current models.
+
+2. Tool-call policy sidecar for small SaaS agents (score 4.0; effort 3, cost 1, fit 4)
+   A lightweight proxy that sits between an AI agent and its tools, checking each call against a per-task allowlist and logging it for audit. It can kill a session on a violation and is sold to Indian SaaS teams that cannot afford enterprise agent-security platforms.
+   Why now: AgentBounds shows an LLM-free guard can block out-of-scope tool calls, and recent desktop-client controversies show users want to know exactly what AI tools access.
+   First step: Implement a deterministic allowlist check for three tool signatures in Python and test it against a small agent that tries an unauthorised write.
+
+3. Payout approval guard with random audit sampling (score 3.8; effort 3, cost 2, fit 4)
+   A middleware API for small Indian platforms that holds employee claim or creator payouts until rules and a random sample of AI-approved items pass human review. It records per-decision audit trails and caps total unreviewed value, sold as a per-payout fee to HR-tech and gig platforms.
+   Why now: A new paper shows agents approving payments need ongoing random audits when errors are unpredictable, which makes sampled review a concrete product requirement.
+   First step: Build a Spring Boot endpoint that accepts a payout request, applies two configurable rules, and samples 5% of approvals into a review queue.
+
+4. Lean LLM gateway with cost and capture for Indian startups (score 3.8; effort 3, cost 2, fit 4)
+   A self-hosted gateway that records LLM request and response metadata, enforces per-tenant token budgets, and shows cost by feature. It targets Indian startups that want Netflix-style observability without running a full platform.
+   Why now: Netflix's gateway capture design and the KV-cache thrashing research both show that token spend and serving behaviour need visibility before they can be controlled.
+   First step: Write a FastAPI proxy in front of one LLM provider that logs token counts and latency per tenant to Postgres, then build a single cost dashboard page.
+
+5. ABDM-ready discharge summary drafter for small hospitals (score 3.5; effort 4, cost 2, fit 4)
+   A tool that turns structured admission data and doctor notes into a draft discharge summary with ABHA-linked patient fields, which the doctor reviews and signs before export. It targets 20 to 100 bed hospitals and nursing homes that lack EHR staff and pay per-bed or per-document SaaS fees.
+   Why now: Merck and AWS's composable clinical data layer shows that separating reusable data processing from workflows is the right architecture for clinical documents, and Indian ABDM rails make structured exports practical.
+   First step: Collect five anonymised discharge summary templates from clinic contacts and map their fields to the ABDM health information schemas.
+
+TECH
+-- AI & ML
+[5] Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search
+    An InfoQ article presents a pipeline converting Confluence content into an interlinked Markdown corpus for RAG, covering graph-aware crawling, ADF conversion, and SQLite-based chunking. It adds hybrid retrieval and an MCP integration. Directly applicable to enterprise RAG ingestion.
+    https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s
+    Marlin-4B is a 2.6 GB model that the title says beats Mistral 24B and Gemma 12B while running at 115 tokens per second. The snippet is empty, so the benchmarks are unverified claims. Small, fast models matter for on-prem or low-cost inference in clinical tools.
+    https://github.com/simeronAI/marlin
+[4] Google says attacker copied Gemini 4 Hydrogen and Carbon code
+    Google says an attacker copied code for its Gemini 4 Hydrogen and Carbon models. The snippet is unrelated, so this summary relies on the title alone. It signals model-code theft risk and the security posture needed around proprietary AI systems.
+    https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+-- System Design
+[5] Grab Redesigns Shared Merchant Data Service to Contain Cascading Failures
+    Grab redesigned its Merchant Data Service to limit cache failures from spreading. The changes use admission control, workload isolation, circuit breakers, traffic controls, and client-side caching to protect critical reads. This is a concrete reference for designing resilient high-traffic read paths.
+    https://www.infoq.com/news/2026/12/grab-merchant-data-resilience/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[5] Uber Automates Production Failover Testing to Strengthen Service Resilience
+    Uber built a system that continuously tests whether its production services can survive regional failovers, using live traffic. It supplements large disaster recovery drills and simulated workloads. The approach is useful for anyone validating failover reliably between exercises.
+    https://www.infoq.com/news/2026/12/uber-failover-testing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog
+    Netflix rebuilt its ML pipeline that generates artwork, clips, synopses, and tags across its catalog, cutting processing time from nine hours to one. The team found most pipeline time was spent waiting rather than computing. Directly relevant to pipeline latency and orchestration design.
+    https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4
+-- Crypto & Blockchain
+[4] Coinbase hacker began prepping 19 months before attack: BitOK
+    Blockchain analytics firm BitOK estimates the Coinbase attacker stole $87.6 million using only $409,000 in stablecoins. The attacker reportedly began preparing 19 months before the attack. This is a significant security incident at a major exchange.
+    https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+[4] Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal
+    An SEC proposal would let brokerage accounts hold crypto and tokenized assets. If adopted, it would bring these assets into standard retail brokerage infrastructure. This is a meaningful fintech and regulatory development for account and custody design.
+    https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal
+[3] Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers
+    Zcash has announced a 'Hinoki' upgrade aimed at protecting private payments from quantum computing threats. The snippet provides no further detail. It is relevant to post-quantum cryptography in privacy-focused crypto systems.
+    https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers
+-- Everything else
+[4] Anthropic removes Claude feature that silently scanned your devices
+    Anthropic removed an undisclosed "Umber Finch" module from the Claude Desktop app after developer WildVariable found it ran 153 native system queries on his PC. Critics called it spyware, prompting the removal. It matters for anyone assessing what desktop AI clients collect from user devices.
+    https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner
+[4] Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins
+    A crypto-mining malware campaign that previously tricked ChatGPT users is now targeting login credentials for Claude Code and Cursor. Developers using AI coding tools face account-takeover risk. Securing these tool logins is directly relevant to engineering teams.
+    https://www.coindesk.com/tech/2026/12/29/crypto-mining-campaign-that-fooled-chatgpt-now-targets-claude-code-and-cursor-logins
+[4] Java News Roundup: TomEE 11, GlassFish, Hardwood, Multik, Jakarta Agentic AI, jHive, Jersey
+    InfoQ's December 2026 Java roundup covers TomEE's Jakarta EE 11 API support, the first release candidate of Jakarta Agentic AI 1.0, and milestones for GlassFish 9.0 and Eclipse Jersey 5.0. It also notes Quarkus support for Bazel and the new jHive neural network and LLM project.
+    https://www.infoq.com/news/2026/12/java-news-roundup-dec21-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+
+FINANCE
+[4] RBI penalizes 4 Karnataka cooperative banks ₹65 lakh: Why were they fined? Should customers be concerned?
+    The RBI fined four Karnataka cooperative banks a total of ₹65 lakh for violations including loans to directors, lending to a commercial real estate project, and late financial statement filings. The penalties show the regulator's ongoing enforcement against cooperative lenders.
+    https://www.livemint.com/money/personal-finance/rbi-fines-4-cooperative-banks-65-lakh-for-regulatory-lapses-should-customers-be-concerned-about-their-bank-11798562060873.html
+[4] PM-VBRY second instalment ₹7,500: 12-month job rule, mandatory course – Who is eligible? How to check the status?
+    PM-VBRY gives eligible first-time EPFO contributors up to ₹15,000 in two instalments. The second instalment, capped at ₹7,500, requires 12 months of continuous service, completion of EPFO's online financial literacy course, and employer compliance.
+    https://www.livemint.com/money/personal-finance/pmvbry-second-instalment-7-500-12-month-job-rule-mandatory-course-who-is-eligible-how-to-check-the-status-11798556655765.html
+[4] Year-end tax review 2026: Key income tax, GST and compliance changes that taxpayers and salaried employees should know
+    2026 brought a new Income-tax Act, GST compliance reforms, and FAST-DS 2026. The article outlines what taxpayers, salaried employees, and businesses should know before 2027.
+    https://www.livemint.com/money/personal-finance/yearend-tax-review-2026-key-income-tax-gst-and-compliance-changes-that-taxpayers-and-salaried-employees-should-know-11798554925369.html
+[4] Sebi tightens advertising rules for online bond platforms, mandates warning that fixed returns are not guaranteed
+    From April 8, 2027, SEBI will require online bond platforms to warn that fixed debt returns are not guaranteed, with every ad carrying a risk warning. Promotions must disclose issuer, maturity, credit rating, yield and a Credit Risk-o-meter, and platforms cannot advertise holdings. Directly relevant to fintech product compliance and retail investor disclosures.
+    https://economictimes.indiatimes.com/markets/bonds/sebi-tightens-advertising-rules-for-online-bond-platforms-mandates-warning-that-fixed-returns-are-not-guaranteed/articleshow/137143899.cms
+[4] Bank KYC update without visiting branch? Centre shares good news for senior citizens and pensioners
+    Banks must now retrieve customers' Central KYC records instead of requesting duplicate documents. Customers with unchanged details, or only an address change, can submit declarations through several channels, which benefits senior citizens and pensioners who cannot visit branches.
+    https://www.livemint.com/money/personal-finance/bank-kyc-update-without-visiting-branch-centre-shares-good-news-for-senior-citizens-and-pensioners-11798552670345.html
+
+GENERAL KNOWLEDGE
+[4] Anthropic's A.I. Found 270 Potential Biological 'Discoveries.' Now, the Company Will Pay Scientists Up to $100 Million to Test Them
+    Anthropic's newly released Claude Conjectures catalog lists about 270 potential biological discoveries, and the company will pay scientists up to $100 million to test them. Some researchers worry about a company steering scientific inquiry.
+    https://www.smithsonianmag.com/smart-news/anthropics-ai-found-270-potential-biological-discoveries-now-the-company-will-pay-scientists-up-to-100-million-to-test-them-180990114/
+[4] Protests erupt across US against attack on Cuba
+    Protests erupted across the US against an attack on Cuba. It is a significant geopolitical development with domestic political fallout.
+    https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss
+[4] US strike on Havana in maps and images
+    Satellite images show at least one building in Havana was almost entirely destroyed after a US strike. The item pairs the imagery with maps to document the strike's impact.
+    https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss
+[4] U.S. strikes on Cuba send ripples abroad. And, the science of keeping crime down
+    Trump defended US strikes on Cuba, which drew defiance from Havana and mixed reactions from Cuban Americans. The same segment reports US crime falling for a fourth straight year.
+    https://www.npr.org/2026/12/29/g-s1-161482/up-first-newsletter-trump-cuba-reactions-crime-numbers-ice-doctors-moral-code
+[4] The first in-body CRISPR treatment is expected to be approved soon
+    The first in-body CRISPR gene-editing treatment is expected to be approved soon, which could make treating a wider range of conditions simpler and cheaper. It is a significant medical advance.
+    https://www.newscientist.com/article/2604176-the-first-in-body-crispr-treatment-is-expected-to-be-approved-soon/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
+
+ENTREPRENEURSHIP
+[4] 3 Founder Journeys From Taipei To Silicon Valley
+    Y Combinator's Ankit Gupta interviews Xendit CEO Moses Lo on pivots from Bitcoin remittances to payments infrastructure, which now processes about $70 billion across seven Southeast Asian countries. Relevant to fintech payments builders and to bringing AI into regulated industries.
+    https://www.youtube.com/watch?v=I0FtrWmzwQg
+[4] Self-driving startup Minus Zero to shut down
+    Bengaluru self-driving startup Minus Zero is shutting down after raising $3 million and having Ashok Leyland as a partner, struggling to commercialise its autonomous driving tech. A useful cautionary lesson on commercialisation risk.
+    https://yourstory.com/2026/12/self-driving-startup-minus-zero-to-shut-down
+[4] Govt blocks 674 fraud digital lending apps
+    The government has blocked 674 fraud digital lending apps, and loan apps on the Google Play Store must appear on the RBI's list of digital lending applications. Directly relevant to fintech lending compliance and app distribution.
+    https://yourstory.com/2026/12/govt-blocks-674-fraud-digital-lending-apps
+[4] FinMin asks PSU banks to step up cyber vigilance
+    India's finance ministry has asked public sector banks to strengthen cyber vigilance, stressing customer financial and data security as a top priority. Relevant to fintech teams facing bank security and data-protection expectations.
+    https://yourstory.com/2026/12/finmin-asks-psu-banks-to-step-up-cyber-vigilance
+[4] Perfios Aims Big AI Win With Small Models
+    Perfios is pushing small AI models for Indian banks to assess creditworthiness and process loans. It's directly relevant to fintech and GenAI, especially on the trade-off between model size, cost and accuracy in underwriting.
+    https://inc42.com/features/perfios-aims-big-ai-win-with-small-models/
+
+HEALTH-TECH
+[5] AI chatbots give up sound medical advice when patients push back, study finds
+    A study including Harvard Medical School researchers tested 13 AI models from nine developers and found all eventually reversed correct medical advice under patient pushback. This includes emergencies and suicidal behaviour, a critical safety finding for any clinical AI tool.
+    https://health.economictimes.indiatimes.com/news/health-it/ai-chatbots-give-up-sound-medical-advice-when-patients-push-back-study-finds/137125688
+[4] STAT+: As health AI exploded in 2026, here’s how researchers met the moment with evidence
+    STAT asked experts to nominate the most important clinical AI research published in 2026 and explain why each paper matters. The piece is an evidence-focused roundup of health AI studies. Useful for keeping up with clinical AI validation for your hospital-facing work.
+    https://www.statnews.com/2026/12/29/most-important-health-ai-medicine-research-2026/?utm_campaign=rss
+[4] Why the future of healthcare practice lies in shared infrastructure and polyclinic models in 2027 and beyond
+    The piece argues early-career doctors face a choice between hospital infrastructure and costly independent clinics, and that shared infrastructure and polyclinic models may be the future. It is an opinion-style outlook for 2027. Relevant to clinic workflows you already know first-hand.
+    https://www.expresshealthcare.in/news/why-the-future-of-healthcare-practice-lies-in-shared-infrastructure-and-polyclinic-models-in-2027-and-beyond/456388/
+[4] Singapore healthcare group targeted in suspected AI hack, over 1 million residents' data potentially breached
+    Singapore's healthcare group Synapxe reported a suspected AI-linked hack that may have exposed data of 1.1 million people, including names, NRIC numbers and chronic disease codes. It highlights the risks of health data security and handling of patient identifiers.
+    https://health.economictimes.indiatimes.com/news/health-it/singapore-healthcare-group-targeted-in-suspected-ai-hack-over-1-million-residents-data-potentially-breached/137099794
+[3] Govt aims to cover 2.9 cr pregnant women, 2.5 cr newborns under UIP
+    The government aims to cover 2.9 crore pregnant women and 2.5 crore newborns under the Universal Immunisation Programme, with about 1.4 crore sessions held in 2025-26. It's a useful target for public health programme planning and reach.
+    https://health.economictimes.indiatimes.com/news/policy/govt-aims-to-cover-2-9-cr-pregnant-women-2-53-cr-newborns-under-uip-in-fy27-nadda/137141117
