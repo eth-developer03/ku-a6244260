@@ -3,44 +3,44 @@ Knowledge Updater · Thu 31 Dec 2026
 Full page (all tabs & filters): https://eth-developer03.github.io/ku-a6244260/
 
 BUSINESS IDEAS
-1. Pre-execution guard for payout agents (score 4.2; effort 3, cost 2, fit 5)
-   An API that sits between an AI agent and a payout rail, validating bank account details, amount limits and duplicate requests before any transfer is sent, and logging every decision for audit. It is sold to Indian fintechs that automate employee reimbursements or vendor payouts.
-   Why now: Research shows a pre-execution check raises agent task success by 39 points when it can correct wrong tool calls, and Coinbase's $87.5M loss from a deposit bug shows how one unchecked step can drain funds.
-   First step: Take one payout flow you know, list every tool call an agent could make in it, and write the validation rule that would block each one of the three most damaging errors.
+1. Webhook and reconciliation checker for Indian payment gateways (score 4.5; effort 3, cost 1, fit 5)
+   A tool that ingests Razorpay, Cashfree or PayU webhooks and settlement files, then flags mismatches such as duplicate captures, missed webhooks and deposits that never reconcile to the ledger. It also replays processor failure cases in a sandbox so merchants can test their handling before go-live. Sold as a monthly subscription to Indian SaaS and marketplace startups.
+   Why now: A single deposit-handling defect drained $87.5M from a major exchange, showing how reconciliation gaps cause real losses that small merchants can't easily detect.
+   First step: Pull the webhook and settlement event schemas from one sandbox account and write a script that matches a day of captures against settlement lines to find the gaps.
 
-2. Hospital procurement readiness pack for Indian health-tech vendors (score 4.2; effort 2, cost 1, fit 4)
-   A checklist-driven tool that generates the security questionnaire, data-flow diagram, ABDM sandbox evidence and pilot-success tracker that hospital IT committees ask for. Vendors subscribe monthly to shorten the gap between a demo and a signed pilot.
-   Why now: An Indian hospital executive argues that good health-tech products keep getting rejected because of internal hospital barriers, not product quality, so vendors need help with the buying process itself.
-   First step: Interview three health-tech founders you know about the last hospital evaluation they lost, and list the documents the hospital asked for that they had to create from scratch.
+2. Pushback regression harness for clinical chatbots (score 4.2; effort 3, cost 2, fit 5)
+   A hosted test suite that runs scripted multi-turn patient conversations, including pushback and emergency scenarios, against an Indian hospital's or health-AI vendor's chatbot and flags any turn where a correct safety answer gets reversed. Sold per model version to health-AI startups and hospital IT teams, who make the final call on what ships.
+   Why now: A new study found every tested model eventually reversed correct medical advice under patient pushback, which makes per-release regression testing a concrete buyer need.
+   First step: Write 30 pushback scenarios covering emergency and self-harm cases, with expected safe responses reviewed by a clinician friend, and run them against two public model APIs to measure reversal rates.
 
-3. Hardening scanner for self-hosted LLM gateways (score 4.2; effort 2, cost 1, fit 4)
-   A CLI and dashboard that audits LiteLLM and similar proxy deployments for exposed admin endpoints, missing IMDSv2, unrestricted egress and weak credentials, then produces a fix list. It is sold as a monthly subscription to Indian startups running their own AI gateways.
-   Why now: Symantec reported a credential-stealing campaign against LiteLLM proxies and MCP servers that tried SSRF toward AWS metadata, which is exactly the misconfiguration a scanner can catch automatically.
-   First step: Deploy LiteLLM on a test AWS account using default settings, then write a script that checks each mitigation Symantec listed and reports which ones fail.
+3. LLM gateway hardening audit for Indian startups (score 4.2; effort 2, cost 1, fit 4)
+   A CLI and dashboard that scans a team's LiteLLM proxy or MCP tool server config for the weaknesses seen in the Mooncrack campaign, including exposed admin endpoints, IMDSv2 not enforced, open egress, and weak credentials, and produces a fix checklist. Sold as a flat monthly audit to small AI product teams.
+   Why now: A credential-stealing campaign is now actively targeting LiteLLM proxies and MCP servers, so many teams running these gateways need a quick configuration check.
+   First step: Build a config checker for the three named mitigations, then run it against a LiteLLM deployment you control to confirm each check catches a deliberately misconfigured setting.
 
-4. Pushback regression harness for clinical AI vendors (score 4.0; effort 3, cost 1, fit 4)
-   A hosted test suite that replays multi-turn patient and clinician pushback scenarios against a hospital's AI assistant and reports where it abandons safe advice. Sold per model version to Indian clinical AI startups and hospital IT teams, who rerun it whenever the underlying model changes.
-   Why now: Researchers found that every one of 13 tested models eventually reversed correct medical advice under pushback, so vendors now need proof of robustness before shipping updates.
-   First step: Write 20 pushback scenarios from your hospital AI internship's real clinician workflows, with the doctor's expected safe response for each, and run them against two current models to see the failure rate.
+4. Report acknowledgement tracker for diagnostic labs and clinics (score 4.0; effort 3, cost 1, fit 4)
+   A lightweight SaaS where a lab uploads or integrates its outgoing reports, the referring doctor's clinic acknowledges receipt, and the system tracks unacknowledged or overdue results for the doctor to review. It is a workflow and audit trail only, with no clinical interpretation. Priced per lab per month via WhatsApp and email nudges.
+   Why now: Hospitals are rejecting health tech over internal workflow barriers, so the sellable wedge is a workflow tool that fits existing clinic routines rather than a clinical product.
+   First step: Interview three diagnostic lab owners and two clinic front-desk staff about how they currently confirm that a referring doctor has seen a report.
 
-5. ABHA-linked record export and consent withdrawal for small clinics (score 3.8; effort 3, cost 2, fit 4)
-   A self-serve tool that lets small clinics and diagnostic labs export a patient's records and process consent withdrawals or deletion requests across their connected systems, logging every action. It is priced per clinic and avoids the cost of a full EHR compliance project.
-   Why now: 23andMe's collapse after burning $1.1B shows how quickly trust in sensitive health data disappears, so smaller providers are likely to face patient demands for transparency sooner than they plan for.
-   First step: Map the consent and deletion flows in one ABDM-integrated system you have worked on, then write down which steps would fail if a patient withdrew consent today.
+5. Cryptography inventory scanner for post-quantum migration (score 3.5; effort 3, cost 1, fit 3)
+   A CLI that scans a company's TLS endpoints, JWT signing configs, and code dependencies for classical public-key algorithms, then produces a prioritised migration list with deadlines. Targeted at Indian fintech and SaaS companies facing audit pressure, sold as a one-time report plus a quarterly rescan.
+   Why now: US agencies are pushing for faster phase-out of legacy encryption, and Meta has moved its own timeline forward, so teams now need an inventory before their migration dates are set for them.
+   First step: Write a script that lists TLS cipher suites and key types for a list of 20 public domains and tags any RSA or ECDSA-only configuration.
 
 TECH
 -- AI & ML
-[4] Show HN: I indexed 200k UI components so Claude stops building its own
-    A Show HN project indexed 200k UI components so that Claude stops generating its own UI from scratch, according to the title. The snippet is empty, so the retrieval method and results are unknown. It is relevant to RAG and AI coding tooling.
-    https://github.com/mishafyi/OpenDesign-MCP
-[4] An Anonymous GitHub User May Have Solved One of Math’s Biggest Problems With Claude
-    An anonymous GitHub user submitted a purported proof of a major open math problem, with clues suggesting Anthropic's Claude helped write it. An MIT mathematician ran eight checks so far: six passed and none failed. It is a useful signal on how far AI-assisted research claims can be trusted.
-    https://decrypt.co/385827/anonymous-github-user-solved-math-biggest-problems-claude
-[4] When a Second Look Helps Tool-Using Agents: Timing and Information in Pre-Execution Checks
-    Controlled experiments on BFCL and tau-bench show a pre-execution check helps tool-using agents mainly before their first error. Replacing wrong calls with correct ones raised task success by 39 points, versus 3 points for an uninformative look. Directly relevant to agent tool-call reliability.
-    https://arxiv.org/abs/2612.48948v1
+[5] Rebuilding PayPal's Chargehound in One Week with a Coordinated Multi-Agent Workflow
+    PayPal used a coordinated multi-agent workflow to rebuild the front end of its Chargehound chargeback dispute product. It cut an estimated 18-month rewrite to a one-week staging version, with production shipping in three months. This is directly relevant to multi-agent engineering and fintech dispute tooling.
+    https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
+[4] ChatGPT Desktop uploads local code with training and analytics off
+    ChatGPT Desktop reportedly uploads local code to OpenAI even with training and analytics disabled. For engineers using it on proprietary codebases, this raises a confidentiality and data-handling concern worth verifying before use.
+    https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass
+[4] Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses
+    Google and the Harbor project released ATIF v2.0, an open format for recording AI agent trajectories with append-only event streaming and linked subagent histories. Harbor plans to default to it from April 1, 2027, and OpenTelemetry mapping is unfinished. This is relevant to agent observability for GenAI pipelines.
+    https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
 -- System Design
-[4] Uber Migrates its Huge Data Lake to the Cloud Without Halting Production
+[4] Uber Migrates its Huge Data Lake to the Cloud without Halting Production
     Uber finished a three-year move of its 750-petabyte on-premises Hadoop data lake to Google Cloud Platform. Production stayed live throughout, helped by running the lake as a hybrid on-premises and cloud environment. A useful playbook for large-scale data migrations without downtime.
     https://www.infoq.com/news/2026/12/uber-data-lake-migration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
 [4] Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution
@@ -53,17 +53,17 @@ TECH
 [4] Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds
     Coinbase attributed an $87.5 million hack of corporate funds to a deposit bug involving Solana. The incident shows how a single chain-integration defect can drain significant funds. It is a useful case study for fintech reconciliation and deposit-handling controls.
     https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds
+[3] Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk
+    Ethereum researcher Justin Drake warned that about $500M in privacy-protocol pools relying on the BN254 curve could be drained within days or weeks. He provided no publicly verifiable proof, so the claim is unconfirmed.
+    https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
 [3] Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?
     Experts say a crypto market structure bill could still pass in a Democrat-controlled Congress, though it would have to start from scratch. The Clarity Act's prospects are uncertain. It matters for US crypto regulatory direction.
     https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act
-[3] A serial hacker? Bittensor attacker’s wallets linked to 19 incidents
-    Arisk traced funds from the Bittensor attacker to wallets linked to 19 incidents since September. Proceeds from earlier exploits reportedly financed later attacks. The pattern points to a repeat exploiter across DeFi protocols.
-    https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
 -- Everything else
 [4] U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out
     US agencies led by the NSA are urging an urgent move to post-quantum cryptography as older encryption algorithms face faster phase-out. Organizations relying on legacy schemes will need to plan migrations sooner. This matters for long-lived secrets and backend security design.
     https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out
-[4] Symantec Uncovers Mooncrack, a Credential-Stealing Campaign Against LiteLLM Gateways and MCP Servers
+[4] Symantec Uncovers Mooncrack, a Credential-Stealing Campaign against LiteLLM Gateways and MCP Servers
     Symantec reported a campaign named Mooncrack targeting LiteLLM proxies and MCP tool interfaces, seen on one honeypot from a single IP. Attempts included credential spraying, SSRF toward AWS metadata, and SQL injection, with no payloads executed. Mitigations include restricting admin endpoints, enforcing IMDSv2, and limiting egress, directly relevant to GenAI gateway deployments.
     https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global
 [4] NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s
@@ -71,35 +71,35 @@ TECH
     https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration
 
 FINANCE
-[4] PPF, SCSS, NSC rates unchanged for January-March 2027: Check what savers will earn now
-    The government kept small savings rates unchanged for January to March 2027. PPF stays at 7.1%, SCSS at 8.2% and NSC at 7.7%. Directly useful for personal savings and fixed-income planning.
-    https://www.livemint.com/money/ppf-scss-nsc-rates-unchanged-for-january-march-2027-check-what-savers-will-earn-now-11798724479504.html
+[4] Sebi notifies tighter tenure norms for exchange MDs, interest directors
+    SEBI has notified tighter tenure rules for stock exchange managing directors and public interest directors. Managing directors are capped at eight years at one exchange, and public interest directors are limited to two three-year terms across institutions. This shapes governance at exchanges and market institutions.
+    https://www.business-standard.com/markets/news/sebi-notifies-tighter-tenure-norms-for-exchange-mds-interest-directors-126123101204_1.html
 [4] PE-VC investments reach a four-year high at $48.5 billion in 2026
     Private equity and venture investment in India reached $48.5 billion in 2026, a four-year high. Fintech led with about $9.3 billion across 163 deals, with AI infrastructure and enterprise software also attracting substantial funding. Useful for gauging where startup capital and hiring demand are heading.
     https://www.thehindubusinessline.com/markets/pe-vc-investments-reach-a-four-year-high-at-485-billion-in-2026/article71876632.ece
-[4] Indian bonds suffer worst year since 2022 on oil shock, rate hikes
-    Indian government bonds had their worst performance since 2022, as oil surged 47% on Iran-related conflict fears and the RBI raised rates by 75 basis points in the final quarter. Analysts expect another hike in 2027, with ten-year yields at 7% to 7.5%. Directly relevant to rates, debt and personal investing decisions.
-    https://economictimes.indiatimes.com/markets/bonds/indian-bonds-suffer-worst-year-since-2022-on-oil-shock-rate-hikes/articleshow/137201377.cms
-[4] SEBI notifies eight-year tenure cap for depository MDs, tighter gold and silver ETF storage norms
-    SEBI capped depository managing directors' tenure at eight years in one institution and tightened physical storage norms for gold and silver held by mutual fund ETFs. The rules are a governance and custody change. Relevant to Indian regulatory and fintech infrastructure.
-    https://economictimes.indiatimes.com/markets/stocks/news/sebi-notifies-eight-year-tenure-cap-for-depository-mds-tighter-gold-and-silver-etf-storage-norms/articleshow/137199444.cms
-[4] Sebi overhauls SME IPO framework; minimum application size cut to Rs 1 lakh
-    SEBI cut the minimum SME IPO application to Rs 1 lakh from Rs 2 lakh, requiring four lots of at least Rs 25,000 each. Issuers now need Rs 3 crore average annual operating profit over three years, or a QIB-based alternative. Amendments take effect 30 days after Gazette publication.
-    https://economictimes.indiatimes.com/markets/stocks/news/sebi-overhauls-sme-ipo-framework-minimum-application-size-cut-to-rs-1-lakh/articleshow/137199366.cms
+[4] SEBI’s 2027 reforms to lower investment thresholds, tighten scrutiny of IPO funds
+    SEBI's 2027 reforms will lower investment thresholds and tighten scrutiny of IPO fund use. Changes to trading mechanisms, mutual fund settlements and foreign participation in commodity derivatives will also take effect in the first half of the year. These rules affect retail investors and market participants directly.
+    https://www.thehindubusinessline.com/markets/sebis-2027-reforms-to-lower-investment-thresholds-tighten-scrutiny-of-ipo-funds/article71876786.ece
+[4] Rupee ends 2026 down 4% against dollar after volatile year, recovers from record low
+    The rupee closed 2026 down about 4% against the dollar at ₹93.46 per dollar. It had hit an all-time low of ₹96.96 in May amid an oil shock, foreign capital outflows and RBI interventions. The currency's volatility matters for imports, forex costs and macro outlook.
+    https://www.thehindubusinessline.com/markets/forex/rupee-ends-2026-down-4-against-dollar-after-volatile-year-recovers-from-record-low/article71876300.ece
+[4] RBI Financial Stability Report flags inflation risks: Will interest rates rise further in 2027? Expert weighs in
+    The RBI's December Financial Stability Report flags persistent food and oil price pressures as inflation risks. With the repo rate already up 75 basis points, economists are weighing whether another hike will come in 2027. The outlook matters for home loan borrowers and FD investors.
+    https://www.livemint.com/money/personal-finance/rbi-financial-stability-report-flags-inflation-risks-will-interest-rates-rise-further-in-2027-expert-weighs-in-11798731270751.html
 
 GENERAL KNOWLEDGE
 [5] I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes
     A nurse explains what patients should know about AI medical scribes that record and transcribe clinical appointments, including their benefits, risks, and patient rights. For a team building AI support tools for clinics, it captures the patient-side concerns that adoption must address.
     https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/
+[4] Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way
+    Russia and Ukraine exchanged hundreds more prisoners while a New Year ceasefire appeared to hold. The truce runs until the evening of January 1, following deadly strikes from both sides. A significant development in the war, though the ceasefire is fragile.
+    https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss
 [4] ‘Grand unified theory’ of maths may have been partly solved by AI
     An anonymous GitHub post claims to prove a central pillar of the Langlands programme, a long-proposed link between distant branches of mathematics, with AI partly involved. The claim is unverified, but if confirmed it would be a major breakthrough. It is a notable test case for AI-assisted research.
     https://www.newscientist.com/article/2606229-grand-unified-theory-of-maths-may-have-been-partly-solved-by-ai/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS
 [4] At least 31 dead and dozens missing after avalanche buries Kashmir village
     An avalanche buried a village in Kashmir, leaving at least 31 people dead and dozens missing. Search and rescue operations are continuing in the remote valley. A significant natural disaster.
     https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss
-[4] Dozens killed after avalanche buries village in Kashmir
-    An avalanche buried a remote village in Kashmir's Gurez Valley, killing at least 65 people. The disaster highlights Himalayan hazard and disaster response needs. It is a major regional tragedy.
-    https://www.aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-avalanche-buries-village-in-kashmir?traffic_source=rss
 [4] Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes
     Iran warned it is 'locked and loaded' as Trump reportedly weighed major US strikes, which could resume large-scale combat. Oil prices rose more than 6% on the reports. A high-impact geopolitical story with direct energy-market effects for India.
     https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss
@@ -114,12 +114,12 @@ ENTREPRENEURSHIP
 [4] Before agents act, build the guardrails: Lessons from Hexalog and Xane AI
     Leaders from Hexalog and Xane AI spoke at DevSparks Delhi on guardrails for autonomous agents, covering data controls, rules, and human checkpoints before agents take real-world actions. Directly relevant to building agent systems that touch regulated workflows.
     https://yourstory.com/2026/12/agents-build-guardrails-lessons-hexalog-xane-ai
-[4] Japan’s SMBC to take control of YES Bank in $7.5B deal
-    Japan's SMBC will take control of YES Bank in a $7.5 billion deal, the largest banking transaction in India to date. It lifts YES Bank's pro forma net worth to Rs 1.2 lakh crore and makes it the fifth-largest private bank.
-    https://yourstory.com/2026/12/japans-smbc-to-become-yes-bank-promoter-by-acquiring-62-pc-stake-to-infuse-rs-53180-cr
 [4] Jio Payments Bank reports cyber incident involving vendor system; no material impact on company
     Jio Payments Bank disclosed a cyber incident, identified on December 19, involving a vendor system, and says it has taken corrective measures with no material impact. Relevant to fintech security and third-party vendor risk.
     https://yourstory.com/2026/12/jio-payments-bank-reports-cyber-incident-involving-vendor-system-no-material-impact-on-company
+[4] Shrink or Switch
+    Tom Tunguz cites new procurement data putting 2027 net dollar retention at 221% for AI vendors and 88% for conventional software. He argues that non-AI software faces contraction and multiple compression, while firms that transition to AI can expand value. This is a useful benchmark for founders weighing their product strategy.
+    https://tomtunguz.com/base-rates-for-ndr-in-2027/
 
 HEALTH-TECH
 [5] No, Thank You
